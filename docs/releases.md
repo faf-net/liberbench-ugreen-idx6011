@@ -1,4 +1,4 @@
-# Strata releases on this card, one by one
+# Liberbench: Strata releases on this card, one by one
 
 **English** · [Deutsch](releases.de.md) · [← README](../README.md)
 

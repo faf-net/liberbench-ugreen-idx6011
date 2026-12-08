@@ -18,7 +18,7 @@ DATEN = os.path.join(REPO, "messen", "daten")
 sys.path.insert(0, os.path.join(REPO, "messen"))
 import diagramme as D  # noqa: E402
 
-GH = "https://github.com/faf-net/ugreen-idx6011-egpu-llm"
+GH = "https://github.com/faf-net/liberbench-ugreen-idx6011"
 ORDNER = {"de": "lokale-ki", "en": "local-ai"}
 ERSCHIENEN = "2026-11-15"   # Tag, an dem beide Seiten zum ersten Mal auf faf.net standen (für die strukturierten Daten)
 FARBEN = json.load(open(os.path.join(HIER, "workbench-farben.json"), encoding="utf-8"))["farben"]
@@ -529,7 +529,7 @@ def seite(sp):
     basis = ""
     ordner = ORDNER[sp]
     kanon = f"https://faf.net/{ordner}/"
-    ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": seotitel, "description": beschr, "inLanguage": sp,
+    ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": seotitel, "alternativeHeadline": "Liberbench: " + titel, "description": beschr, "inLanguage": sp,
                      "url": kanon, "mainEntityOfPage": kanon, "image": f"{kanon}og-{sp}.png", "datePublished": ERSCHIENEN, "dateModified": time.strftime("%Y-%m-%d"),
                      "author": {"@type": "Person", "name": "Frank", "url": "https://faf.net/"}, "publisher": {"@type": "Person", "name": "Frank", "url": "https://faf.net/"},
                      "isPartOf": {"@type": "WebSite", "name": "faf.net", "url": "https://faf.net/"}, "license": "https://opensource.org/license/mit",
@@ -549,7 +549,7 @@ def seite(sp):
 <link rel="alternate" hreflang="de" href="https://faf.net/lokale-ki/">
 <link rel="alternate" hreflang="en" href="https://faf.net/local-ai/">
 <link rel="alternate" hreflang="x-default" href="https://faf.net/local-ai/">
-<meta property="og:title" content="{e(titel)}">
+<meta property="og:title" content="Liberbench: {e(titel)}">
 <meta property="og:description" content="{e(beschr)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{kanon}">
@@ -571,8 +571,8 @@ def seite(sp):
 <main>
 <section class="auftakt">
   <p class="dach">UGREEN iDX6011 Pro · {T("eGPU-Dock", "eGPU dock")} · Radeon RX 7900 XTX</p>
-  <h1>{e(titel)}</h1>
-  <p class="vorspann">{T("Chat im Browser, ein Agent und Bilder, gerechnet auf einem UGREEN iDX6011 Pro mit einer Radeon RX 7900 XTX im Dock. Das Sprachmodell hat 125 Milliarden Parameter, das NAS liefert nebenbei weiter Fotos, Medien und Backups, und die Daten bleiben im Haus. Alles hier ist auf meiner Maschine gemessen. Skripte, Konfigurationen und Rohdaten liegen auf", "Chat in the browser, an agent and images, computed on a UGREEN iDX6011 Pro with a Radeon RX 7900 XTX in the dock. The language model has 125 billion parameters, the NAS keeps serving photos, media and backups, and the data stays at home. Everything here was measured on my machine. Scripts, configs and raw data are on")} <a href="{readme}">GitHub</a>.</p>
+  <h1>Liberbench<span class="unter">{e(titel)}</span></h1>
+  <p class="vorspann">{T("Chat im Browser, ein Agent und Bilder, gerechnet auf einem UGREEN iDX6011 Pro mit einer Radeon RX 7900 XTX im Dock. Das Sprachmodell hat 125 Milliarden Parameter, das NAS liefert nebenbei weiter Fotos, Medien und Backups, und die Daten bleiben im Haus. Alles hier ist auf meiner Maschine gemessen. Skripte, Konfigurationen und Rohdaten liegen auf", "Chat in the browser, an agent and images, computed on a UGREEN iDX6011 Pro with a Radeon RX 7900 XTX in the dock. The language model has 125 billion parameters, the NAS keeps serving photos, media and backups, and the data stays at home. Everything here was measured on my machine. Scripts, configs and raw data are on")} <a href="{readme}">GitHub</a>. {T("Das Projekt heißt Liberbench: liber, die unzensierte Fassung im täglichen Einsatz, muss jede Messung bestehen, und der Name verneigt sich vor der Workbench des Amiga.", "The project is called Liberbench: liber, the uncensored version in daily use, has to pass every measurement, and the name tips its hat to the Amiga Workbench.")}</p>
   <figure class="szene"><img src="{basis}bilder/anlage.png?v={stempel("bilder/anlage.png")}" srcset="{basis}bilder/anlage.png?v={stempel("bilder/anlage.png")} 1x, {basis}bilder/anlage@2x.png?v={stempel("bilder/anlage@2x.png")} 2x" width="1032" height="336" alt="{T("Textgrafik: links das NAS mit sechs Einschüben, rechts das Dock mit der Grafikkarte und drei Lüftern, dazwischen das leuchtende OCuLink-Kabel.", "Text graphic: the NAS with six drive bays on the left, the dock with the graphics card and three fans on the right, the glowing OCuLink cable between them.")}"><figcaption><span class="name">{T("Die Anlage", "The setup")}</span><span class="teile">{T("NAS · Kabel · Dock mit Karte", "NAS · cable · dock with card")}</span></figcaption></figure>
   <div class="kacheln">{kacheln}</div>
   <p class="status"><span class="konsole">[ {T("GEMESSEN", "MEASURED")} ]</span> {T(f"Stand {D.XTX_TAG['de']} · <a href='#eigenbau'>Eigenbau strata-xtx</a> {D.XTX_NAME} auf Strata {D.XTX_VER} · UGOS Pro 1.21.1 · Schätzungen sind als solche bezeichnet", f"as of {D.XTX_TAG['en']} · <a href='#eigenbau'>own build strata-xtx</a> {D.XTX_NAME} on Strata {D.XTX_VER} · UGOS Pro 1.21.1 · estimates are marked as such")}</p>

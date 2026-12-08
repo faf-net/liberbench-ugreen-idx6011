@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Schreib- und Einlesetempo über die Kontexttiefe — 17.10.2026, für die Kurven im Repo ugreen-idx6011-egpu-llm.
+"""Schreib- und Einlesetempo über die Kontexttiefe — 17.10.2026, für die Kurven im Repo liberbench-ugreen-idx6011 (bis 08.12.2026 ugreen-idx6011-egpu-llm).
 
 Je Tiefe ein frischer Prompt (eindeutiges Kennzeichen vorn, damit kein Gesprächs-Cache hilft), danach 256 neue
 Token ohne Denken. Gelesen werden die Zeiten der Engine aus `timings` (prompt_per_second, predicted_per_second,

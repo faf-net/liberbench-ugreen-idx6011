@@ -1,10 +1,12 @@
-# UGREEN iDX6011 Pro + eGPU dock + Radeon RX 7900 XTX: a 125B LLM on a NAS
+# Liberbench: UGREEN iDX6011 Pro + eGPU dock + Radeon RX 7900 XTX, a 125B LLM on a NAS
 
 **English** · [Deutsch](README.de.md)
 
 > [!TIP]
 > **The short, illustrated version of this report: [faf.net/local-ai](https://faf.net/local-ai/)**
 > One page with the setup, the charts and the key numbers. This README is the full version with every measurement and file.
+
+**Liberbench** is the name of this project: `liber`, the uncensored version in daily use, has to pass every measurement, and the name tips its hat to the Amiga Workbench. The own Strata build [strata-xtx](https://github.com/faf-net/strata-xtx), the test chain for every new Strata release and the published measurements all belong to it.
 
 A field report with working files: how I run **Qwen3.8-Flash-Next (125B, Mixture of Experts)** at **about 65 to 85
 tokens/s with a 256k context** on a UGREEN iDX6011 Pro NAS, with a Radeon RX 7900 XTX in UGREEN's OCuLink eGPU
