@@ -288,20 +288,20 @@ def seite(sp):
                + T("am Erscheinungstag", "on release day") + '</span><span class="w vgl">' + T("Kette", "chain") + "</span></div>")
     tmax, dlmax = 8, math.ceil(max(dl_mit, dl_ohne) / 100) * 100
     ZIELE = [
-        (1, "anlage", T("Ein großes Sprachmodell zu Hause", "A large language model at home"), "125B", T("auf 24 GB", "on 24 GB"), "erreicht",
+        (1, "anlage", T("Im Alltag: Chat, Agent und Bilder", "Day to day: chat, agent and images"), "125B", T("auf 24 GB", "on 24 GB"), "erreicht",
          T("125 Milliarden Parameter auf einer 24-GB-Karte im NAS: Chat, Agent und Bilder. Modell und Dokumente bleiben im Haus.",
            "125 billion parameters on a 24 GB card in the NAS: chat, agent and images. Model and documents stay at home."),
          skala([(T("Karte", "Card"), fuell(mem["vram_used_gib"], mem["vram_total_gib"]), f'{z(mem["vram_used_gib"], sp, 1)}/{z(mem["vram_total_gib"], sp, 0)} GiB', False),
                 (T("RAM, Engine", "RAM, engine"), fuell(mem["strata_rss_gib"], mem["ram_total_gib"], True), f'{z(mem["strata_rss_gib"], sp, 1)}/{z(mem["ram_total_gib"], sp, 0)} GiB', True)], prozent)),
-        (2, "versionen", T("Jede Strata-Version geprüft, alles offen", "Every Strata release tested, everything open"), str(n_versionen), T("Versionen", "releases"), "laeuft",
+        (2, "versionen", T("Stetig geprüft und gemessen", "Continuously tested and measured"), str(n_versionen), T("Versionen", "releases"), "laeuft",
          T(f"{n_versionen} Strata-Versionen gemessen; seit dem 03.12.2026 prüft eine Kette jede neue am Tag ihres Erscheinens und stellt nur bei Grün um. Skripte und Rohdaten liegen offen.",
            f"{n_versionen} Strata releases measured; since 3 Dec 2026 a chain tests every new one on the day it comes out and switches over only if everything is green. Scripts and raw data are open."),
          zaehler),
-        (3, "modell", T("Gutes Deutsch, lange Texte, keine Verweigerung", "Good German, long texts, no refusals"), de_fn_t, T("/60 Deutsch", "/60 German"), "erreicht",
+        (3, "modell", T("Klug, großer Kontext, gutes Deutsch, unzensiert", "Smart, large context, good German, uncensored"), de_fn_t, T("/60 Deutsch", "/60 German"), "erreicht",
          T(f"{de_fn_t} von 60 Punkten im blinden Deutsch-Vergleich (Qwen4: {de_q4_t}); 256K Kontext, die versteckte Zahl bis 250K in {n_gef} von {n_ges} Fällen gefunden; {spanne} von 102 Aufgaben in je {n_wdh} Läufen. Im Alltag läuft die unzensierte Fassung.",
            f"{de_fn_t} of 60 points in a blind German comparison (Qwen4: {de_q4_t}); 256K context, the hidden number found in {n_gef} of {n_ges} cases up to 250K; {spanne} of 102 tasks in {n_wdh} runs each. The uncensored version is the one in daily use."),
          skala([("Flash-Next", fuell(max(de_fn), 60), de_fn_t, False), ("Qwen4", bereich(min(de_q4), max(de_q4), 60, True), de_q4_t, True)], [(0, "0"), (50, "30"), (100, "60")])),
-        (4, "tempo", T("Antwortet sofort", "Answers right away"), gespr_t, "s", "erreicht",
+        (4, "tempo", T("Schnell", "Fast"), gespr_t, "s", "erreicht",
          T(f"Im Gespräch kommt das erste Wort nach rund {gespr_t} s, nach einem Artikel von zehn Seiten nach {zehn_t} s; geschrieben wird mit bis zu {z(bwx['agent'], sp, 0)} Token/s.",
            f"In a conversation the first word comes after about {gespr_t} s, after a ten-page article after {zehn_t} s; writing runs at up to {z(bwx['agent'], sp, 0)} tokens/s."),
          skala([(T("Gespräch", "Chat"), fuell(gespr, tmax), f"{gespr_t} s", False),
@@ -313,12 +313,15 @@ def seite(sp):
          skala([(T("Modell schreibt", "Model writing"), fuell(dl_mit, dlmax), z(dl_mit, sp, 0), False), (T("Ohne Modell", "No model"), fuell(dl_ohne, dlmax, True), z(dl_ohne, sp, 0), True)],
                [(0, "0"), (100, f"{z(dlmax, sp, 0)} MB/s")])),
     ]
+    # Seit 08.12.2026 zählt der Überblick sieben Ziele (1 klug, 2 schnell, 3 Kontext, 4 Deutsch, 5 unzensiert, 6 geprüft, 7 Alltag)
+    ZIEL_MARKE = {"anlage": T("Ziel 7", "Goal 7"), "versionen": T("Ziel 6", "Goal 6"), "modell": T("Ziele 1, 3, 4, 5", "Goals 1, 3, 4, 5"),
+                  "tempo": T("Ziel 2", "Goal 2"), "nas": T("Grundlage", "Foundation")}
     STATUS = {"erreicht": ("salbei", T("erreicht", "achieved")), "laeuft": ("bernstein", T("läuft", "running"))}
     pille = lambda st: f'<span class="pille {STATUS[st][0]}">{STATUS[st][1]}</span>'
 
     def zielkopf(nr):
         _, anker_, kurz, mw, me, st, beleg, _a = ZIELE[nr - 1]
-        return (f'<div class="zielkopf"><div class="zeile"><span class="ziel-was">{T("Ziel", "Goal")} {nr} · {e(kurz)}</span><span class="messwert">{mw}<small>{me}</small></span>{pille(st)}'
+        return (f'<div class="zielkopf"><div class="zeile"><span class="ziel-was">{ZIEL_MARKE[anker_]} · {e(kurz)}</span><span class="messwert">{mw}<small>{me}</small></span>{pille(st)}'
                 f'<a class="hoch" href="#ueberblick">↑ {T("Überblick", "Overview")}</a></div><p>{beleg}</p></div>')
 
     GRENZEN = [
@@ -330,29 +333,73 @@ def seite(sp):
         ("grenze-dock", T("entschärft", "mitigated"), T("Dock-Abriss", "Dock dropout"),
          T("Fällt das Dock bei geladenem Modell aus, startet das NAS neu; entschärft, nicht gelöst.", "If the dock drops out with a model loaded, the NAS reboots; mitigated, not solved.")),
     ]
-    erreicht_ = [str(zl[0]) for zl in ZIELE if zl[5] == "erreicht"]
-    laeuft_ = [str(zl[0]) for zl in ZIELE if zl[5] == "laeuft"]
-    ueberblick = (f'<section id="ueberblick" class="ueberblick"><div class="nr">{T("Überblick", "Overview")}</div><h2>{T("Liberbench in einer Minute", "Liberbench in one minute")}</h2>'
-                  f'<p class="vorspann">{T("Fünf Ziele, jedes an Messungen geprüft, und drei Grenzen.", "Five goals, each checked against measurements, and three limits.")}</p>'
-                  f'<div class="protokoll"><span class="schild">{T("MESSPROTOKOLL", "MEASUREMENT LOG")}</span>'
-                  f'<div class="kopfleiste"><span>{T("Ziele 1 bis 5", "Goals 1 to 5")} · {T("Stand", "as of")} {D.XTX_TAG[sp]} · {D.XTX_NAME}</span>'
-                  f'<span><b>{T("Erreicht", "Achieved")}</b> {" · ".join(erreicht_)} &nbsp;·&nbsp; <b>{T("Läuft", "Running")}</b> {" · ".join(laeuft_)}</span></div>'
-                  + "".join(f'<article class="kanal" aria-labelledby="ub-{n_}"><div class="kennung" aria-hidden="true">{n_}</div>'
-                            f'<div class="inhalt"><span class="dach2">{T("Ziel", "Goal")} {n_}</span><h3 id="ub-{n_}">{e(kurz)}</h3><p>{beleg}</p>'
-                            f'<a class="weiter" href="#{an_}">{T(f"→ ausführlich in Kapitel {n_:02d}", f"→ in detail in chapter {n_:02d}")}</a></div>'
-                            f'<div class="anzeige"><div class="anzeige-kopf"><span class="messwert">{mw}<small>{me}</small></span>{pille(st)}</div>{anz}</div></article>'
-                            for n_, an_, kurz, mw, me, st, beleg, anz in ZIELE)
-                  + f'</div><div class="grenzwerte"><p class="titel">{T("Grenzen · drei", "Limits · three")}</p><ul>'
-                  + "".join(f'<li><span class="pille gold">{p_}</span><span><a href="#{id_}"><b>{e(kopf_)}:</b></a> {t_}</span></li>' for id_, p_, kopf_, t_ in GRENZEN)
-                  + f'</ul><p class="mehr"><a href="#grenzen">{T("→ ausführlich in Kapitel 06", "→ in detail in chapter 06")}</a></p></div></section>')
+    def haus(anwendungen):
+        """Überblick „Was ist Liberbench?“ (Frank, 08.12.2026): Leitsatz, fünf Säulen, Block 6 Prüfung, Block 7 Alltag. Alle Zahlen aus den Daten."""
+        sz = lambda m_, fall: wm(m_, fall)
+        seite_t = spanne_([sz(m_, "eine_seite") for m_ in wz_], 1)
+        tr_min = min(tr["waehrend_schreiben_bilder_s"])
+        echtzeit = math.floor(tr_min / 30)          # der Clip hat 30 Bilder/s (nebenlast.json, „was“)
+        q_ = lambda k: bwx[k] / bwr[k]
+        pz = lambda k: f"+{round((q_(k) - 1) * 100)} %"
+        def zk(z_, inhalt, kl="hs-titel"):
+            return f'<span class="hs-kopf">' + (f'<span class="hs-ziffer" aria-hidden="true">{z_}</span>' if z_ else "") + f'<span class="{kl}">{inhalt}</span></span>'
+        img = (f'<img src="bilder/anlage-schlicht.png?v={stempel("bilder/anlage-schlicht.png")}" srcset="bilder/anlage-schlicht.png?v={stempel("bilder/anlage-schlicht.png")} 1x, '
+               f'bilder/anlage-schlicht@2x.png?v={stempel("bilder/anlage-schlicht@2x.png")} 2x" width="1032" height="336" loading="lazy" alt="{T("Textgrafik: links das NAS, rechts die Grafikkarte im Dock, dazwischen das Kabel.", "Text graphic: the NAS on the left, the graphics card in the dock on the right, the cable between them.")}">')
+        dach = (f'<a class="hs-teil hs-dach" href="#anlage">{zk(None, T("<em>Klug</em>, <em>unzensiert</em> und <em>privat</em>: ein großes Sprachmodell im eigenen Haus, <em>ohne Cloud</em>", "<em>Smart</em>, <em>uncensored</em> and <em>private</em>: a large language model in your own home, <em>no cloud</em>"), "hs-leitsatz")}'
+                f'<span class="hs-links"><span class="hs-wert"><b>125</b><span>{T("Mrd. Parameter – erst diese Größe trägt die fünf Säulen", "billion parameters – only this size carries the five pillars")}</span></span>'
+                f'<span class="hs-satz">{T("Es läuft auf einer außen angeschlossenen Grafikkarte am NAS; Modell und Dokumente bleiben im Haus.", "It runs on a graphics card attached to the NAS from outside; model and documents stay at home.")}</span>'
+                f'<span class="hs-nas"><b>{T("Das NAS bleibt ein NAS", "The NAS stays a NAS")}</b><span class="hs-nz"><span class="hs-z">{z(dl_mit, sp, 0)} MB/s</span><span>{T(f"Download (ohne Modell {z(dl_ohne, sp, 0)})", f"download (no model: {z(dl_ohne, sp, 0)})")}</span></span>'
+                f'<span class="hs-nz"><span class="hs-z">≥ {echtzeit}×</span><span>{T("Echtzeit, 4K-Video umwandeln", "real time, converting a 4K video")}</span></span></span></span>'
+                f'<span class="hs-tg">{img}<span class="hs-geraet" style="left:24.5%">UGREEN iDX6011 Pro</span><span class="hs-geraet" style="left:49.6%;bottom:22%">OCuLink</span>'
+                f'<span class="hs-geraet" style="left:75.6%">RX 7900 XTX {T("im Dock", "in the dock")}</span></span></a>')
+        S_ = [("1", "modell", T("Klug", "Smart"), spanne, T("von 102 Aufgaben bestanden", "of 102 tasks passed"), T(f"in je {n_wdh} Läufen, beide Fassungen", f"in {n_wdh} runs each, both versions"),
+               T("Ein eigener Aufgabensatz aus Code, Logik, Fakten und Anweisungen.", "My own task set of code, logic, facts and instructions."), T("Aufgabensatz, 102 Aufgaben", "task set, 102 tasks")),
+              ("2", "tempo", T("Schnell", "Fast"), f"{gespr_t} s", T("bis zum ersten Wort", "to the first word"), T(f"danach bis zu {z(bwx['agent'], sp, 0)} Wortteile pro Sekunde", f"then up to {z(bwx['agent'], sp, 0)} tokens per second"),
+               T(f"Eine Seite Text liest es in {seite_t} s, zehn Seiten in {zehn_t} s.", f"It reads one page of text in {seite_t} s, ten pages in {zehn_t} s."), T(f"{z(bwx['agent'], sp, 0)} Token/s · gemessen {D.XTX_TAG['de']}", f"{z(bwx['agent'], sp, 0)} tokens/s · measured {D.XTX_TAG['en']}")),
+              ("3", "modell", T("Großer Kontext", "Large context"), "256K", T("Wortteile auf einmal", "tokens at once"), T(f"versteckte Zahl bei 250K: {n_gef} von {n_ges} gefunden", f"hidden number up to 250K: {n_gef} of {n_ges} found"),
+               # 300 Buchseiten sind gemessen rund 211.000 Token (wartezeit-*.json, buch_300_seiten)
+               T("Ein Buch mit über 300 Seiten passt auf einmal hinein, und das Modell findet darin noch eine einzelne Zahl.", "A book of more than 300 pages fits in at once, and the model still finds a single number in it."), T("256K Kontext · Nadeltest 32K bis 250K", "256K context · needle test 32K to 250K")),
+              ("4", "modell", T("Gutes Deutsch", "Good German"), de_fn_t, T("von 60 Punkten", "of 60 points"), T(f"Qwen4 im selben Test: nur {de_q4_t}", f"Qwen4 in the same test: only {de_q4_t}"),
+               T("Qwen4 schreibt im selben Test deutlich schwächeres Deutsch und schied deshalb aus. Benotet wurde blind, ohne zu wissen, welches Modell schrieb.", "Qwen4 writes clearly weaker German in the same test and was ruled out for that reason. Grading was blind, without knowing which model wrote."), T("verdeckte Benotung", "blind grading")),
+              # 15 heikle Aufgaben: docs/steuervektor.de.md, Tabelle „beantwortet / ausgewichen / abgelehnt“
+              ("5", "vektor", T("Unzensiert", "Uncensored"), "15", T("von 15 heiklen Fragen beantwortet", "of 15 sensitive questions answered"), T("das Original: 11, dazu 3-mal ausgewichen, 1 abgelehnt", "the original: 11, plus 3 evasions, 1 refusal"),
+               T("Dieselben Gewichte, nur ohne die eingebauten Ablehnungen; im Alltag läuft diese Fassung.", "The same weights, only without the built-in refusals; this is the version in daily use."), T("Variante mit Steuervektor", "variant with a steering vector"))]
+        saeulen = '<div class="hs-saeulen">' + "".join(
+            f'<a class="hs-teil hs-saeule" href="#{an_}"><span class="hs-zone">{zk(n_, e(ti))}</span><span class="hs-zone"><span class="hs-wert"><b>{w_}</b><span>{ei}</span></span><span class="hs-vgl">{vg}</span></span>'
+            f'<span class="hs-zone"><span class="hs-satz">{er}</span><span class="hs-fach">{fa}</span></span></a>' for n_, an_, ti, w_, ei, vg, er, fa in S_) + "</div>"
+        # Versionsdiagramm, nur Feld B (Einlesen), ohne die Anmerkung zu 0.2.19
+        _, _, _, sv, _ = D.versionen(DATEN, sp)
+        rose = D.TON["rose"][1]
+        el = [x for x in sv.e if rose not in x]
+        sv_ = re.sub(r">B · [^<]*<", ">" + T("TOKEN/SEKUNDE", "TOKENS/SECOND") + "<", "".join(el))
+        diag = themen(f'<svg viewBox="498 92 464 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{T("Einlesetempo in Token je Sekunde über alle gemessenen Strata-Versionen, das Original und der eigene Bau strata-xtx", "Prompt reading in tokens per second across all measured Strata releases, the original and the own build strata-xtx")}">{sv_}</svg>')
+        lin = '<svg class="hs-lz" viewBox="0 0 30 10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="5" r="3.2" fill="currentColor"/></svg>'
+        rau = '<svg class="hs-lz" viewBox="0 0 30 10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4,3"/><path d="M15 1 L19 5 L15 9 L11 5 Z" fill="currentColor"/></svg>'
+        fund = (f'<a class="hs-teil hs-fundament" href="#versionen">{zk("6", T("Stetig geprüft und gemessen, mit unserem Bau verbessert", "Continuously tested and measured, improved by our own build"))}'
+                f'<span class="hs-links"><span class="hs-wert"><b>{n_versionen}</b><span>{T("Strata-Versionen gemessen, jede am Erscheinungstag", "Strata releases measured, each on its release day")}</span></span>'
+                f'<span class="hs-fork"><span class="hs-fork-kopf">{T("Unser eigener Bau: strata-xtx", "Our own build: strata-xtx")}</span>'
+                f'<span class="hs-fork-text">{T("Auf jede neue Version setzen wir einen eigenen Bau. Er liest Texte schneller ein als das Original:", "On every new release we put a build of our own. It reads text faster than the original:")}</span>'
+                f'<span class="hs-fork-zahlen"><span><b>{z(q_("4K"), sp, 1)}×</b> {T("kurze Texte", "short texts")}</span><span><b>{pz("16K")}</b> {T("mittlere", "medium")}</span><span><b>{pz("32K")}</b> {T("lange", "long")}</span></span></span>'
+                f'<span class="hs-satz hs-legende">{T("Einlesetempo je Version:", "Reading speed per release:")}'
+                f'<span class="hs-lg">{lin}<span><b>Strata</b>, {T("das Original", "the original")}</span></span><span class="hs-lg">{rau}<span><b>strata-xtx</b>, {T("unser Bau", "our build")}</span></span>'
+                f'<span class="hs-lg"><span>{T("Farbe = Textlänge", "colour = text length")}: <i class="hs-f4">4K</i> <i class="hs-f16">16K</i> <i class="hs-f32">32K</i></span></span>'
+                f'{T("In Betrieb geht nur, was alle Prüfungen besteht.", "Only what passes every test goes into use.")}</span></span>'
+                f'<span class="hs-diag">{diag}</span></a>')
+        grenzen = (f'<p class="hs-grenzen"><span class="hs-gk">{T("Drei Grenzen", "Three limits")}</span> '
+                   + " ".join(f'<a href="#{id_}">{e(kopf_)}</a>: {t_}' for id_, _p, kopf_, t_ in GRENZEN) + "</p>")
+        brucke = (f'<div class="hs-ermoeglicht"><span class="hs-pf" aria-hidden="true">↓</span><span><span class="hs-vb">{T("1 bis 6", "1 to 6")}</span> {T("stellen sicher, dass", "make sure that")} '
+                  f'<span class="hs-vs">7</span> {T("möglich wird", "becomes possible")}</span><span class="hs-pf" aria-hidden="true">↓</span></div>')
+        _, _, adesc, sa, ah = D.aufbau(DATEN, sp)
+        auf = themen(f'<svg viewBox="0 82 {D.W} {ah - 82}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{e(adesc)}">' + "".join(sa.e) + "</svg>")
+        alltag = (f'<div class="hs-teil hs-alltag">{zk("7", T("Im Alltag: Chat, Agent und Bilder, fast nichts verlässt das Haus", "Day to day: chat, agent and images, almost nothing leaves the house"))}'
+                  f'<p class="hs-alltag-text">{T("Das ist der Zweck von allem darüber: Die Ziele <b>1 bis 5</b> machen das Modell gut genug für den Alltag, <b>6</b> hält es mit jeder neuen Version so. Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus.", "This is what everything above is for: goals <b>1 to 5</b> make the model good enough for everyday use, <b>6</b> keeps it that way with every new release. Laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house.")}</p>'
+                  f'<div class="hs-diag hs-aufbau">{auf}</div>{anwendungen}</div>')
+        return (f'<section id="ueberblick" class="hs"><div class="nr">{T("Überblick", "Overview")}</div><h2>{T("Was ist Liberbench?", "What is Liberbench?")}</h2>'
+                f'<div class="hs-haus">{dach}{saeulen}{fund}{grenzen}{brucke}{alltag}</div></section>')
+
     kapitel(1, "anlage", T("Was hier läuft", "What runs here"),
             T("Auf dem NAS mit der Karte im Dock läuft, wofür man sonst einen Dienst aus der Cloud nimmt: Chat, Agent, Bilder und Programmieren, erreichbar auch über den Messenger und aus eigenen Programmen.",
               "The NAS with the card in the dock runs what you would otherwise take from a cloud service: chat, agent, images and coding, also reachable through a messenger and from your own programs."))
-    A(bild(D.aufbau, sp))
-    # Stand des Sprachmodells, aus den Messdaten des Baus im Betrieb (Frank, 05.12.2026): zieht mit XTX_VER, XTX_NAME und XTX_TAG von selbst nach
-    A(f'<p class="status"><span class="konsole">[ {T("STAND", "STATUS")} {D.XTX_TAG[sp]} ]</span> ' + T(
-        f"Das Sprachmodell läuft über Strata {XV}, in <a href='#eigenbau'>meinem Eigenbau strata-xtx</a> {D.XTX_NAME} für die RX 7900 XTX: {z(bx['agent'], sp, 1)} Token/s im Agentenlauf, {z(bx['chat'], sp, 1)} im Chat, {z(s['tps'], sp, 1)} bei langen Antworten; einen Prompt von 32K liest es mit {z(bx['32K'], sp, 0)} Token/s (das unveränderte Release: {z(br['32K'], sp, 0)}). Kontext 256K, erstes Wort im Gespräch nach rund {gespr_t} s. Jedes neue Strata-Release wird hier gegen den laufenden Stand gemessen und nur übernommen, wenn es nicht langsamer und nicht schlechter ist: <a href='#versionen'>Hält es über Versionen?</a>",
-        f"The language model runs on Strata {XV}, in <a href='#eigenbau'>my own build strata-xtx</a> {D.XTX_NAME} for the RX 7900 XTX: {z(bx['agent'], sp, 1)} tokens/s in the agent run, {z(bx['chat'], sp, 1)} in chat, {z(s['tps'], sp, 1)} with long answers; it reads a 32K prompt at {z(bx['32K'], sp, 0)} tokens/s (the unchanged release: {z(br['32K'], sp, 0)}). Context 256K, first word in a conversation after about {gespr_t} s. Every new Strata release is measured here against the running build and only taken over if it is neither slower nor worse: <a href='#versionen'>Does it hold across releases?</a>") + "</p>")
     karten = [
         (T("Chat im Browser", "Chat in the browser"), "Open WebUI",
          T("Wie ein Chat-Dienst aus der Cloud, nur kommen die Antworten von der eigenen Karte: ein Konto je Person, Verlauf, Dateien hochladen, Websuche über ein eigenes SearXNG.",
@@ -383,7 +430,8 @@ def seite(sp):
            "Any program that can talk to a cloud service in the OpenAI format can be pointed at the address in the home network instead: scripts, editor extensions, automations. No account with a provider is needed."),
          T("<b>rund 75 bis 80 Token/s</b> · eine Adresse, das Modell wählt der Aufruf", "<b>about 75 to 80 tokens/s</b> · one address, the call picks the model")),
     ]
-    A('<div class="anwendungen">' + "".join(f'<div class="anwendung"><span class="dach">{e(a)}</span><h3>{e(b)}</h3><p>{c}</p><div class="mess">{m}</div></div>' for a, b, c, m in karten) + "</div>")
+    anwendungen = '<div class="anwendungen">' + "".join(f'<div class="anwendung"><span class="dach">{e(a)}</span><h3>{e(b)}</h3><p>{c}</p><div class="mess">{m}</div></div>' for a, b, c, m in karten) + "</div>"
+    ueberblick = haus(anwendungen)
     P(T("Das Haus verlassen nur diese Dinge. Alles andere, auch jedes hochgeladene Dokument, bleibt auf den eigenen Geräten.",
         "Only these things leave your network. Everything else, including every uploaded document, stays on your own machines."))
     A(tabelle([T("Was hinausgeht", "What goes out"), T("Auf welchem Weg, und wer es sieht", "By which route, and who sees it")], [

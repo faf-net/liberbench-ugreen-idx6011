@@ -1,6 +1,6 @@
 /* Textgrafik für den Seitenkopf: NAS, OCuLink-Kabel, Dock mit Karte. Mit Licht gemalt, dann gerastert (Baustein textgrafik.js).
    Das NAS ist nach der Frontansicht des iDX6011 Pro gezeichnet: sechs nummerierte Einschübe, Anzeige rechts, Leiste mit Anschlüssen. */
-function Anlage(canvas, s) {
+function Anlage(canvas, s, schlicht) {   // schlicht: ohne Beschriftungen, für den Überblick (Beschriftung dort im HTML)
   // Tonleitern Grund, Bernstein und Stahl, dazu vier Töne für die Anzeige. Salbei fehlt mit Absicht: mittlere Grautöne fielen sonst ins Grünliche.
   var P = Textgrafik.PALETTEN.workbench, palette = P.slice(0, 17).concat(P.slice(22, 27), ['c7a854', 'e4cd85', '9a5b50', 'c07f73']);
   var tg = Textgrafik.erzeuge({ spalten: 344, zeilen: 112, palette: palette, grund: '0d0c0b', koernung: false });
@@ -106,11 +106,13 @@ function Anlage(canvas, s) {
   C.textBaseline = 'alphabetic';
   C.font = '500 ' + Math.round(11 * k) + 'px "JetBrains Mono", Consolas, monospace';
   function marke(text, x, y, farbe) { C.fillStyle = farbe; C.fillText(text, Math.round(x * m), Math.round(y * m)); }
+  if (!schlicht) {
   marke('iDX6011 PRO · 64 GB LPDDR5X', NX, NY - 12, '#a49c90'); marke('RX 7900 XTX · 24 GB GDDR6', DX0, 50, '#a49c90');
   C.textAlign = 'center'; marke('OCULINK · PCIE 4.0 X4', (K[0][0] + K[3][0]) / 2, 144, '#cc9166');   // mittig über dem Kabel
   // FAF.NET schlicht rechts im Sockel, Mono wie die übrigen Beschriftungen, dezent in Bernstein
   C.font = '500 ' + Math.round(9 * k) + 'px "JetBrains Mono", Consolas, monospace'; C.textAlign = 'end';
   marke('FAF.NET', DR - 14, 167, '#a8774f');                                                         // gedämpftes Bernstein
+  }
   C.font = '700 ' + Math.round(12 * k) + 'px "JetBrains Mono", Consolas, monospace'; C.textAlign = 'center';
   for (var z = 0; z < 6; z++) marke('0' + (z + 1), TX + z * TA + TB / 2, NY + 40, '#0d0c0b');
   C.font = '700 ' + Math.round(8 * k) + 'px "JetBrains Mono", Consolas, monospace';

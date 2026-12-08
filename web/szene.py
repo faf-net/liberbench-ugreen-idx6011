@@ -2,7 +2,7 @@
 """Rendert die Textgrafik für den Seitenkopf nach web/bilder/ (einfach und doppelt aufgelöst).
 
 Braucht den Baustein textgrafik.js (Pfad als erstes Argument) und playwright:
-  uv run --with playwright python web/szene.py <Pfad>/textgrafik.js
+  uv run --with playwright python web/szene.py <Pfad>/textgrafik.js [schlicht]
 """
 import os, sys, tempfile
 from playwright.sync_api import sync_playwright
@@ -18,8 +18,11 @@ laden = "Promise.all([document.fonts.load('500 11px \\\"JetBrains Mono\\\"'),doc
 with sync_playwright() as pw:
     try: b = pw.chromium.launch()
     except Exception: b = pw.chromium.launch(channel="chrome")
-    for s, name in ((3, "anlage"), (6, "anlage@2x")):
-        seite = f'<!DOCTYPE html><meta charset="utf-8"><style>{schriften}</style><body style="margin:0;background:#0d0c0b"><canvas id="cv"></canvas><script>{baustein}</script><script>{szene}</script><script>{laden}.then(function(){{Anlage(document.getElementById("cv"),{s});document.title="fertig"}})</script>'
+    nur = sys.argv[2] if len(sys.argv) > 2 else None      # z. B. "schlicht": nur diese Fassung neu rendern
+    for s, name, schlicht in ((3, "anlage", 0), (6, "anlage@2x", 0), (3, "anlage-schlicht", 1), (6, "anlage-schlicht@2x", 1)):
+        if nur and (nur == "schlicht") != bool(schlicht):
+            continue
+        seite = f'<!DOCTYPE html><meta charset="utf-8"><style>{schriften}</style><body style="margin:0;background:#0d0c0b"><canvas id="cv"></canvas><script>{baustein}</script><script>{szene}</script><script>{laden}.then(function(){{Anlage(document.getElementById("cv"),{s},{schlicht});document.title="fertig"}})</script>'
         t = tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8"); t.write(seite); t.close()
         p = b.new_page(viewport={"width": 344 * s, "height": 112 * s}, device_scale_factor=1)
         p.goto("file:///" + t.name.replace("\\", "/")); p.wait_for_function('document.title === "fertig"')

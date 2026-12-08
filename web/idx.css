@@ -198,3 +198,73 @@ section.anhang h2{font-size:clamp(24px,3vw,32px)}
  .grenzwerte li{grid-template-columns:1fr}
  .zielkopf .hoch{margin-left:0}
 }
+
+/* ===== Überblick „Was ist Liberbench?“ als Haus (08.12.2026): Leitsatz, fünf Säulen, Prüfung, Alltag ===== */
+.hs-haus{display:grid;gap:14px;margin-top:20px}
+.hs-teil{display:block;position:relative;text-decoration:none;color:var(--schrift);background:var(--panel);border:1px solid var(--linie);border-radius:6px;padding:20px 22px}
+a.hs-teil:hover{border-color:var(--bernstein)}
+a.hs-teil:hover .hs-titel{text-decoration:underline;text-decoration-color:var(--bernstein);text-decoration-thickness:1px;text-underline-offset:4px}
+.hs-kopf{display:flex;align-items:baseline;gap:14px;grid-column:1/-1;margin-bottom:8px;min-width:0}
+.hs-ziffer{font:italic 400 56px/.9 "Instrument Serif",Georgia,serif;color:transparent;-webkit-text-stroke:1.4px var(--bernstein);flex:none}
+.hs-titel{font:400 34px/1.05 "Instrument Serif",Georgia,serif;color:var(--fett);letter-spacing:-.01em;white-space:nowrap;min-width:0}
+.hs-leitsatz{font:400 clamp(20px,2.95vw,34px)/1.1 "Instrument Serif",Georgia,serif;color:var(--fett);letter-spacing:-.01em;white-space:nowrap}
+.hs-leitsatz em{font-style:normal;color:var(--status-bernstein)}
+.hs-wert{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin-bottom:6px}
+.hs-wert b{font:700 28px/1.1 "JetBrains Mono",ui-monospace,monospace;color:var(--fett);letter-spacing:-.02em}
+.hs-wert>span{font-size:14.5px;color:var(--schrift)}
+.hs-satz{display:block;font-size:15px;line-height:1.45;color:var(--gedaempft)}
+.hs-fach{display:block;font:11px/1.45 "JetBrains Mono",ui-monospace,monospace;color:var(--gedaempft);opacity:.85;margin-top:8px}
+.hs-vgl{display:block;font-size:13px;line-height:1.4;color:var(--schrift)}
+/* Block oben */
+.hs-dach{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:18px 28px;align-items:center}
+.hs-links{display:block;min-width:0}
+.hs-nas{display:block;margin-top:14px;padding:10px 12px;background:var(--marker-salbei);border-left:3px solid var(--salbei);border-radius:0 3px 3px 0;font-size:14px;line-height:1.4}
+.hs-nas>b{display:block;font:400 22px/1.15 "Instrument Serif",Georgia,serif;color:var(--fett);margin-bottom:2px}
+.hs-nz{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:baseline}
+.hs-z{font:700 14px "JetBrains Mono",ui-monospace,monospace;color:var(--fett)}
+.hs-tg{display:block;position:relative;min-width:0}
+.hs-tg img{display:block;width:100%;height:auto;border-radius:3px;border:1px solid var(--linie)}
+.hs-geraet{position:absolute;bottom:5%;transform:translateX(-50%);font:11px/1 "JetBrains Mono",ui-monospace,monospace;color:#a49c90;white-space:nowrap}
+/* Säulen */
+.hs-saeulen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto;gap:12px}
+.hs-saeule{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:20px 16px;border-top:4px solid var(--bernstein);background:repeating-linear-gradient(135deg,transparent 0 10px,var(--rille) 10px 11px),var(--panel)}
+.hs-saeule .hs-kopf{gap:10px}
+.hs-saeule .hs-ziffer{font-size:40px}
+.hs-saeule .hs-titel{font-size:clamp(21px,2.1vw,26px)}
+.hs-zone{display:block;padding:14px 0}
+.hs-zone:first-child{padding-top:0}
+.hs-zone:last-child{padding-bottom:0}
+.hs-zone+.hs-zone{border-top:1px dashed var(--linie)}
+/* Block 6 */
+.hs-fundament{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:8px 28px;align-items:start;border-top:4px solid var(--bernstein);background:repeating-linear-gradient(135deg,transparent 0 10px,var(--rille) 10px 11px),var(--panel)}
+.hs-fork{display:block;margin-top:16px;padding:14px 16px;background:var(--marker-salbei);border-left:3px solid var(--salbei);border-radius:0 3px 3px 0}
+.hs-fork-kopf{display:block;font:700 13px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;color:var(--status-salbei);margin-bottom:6px}
+.hs-fork-text{display:block;font-size:15px;line-height:1.45}
+.hs-fork-zahlen{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 4px;font-size:13px;color:var(--gedaempft)}
+.hs-fork-zahlen b{font:700 18px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--fett);margin-right:3px}
+.hs-legende{margin-top:12px}
+.hs-lg{display:flex;align-items:center;gap:8px;margin:5px 0;color:var(--schrift)}
+.hs-lg b{color:var(--fett)}
+.hs-lz{width:30px;height:10px;flex:none;color:var(--gedaempft)}
+.hs-legende i{font:700 12.5px "JetBrains Mono",ui-monospace,monospace;font-style:normal}
+.hs-f4{color:var(--bernstein)}.hs-f16{color:var(--stahl)}.hs-f32{color:var(--petrol)}
+.hs-diag{display:block;min-width:0}
+.hs-diag svg{display:block;width:100%;height:auto}
+.hs-grenzen{font-size:14px;line-height:1.55;color:var(--gedaempft);margin:-4px 0 0;max-width:none}
+.hs-gk{font:500 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
+.hs-grenzen a{color:var(--schrift);text-decoration-color:var(--rand-bedien);text-underline-offset:3px}
+/* Brücke und Block 7 */
+.hs-ermoeglicht{display:flex;align-items:center;gap:18px;margin:10px 0;font:400 clamp(26px,3vw,36px)/1 "Instrument Serif",Georgia,serif;color:var(--fett);white-space:nowrap}
+.hs-ermoeglicht::before,.hs-ermoeglicht::after{content:"";flex:1;height:2px;background:linear-gradient(to right,var(--bernstein),var(--salbei))}
+.hs-vb{color:var(--status-bernstein)}.hs-vs{color:var(--status-salbei)}
+.hs-pf{font:700 22px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--salbei)}
+.hs-alltag{border-top:4px solid var(--salbei)}
+.hs-alltag-text{color:var(--schrift);font-size:15.5px;max-width:none;margin:4px 0 14px}
+.hs-aufbau{margin-bottom:20px}
+.hs-alltag .anwendungen{margin-top:0}
+@media (max-width:1020px){.hs-saeulen{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}.hs-saeule{grid-row:auto;grid-template-rows:none}.hs-fundament{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.hs-leitsatz,.hs-fundament .hs-titel,.hs-alltag .hs-titel{white-space:normal}}
+@media (max-width:760px){.hs-dach{grid-template-columns:minmax(0,1fr)}.hs-titel{font-size:30px}}
+@media (max-width:700px){.hs-saeulen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.hs-geraet{font-size:8px}.hs-ermoeglicht{white-space:normal;text-align:center;font-size:24px;gap:10px}}
+@media (max-width:480px){.hs-saeulen{grid-template-columns:minmax(0,1fr)}.hs-ziffer{font-size:48px}.hs-teil{padding:16px}}
