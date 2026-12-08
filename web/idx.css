@@ -205,7 +205,7 @@ section.anhang h2{font-size:clamp(24px,3vw,32px)}
 a.hs-teil:hover{border-color:var(--bernstein)}
 a.hs-teil:hover .hs-titel{text-decoration:underline;text-decoration-color:var(--bernstein);text-decoration-thickness:1px;text-underline-offset:4px}
 .hs-kopf{display:flex;align-items:baseline;gap:14px;grid-column:1/-1;margin-bottom:8px;min-width:0}
-.hs-ziffer{font:italic 400 56px/.9 "Instrument Serif",Georgia,serif;color:transparent;-webkit-text-stroke:1.4px var(--bernstein);flex:none}
+.hs-ziffer{font:italic 400 56px/.9 "Instrument Serif",Georgia,serif;color:var(--bernstein);flex:none}
 .hs-titel{font:400 34px/1.05 "Instrument Serif",Georgia,serif;color:var(--fett);letter-spacing:-.01em;white-space:nowrap;min-width:0}
 .hs-leitsatz{font:400 clamp(20px,2.95vw,34px)/1.1 "Instrument Serif",Georgia,serif;color:var(--fett);letter-spacing:-.01em;white-space:nowrap}
 .hs-leitsatz em{font-style:normal;color:var(--status-bernstein)}
