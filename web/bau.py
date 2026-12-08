@@ -489,10 +489,12 @@ def seite(sp):
         A(bild(D.qualitaet, sp))
         P(T("Das kleine Modell schreibt fast doppelt so schnell, denkt aber viel länger nach: 2,7-mal so viele Token für dieselben Aufgaben, und in neun Aufgaben war das Denkbudget aufgebraucht, bevor eine Antwort kam. Dafür lässt es den Arbeitsspeicher des NAS frei. Wer vor allem ein NAS will und gelegentlich chattet, ist mit dem kleinen Modell auf der Karte gut bedient; für einen Agenten und lange Texte lohnt das große.",
             "The small model writes almost twice as fast but thinks much longer: 2.7 times as many tokens for the same tasks, and in nine tasks the reasoning budget was used up before an answer came. In return it leaves the RAM of the NAS free. If you mainly want a NAS and chat now and then, the small model on the card serves you well; for an agent and long texts the big one pays off."))
+    nach("deutsch_neun")      # Diagramm „Schnell und gutes Deutsch zugleich“ gehört zu Ziel 4 (Frank, 09.12.2026)
     A(f"<h3>{T('Neun Modelle und Fassungen auf derselben Karte', 'Nine models and versions on the same card')}</h3>")
     A(bild(D.dicht_moe, sp))
     P(T("Auf der Karte laufen auch kleinere Modelle, die ganz in den Grafikspeicher passen. Zwei dichte Modelle schreiben halb so schnell wie das 125B-Modell und bestehen nicht mehr Aufgaben. UGREENs mitgeliefertes Qwen 3.5 schreibt am schnellsten, hat aber das schwächste Deutsch und besteht die wenigsten Aufgaben. Schnell und gut im Deutschen zugleich sind nur die Fassungen des 125B-Modells; die unzensierte liegt im Deutschen vorn. Qwen4-35B-A3B, im Dezember bei 256K Kontext gemessen, schreibt als IQ4_XS schneller als das 125B-Modell, bleibt im Deutschen aber in jeder Quant-Stufe unter der Schwelle. Die übrigen Zahlen dieses Diagramms stammen von Strata 0.2.12; ein bis zwei Aufgaben kippen zwischen zwei Läufen derselben Version. Das Deutsch hat ein Sprachmodell verdeckt benotet, das nicht wusste, welche Antwort von welchem Modell stammt (keines der Modelle im Diagramm); gegen Handnoten ist es nicht kalibriert.",
         "Smaller models that fit entirely into video memory run on the card as well. Two dense models write at half the speed of the 125B model and do not pass more tasks. UGREEN's bundled Qwen 3.5 writes fastest but has the weakest German and passes the fewest tasks. Only the versions of the 125B model are both fast and good at German; the uncensored one leads in German. Qwen4-35B-A3B, measured in December at 256K context, writes faster than the 125B model as IQ4_XS but stays below the threshold in German at every quant. The other numbers in this chart are from Strata 0.2.12; one or two tasks flip between two runs of the same release. German was graded blind by a language model that did not know which answer came from which model (none of the models in the chart); it is not calibrated against hand grades."))
+    nach("klug")
     A(f"<h3>{T('Und gegen ein Modell aus der Cloud?', 'And against a model in the cloud?')}</h3>")
     A(bild(D.cloud_vergleich, sp))
     # Verworfene Alternativen (bis 03.12.2026 als vier Absätze in Kapitel 2): größere Quants von der NVMe (20./21.11.), Hy4-Flash (21. bis 23.11.), OrcaRouter und Inkling 2 Mini (22./23.11.)
@@ -682,7 +684,7 @@ def seite(sp):
            "256K tokens fit in at once, a book of more than 300 pages. What matters is whether the model still finds what it is looking for, and how fast it reads that much."), ["kontext"]),
         (5, "deutsch", T("Gutes Deutsch", "Good German"), T("Ziel 4", "Goal 4"),
          T("Deutsch ist ein hartes Kriterium: Ein Modell, das hier schwach ist, kommt nicht in Frage, egal wie schnell es ist.",
-           "German is a hard criterion: a model that is weak here does not qualify, however fast it is."), ["deutsch", "deutsch_krit", "deutsch_alt"]),
+           "German is a hard criterion: a model that is weak here does not qualify, however fast it is."), ["deutsch", "deutsch_neun", "deutsch_krit", "deutsch_alt"]),
         (6, "vektor", T("Unzensiert", "Uncensored"), T("Ziel 5", "Goal 5"), None, ["unzensiert"]),
         (7, "versionen", T("Stetig geprüft und gemessen, mit unserem Bau verbessert", "Continuously tested and measured, improved by our own build"), T("Ziel 6", "Goal 6"), None, ["geprueft", "eigenbau"]),
         (8, "alltag", T("Im Alltag", "Day to day"), T("Ziel 7", "Goal 7"),
