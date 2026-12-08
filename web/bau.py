@@ -604,7 +604,7 @@ def seite(sp):
 {rumpf}
 </main>
 <footer>
-  <p><a href="{readme}">github.com/faf-net/ugreen-idx6011-egpu-llm</a> · MIT · {T("Stand", "build")} {time.strftime("%d.%m.%Y" if not en else "%d %b %Y")}{" · " + stand() if stand() else ""} · <a href="../">faf.net</a></p>
+  <p><a href="{readme}">github.com/faf-net/liberbench-ugreen-idx6011</a> · MIT · {T("Stand", "build")} {time.strftime("%d.%m.%Y" if not en else "%d %b %Y")}{" · " + stand() if stand() else ""} · <a href="../">faf.net</a></p>
   <p class="eof">[ EOF ]</p>
 </footer>
 </body>
