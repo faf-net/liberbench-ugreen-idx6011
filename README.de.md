@@ -67,6 +67,7 @@ Die beiden jüngsten Versionen; alle früheren mit Tabellen und Rohdaten in [doc
 
 Hier läuft nicht das Strata-Release, sondern mein Eigenbau [strata-xtx](https://github.com/faf-net/strata-xtx): dasselbe Strata mit einem kleinen Patch, der auf dieser Karte von selbst einschaltet, was das Einlesen beschleunigt. Was das gegenüber dem unveränderten Release bringt, beide auf Strata 0.2.29 und am 08.12.2026 auf derselben Maschine gemessen:
 
+<!-- zahlen:vergleich -->
 | | Release 0.2.29 | **strata-xtx** `0.2.29-xtx3` |
 |---|---:|---:|
 | Prompt einlesen, 4K | 843 Token/s | **1.601 Token/s** (1,9×) |
@@ -76,8 +77,9 @@ Hier läuft nicht das Strata-Release, sondern mein Eigenbau [strata-xtx](https:/
 | Warten auf das erste Wort, Prompt mit 250.000 Token | 102 s | **79 s** |
 | Schreiben im Chat | 72,9 Token/s | 82,5 Token/s |
 | Schreiben im Agentenlauf | 78,0 Token/s | 86,4 Token/s |
-| Qualität, eigener Aufgabensatz (102 Aufgaben) | gleich (auf 0.2.16 verglichen) | 96–98 in sechs Läufen, beide Fassungen |
+| Qualität, eigener Aufgabensatz (102 Aufgaben) | gleich (auf 0.2.16 verglichen) | 96–98 in je 6 Läufen, beide Fassungen |
 | Arbeitsspeicher, Kaltstart | gleich | gleich |
+<!-- /zahlen:vergleich -->
 
 - **Einlesen:** `tools/strata_bench.py --long`, Median aus drei Läufen im Wechsel. **Warten:** `tools/needle_bench.py` mit dem Original, die versteckte Zahl jedes Mal gefunden. Das Release 0.2.29 bringt für die Karte kein neues Engine-Paket und läuft mit der Engine 0.1.73 aus 0.2.25 und Control 0.1.77; der Eigenbau ist aus dem Quelltext von 0.2.29 gebaut. Den Nadeltest des Release habe ich deshalb nicht wiederholt: Die 45 und 102 s stammen vom 04.12., mit derselben Engine.
 - **Qualität:** auf 0.2.29 in sechs Läufen je 96 bis 98 von 102, bei beiden Fassungen ([Wie genau sind die Zahlen?](#wie-genau-sind-die-zahlen)). Über meine Bauten auf 0.2.15 bis 0.2.29 landen beide je nach Lauf bei 95 bis 98, auf dem unveränderten Release 0.2.16 war es dasselbe. Zählung am 03.12.2026 neu bewertet ([warum](docs/releases.de.md#korrektur-03122026-aufgabensatz-neu-bewertet)).
@@ -90,14 +92,16 @@ Was der Eigenbau anders macht, wie er geprüft ist und wie er entstand: [Abschni
 
 ## Auf einen Blick
 
+<!-- zahlen:blick -->
 | | |
 |---|---|
-| Schreiben | 58 bis 86 Token/s, je nach Text: 86,4 im Agentenlauf, 82,5 bei kurzen Chat-Antworten, 68–71 bei langen Antworten, 58–65 direkt nach einem frischen langen Prompt |
-| Prompt einlesen | **2.400–3.500 Token/s ab 16K**: 19 s für 65K Token, 1,2 bis 1,3 min für 248K |
+| Schreiben | 60 bis 86 Token/s, je nach Text: 86,4 im Agentenlauf, 82,5 bei kurzen Chat-Antworten, 68–71 bei langen Antworten, 60–65 direkt nach einem frischen langen Prompt |
+| Prompt einlesen | **2.350–3.500 Token/s ab 16K**: 19 s für 65K Token, 1,2 min für 248K |
 | Kontext | 256K, die Nadel wurde bis 250K mit beiden Fassungen in 7 von 7 Fällen gefunden |
 | Speicher | 56–59 GiB der 64 GB RAM belegt, die 24-GB-Karte ist voll |
-| Strom | 1,5 bis 1,6 Wh je 1.000 geschriebene Token; NAS und Dock ziehen beim Schreiben 370 bis 400 W, im Leerlauf 59–80 W |
+| Strom | 1,5 bis 1,6 Wh je 1.000 geschriebene Token; NAS und Dock ziehen beim Schreiben 380 bis 383 W, im Leerlauf 60–62 W |
 | Größtes Risiko | ein Dock-Abriss bei geladenem Modell startet das NAS neu (Kernel-Fehler, entschärft) |
+<!-- /zahlen:blick -->
 
 Alle Werte dieser Tabelle sind mit strata-xtx gemessen. Was das unveränderte Release auf derselben Karte schafft, steht in der [Tabelle oben](#strata-xtx-gegen-das-standard-release).
 

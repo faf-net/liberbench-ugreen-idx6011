@@ -66,6 +66,7 @@ The two latest releases; all earlier ones with tables and raw data in [docs/rele
 
 What runs here is not the Strata release but my own build [strata-xtx](https://github.com/faf-net/strata-xtx): the same Strata with a small patch that, on this card, turns on by itself what speeds up prompt reading. What that brings over the unchanged release, both on Strata 0.2.29 and measured on the same machine on 8 Dec 2026:
 
+<!-- zahlen:vergleich -->
 | | Release 0.2.29 | **strata-xtx** `0.2.29-xtx3` |
 |---|---:|---:|
 | Reading a prompt, 4K | 843 tokens/s | **1,601 tokens/s** (1.9×) |
@@ -75,8 +76,9 @@ What runs here is not the Strata release but my own build [strata-xtx](https://g
 | Wait for the first word, prompt of 250,000 tokens | 102 s | **79 s** |
 | Decode in chat | 72.9 tokens/s | 82.5 tokens/s |
 | Decode in an agent run | 78.0 tokens/s | 86.4 tokens/s |
-| Quality, my own task set (102 tasks) | same (compared on 0.2.16) | 96–98 in six runs, both versions |
+| Quality, my own task set (102 tasks) | same (compared on 0.2.16) | 96–98 in 6 runs each, both versions |
 | Memory, cold start | same | same |
+<!-- /zahlen:vergleich -->
 
 - **Reading:** `tools/strata_bench.py --long`, median of three alternating runs. **Wait:** `tools/needle_bench.py` with the original, the hidden number found every time. The 0.2.29 release brings no new engine package for the card and runs engine 0.1.73 from 0.2.25 with control 0.1.77; my own build is built from the 0.2.29 source. So I did not repeat the needle test of the release: the 45 and 102 s are from 4 Dec, with the same engine.
 - **Quality:** on 0.2.29 96 to 98 of 102 in six runs, for both versions ([How exact are the numbers?](#how-exact-are-the-numbers)). Across my builds on 0.2.15 to 0.2.29 both land at 95 to 98 depending on the run, and on the unchanged 0.2.16 release it was the same. Counts re-graded on 3 Dec 2026 ([why](docs/releases.md#correction-3-dec-2026-re-graded-task-counts)).
@@ -89,14 +91,16 @@ What my own build does differently, how it is checked and how it came about: [se
 
 ## At a glance
 
+<!-- zahlen:blick -->
 | | |
 |---|---|
-| Writing | 58 to 86 tokens/s, depending on the text: 86.4 in an agent run, 82.5 with short chat answers, 68–71 with long answers, 58–65 right after a fresh long prompt |
-| Reading a prompt | **2,400–3,500 tokens/s from 16K on**: 19 s for 65K tokens, 1.2 to 1.3 min for 248K |
+| Writing | 60 to 86 tokens/s, depending on the text: 86.4 in an agent run, 82.5 with short chat answers, 68–71 with long answers, 60–65 right after a fresh long prompt |
+| Reading a prompt | **2,350–3,500 tokens/s from 16K on**: 19 s for 65K tokens, 1.2 min for 248K |
 | Context | 256K, the needle was found 7 of 7 times up to 250K with both versions |
 | Memory | 56–59 GiB of the 64 GB RAM in use, the 24 GB card is full |
-| Power | 1.5 to 1.6 Wh per 1,000 tokens written; NAS and dock draw 370 to 400 W while writing, 59–80 W idle |
+| Power | 1.5 to 1.6 Wh per 1,000 tokens written; NAS and dock draw 380 to 383 W while writing, 60–62 W idle |
 | Biggest risk | a dock dropout with a model loaded reboots the NAS (kernel bug, mitigated) |
+<!-- /zahlen:blick -->
 
 All values in this table are measured with strata-xtx. What the unchanged release does on the same card is in the [table above](#strata-xtx-against-the-standard-release).
 
