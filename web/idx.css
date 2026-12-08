@@ -212,3 +212,5 @@ a.hs-teil:hover .hs-titel{text-decoration:underline;text-decoration-color:var(--
 .anwendung .raus.im{background:var(--marker-salbei);border-left-color:var(--salbei)}
 .anwendung .rk{font:700 10.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--status-stahl);margin-right:6px}
 .anwendung .raus.im .rk{color:var(--status-salbei)}
+/* Kapitelköpfe: dieselbe Ziffer wie im Überblick (09.12.2026) */
+h2 .kz{font-style:italic;color:var(--bernstein);margin-right:.28em}

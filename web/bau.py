@@ -463,8 +463,8 @@ def seite(sp):
       + f' <a href="{GH}/blob/main/messen/daten/2026-12-04-qwen4-35b-a3b/README{T(".de", "")}.md">' + T("Messung und Vorgehen", "Measurement and method") + "</a></p></div>")
     nach("kontext")
     A(f"<h3>{T('Nadeltest und Tiefenreihe', 'Needle test and depth series')}</h3>")
-    P(T(f"Das Modell läuft mit 256K Token Kontext. Im Nadeltest (Stratas <code>needle_bench.py</code>, {D.XTX_TAG['de']} auf {D.XTX_NAME}) steckt ein Codewort bei 32K und 128K in 10, 50 und 90 % Tiefe und bei 250K in der Mitte: Gefunden wurde es <b>in {n_gef} von {n_ges} Fällen</b>, mit dem Original und mit der unzensierten Fassung. Wie lange so ein Prompt bis zum ersten Wort braucht, steht in <a href=\"#warten\">Kapitel 04</a>.",
-        f"The model runs with 256K tokens of context. In the needle test (Strata's <code>needle_bench.py</code>, {D.XTX_TAG['en']} on {D.XTX_NAME}) a code word sits at 10, 50 and 90 % depth at 32K and 128K and in the middle at 250K: it was found <b>in {n_gef} of {n_ges} cases</b>, with the original and with the uncensored version. How long such a prompt takes to the first word is in <a href=\"#warten\">chapter 04</a>."))
+    P(T(f"Das Modell läuft mit 256K Token Kontext. Im Nadeltest (Stratas <code>needle_bench.py</code>, {D.XTX_TAG['de']} auf {D.XTX_NAME}) steckt ein Codewort bei 32K und 128K in 10, 50 und 90 % Tiefe und bei 250K in der Mitte: Gefunden wurde es <b>in {n_gef} von {n_ges} Fällen</b>, mit dem Original und mit der unzensierten Fassung. Wie lange so ein Prompt bis zum ersten Wort braucht, steht bei <a href=\"#warten\">Kapitel 04</a>.",
+        f"The model runs with 256K tokens of context. In the needle test (Strata's <code>needle_bench.py</code>, {D.XTX_TAG['en']} on {D.XTX_NAME}) a code word sits at 10, 50 and 90 % depth at 32K and 128K and in the middle at 250K: it was found <b>in {n_gef} of {n_ges} cases</b>, with the original and with the uncensored version. How long such a prompt takes to the first word is under <a href=\"#warten\">chapter 04</a>."))
     A(bild(D.tiefe, sp))
     P(T(f"Das Schreibtempo bleibt von 1K bis 248K Token Kontext bei {schreib_sp[0]} bis {schreib_sp[1]} Token je Sekunde. Ab 16K liest mein Eigenbau {z(ab16[0], sp, 0)} bis {z(ab16[1], sp, 0)} Token je Sekunde, das unveränderte Release bei 16K und 32K {z(br['16K'], sp, 0)} und {z(br['32K'], sp, 0)}, über eine PCIe-Anbindung mit nur vier Lanes (<a href=\"#eigenbau\">Anhang A1</a>).",
         f"Decode speed stays at {schreib_sp[0]} to {schreib_sp[1]} tokens per second between 1K and 248K tokens of context. From 16K on my own build reads {z(ab16[0], sp, 0)} to {z(ab16[1], sp, 0)} tokens per second, the unchanged release {z(br['16K'], sp, 0)} and {z(br['32K'], sp, 0)} at 16K and 32K, over a PCIe link with only four lanes (<a href=\"#eigenbau\">appendix A1</a>)."))
@@ -696,15 +696,18 @@ def seite(sp):
     assert benutzt == set(eimer) - {"_"} and not eimer.get("_"), f"Fächer ohne Kapitel: {set(eimer) - benutzt}"
     teile = []
     for nr_, an_, ti_, ziel_, einl_, faecher in KAPITEL:
-        teile.append(('<span id="modell"></span>' if an_ == "klug" else "") + f'<section id="{an_}"><div class="nr">{nr_:02d}{" · " + ziel_ if ziel_ else ""}</div><h2>{e(ti_)}</h2>' + (f'<p class="vorspann">{einl_}</p>' if einl_ else ""))
+        zn_ = ziel_.split()[-1] if ziel_ and ziel_.split()[-1].isdigit() else None
+        kopf_ = (f'<h2><span class="kz" aria-hidden="true">{zn_}</span>{e(ti_)}</h2>' if zn_ else
+                 (f'<div class="nr">{ziel_}</div>' if ziel_ else "") + f'<h2>{e(ti_)}</h2>')
+        teile.append(('<span id="modell"></span>' if an_ == "klug" else "") + f'<section id="{an_}">{kopf_}' + (f'<p class="vorspann">{einl_}</p>' if einl_ else ""))
         for f in faecher:
             teile += eimer[f]
         teile.append("</section>")
     rumpf = "\n".join(teile)
     # Verweise „Kapitel 05“ usw. auf die neue Nummer des Kapitels ziehen, in dem der Anker steht
     wo = {}
-    for nr_, an_, *_r in KAPITEL:
-        wo[an_] = nr_
+    for nr_, an_, ti_, ziel_, *_r in KAPITEL:
+        wo[an_] = (ziel_ or T("Grenzen", "Limits")) if an_ != "anlage" else T("Grundlage", "Foundation")
     for m_ in re.finditer(r'<section id="([\w-]+)">', rumpf):
         pass
     abschnitte = re.split(r'(?=<section id=")', rumpf)
@@ -714,7 +717,7 @@ def seite(sp):
             for i_ in re.findall(r'id="([\w-]+)"', ab):
                 wo.setdefault(i_, wo[k_.group(1)])
     rumpf = re.sub(r'(<a href="#([\w-]+)">)(Kapitel|chapter|Anhang|appendix) [0-9A]+(</a>)',
-                   lambda m_: f'{m_.group(1)}{T("Kapitel", "chapter")} {wo.get(m_.group(2), 0):02d}{m_.group(4)}' if m_.group(2) in wo else m_.group(0), rumpf)
+                   lambda m_: f'{m_.group(1)}{wo[m_.group(2)]}{m_.group(4)}' if m_.group(2) in wo else m_.group(0), rumpf)
     titel = T("Lokale KI auf dem NAS", "Local AI on a NAS")
     # Für Suchmaschinen: der Seitentitel nennt die Geräte, nach denen gesucht wird (höchstens 60 Zeichen), die Beschreibung bleibt unter 155 Zeichen.
     seotitel = T("Lokale KI auf dem NAS: UGREEN iDX6011 Pro mit RX 7900 XTX", "Local AI on a NAS: UGREEN iDX6011 Pro with RX 7900 XTX eGPU")
