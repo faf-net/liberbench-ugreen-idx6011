@@ -111,7 +111,7 @@ Alle Werte dieser Tabelle sind mit strata-xtx gemessen. Was das unveränderte Re
 - **Was läuft heute?** [strata-xtx gegen das Standard-Release](#strata-xtx-gegen-das-standard-release) in Zahlen, [der Eigenbau im Einzelnen](#der-eigenbau-strata-xtx-die-schalter-fürs-einlesen-im-code) und [die Übersicht aller Versionen](#strata-versionen-auf-dieser-karte)
 - **Wie baue ich es nach?** [Starten](#starten), [Docker-Image](#volle-geschwindigkeit-im-docker-image), [Was ich an UGOS ändern musste](#was-ich-an-ugos-ändern-musste), [Bauen](#bauen)
 - **Was kann schiefgehen?** [Dock und Anbindung](#dock-und-anbindung-was-man-wissen-muss) und [das größte offene Risiko](#das-größte-offene-risiko-ein-dock-abriss-startet-das-nas-neu)
-- **Zum Vertiefen:** [jede Version im Einzelnen](docs/releases.de.md) · [der Eigenbau strata-xtx und die Schalter, aus denen er entstand](docs/schalter.de.md) · [die Dock-Störungen und ihre zwei Wochenuhren](docs/dock.de.md) · [wie der Agent weniger erfindet](docs/agent.de.md) · [Bilder mit ComfyUI](docs/comfyui.de.md)
+- **Zum Vertiefen:** [jede Version im Einzelnen](docs/releases.de.md) · [der Eigenbau strata-xtx und die Schalter, aus denen er entstand](docs/schalter.de.md) · [die Dock-Störungen und ihre zwei Wochenuhren](docs/dock.de.md) · [wie der Agent weniger erfindet](docs/agent.de.md) · [Bilder mit ComfyUI](docs/comfyui.de.md) · [frühere Messungen und Herleitungen](docs/geschichte.de.md)
 
 ## Die Kombination
 
@@ -140,19 +140,7 @@ Dock-Karte greift. Geräte je Container ausdrücklich zuordnen. UGOS (1.21.1) f�
 
 ## Gemessen
 
-Die erste Messung, im Oktober 2026 mit der damals selbst gebauten Engine (Strata 0.1.44.1) gegen Ollama: alle Werte mit `messen/bench.py`, jeweils Median aus 3 Läufen. Die Tabelle zeigt, warum ich bei Strata geblieben bin; die heutigen Werte auf dem Eigenbau stehen in den Abschnitten darunter (ein Prompt von 32.000 Token ist heute in rund 10 s eingelesen).
-
-| | Ollama, Qwen3.8 27B | **Strata, Flash-Next IQ3_XXS** | Strata, Flash-Next IQ2_XS |
-|---|---|---|---|
-| Schreiben, lange Antwort | 31,2 T/s | **64–70 T/s** | 76,5 T/s |
-| 32.000 Token einlesen | 42,7 s | **25–26 s** | 24,0 s |
-| Agenten-Sitzung, 6 Runden Programmieren | 162,5 s | **48–54 s** | 35,7 s |
-| Kontext | 64k | **256k** (mit 249.928 Token getestet) | 256k |
-| RAM der ganzen Maschine | 21,7 GiB | 53,4 GiB | 48,9 GiB |
-| Leistung der Karte beim Schreiben | 322 W | 283 W | 288 W |
-| Qualität laut Quantisierer | – | 99,4 % des vollen Modells | 95,7 % |
-
-Karte im Leerlauf ohne geladenes Modell: rund 9 W, 44–51 °C.
+Die erste Messung gegen Ollama (Oktober 2026, Strata 0.1.44.1), die zeigt, warum ich bei Strata geblieben bin, steht in [docs/geschichte.de.md](docs/geschichte.de.md#die-erste-messung-gegen-ollama-oktober-2026); die heutigen Werte auf dem Eigenbau stehen in den Abschnitten darunter (ein Prompt von 32.000 Token ist heute in rund 10 s eingelesen).
 
 ### Tempo über die Kontexttiefe (1K bis 248K)
 
@@ -175,9 +163,7 @@ Betriebskonfiguration (`messen/daten/tiefe-20261116.jsonl`). „Ohne MTP-Kopf“
 strata-xtx ist als `0.2.29-xtx3` am 08.12. gemessen, das Release ist hier 0.2.14 vom 16.11.: Eine Tiefenreihe mit dem Release 0.2.29 gibt es nicht, den Vergleich auf derselben Basis und am selben Tag zeigt die [Tabelle oben](#strata-xtx-gegen-das-standard-release). Die Prompt-Token nennen den Lauf des Eigenbaus. Die unzensierte Fassung (`liber`) liest auf dem Eigenbau 743 / 1.507 / 2.373 / 3.490 / 3.459 / 3.392 Token/s und schreibt 63,8 / 63,8 / 63,8 / 58,0 / 65,0 / 58,2 Token/s in denselben sechs Tiefen. Ohne MTP-Kopf liest der Eigenbau gleich schnell (808 bis 3.428 Token/s) und schreibt 53,7 / 53,7 / 53,2 / 52,2 / 51,0 / 50,0 Token/s; der Kopf bringt ab 4K also 19 bis 23 % beim Schreiben, seine Vorschläge werden zu 47–52 % angenommen. Gegenüber den Tiefenreihen meiner früheren Bauten (je Version eine Datei `messen/daten/tiefe-*.jsonl`) bleibt das Einlesen innerhalb weniger Prozent; das Schreiben schwankt zwischen den Tagen stärker als zwischen den Versionen.
 
 Der Eigenbau liest in jeder Tiefe 1,6- bis 2,7-mal so schnell wie das Release, ab 16K mit 2.500–3.500 T/s. Beim Schreiben liegt er in dieser Reihe bei 60–65 T/s, das Release am 16.11. bei 51–59 T/s; das ist vor allem die Streuung zwischen den Tagen: Im direkten Wechsel am 08.12. schreiben Release und Eigenbau mit 72,9 und 82,5 T/s im Chat und mit 78,0 und 86,4 T/s im Agentenlauf (siehe [Strata-Versionen](#strata-versionen-auf-dieser-karte)). Auf dem Release fällt das Schreibtempo mit der Tiefe kaum
-(mit MTP 58 → 51 T/s), MTP bringt dort in jeder Tiefe 20–35 %, das Einlesen bleibt ab 16K bei 1.210–1.470 T/s, über die x4-Strecke. Gegenüber dem ersten Lauf am 17.10. auf 0.1.44.1
-(`messen/daten/tiefe-20261017.jsonl`: mit MTP 62 → 56 T/s, Einlesen ab 16K 1.080–1.270 T/s) las das Release 0.2.14
-schneller und schrieb in jeder Tiefe 1–6 T/s langsamer, auch ohne MTP-Kopf. Woran das liegt, habe ich nicht geklärt. **Recall** (Stratas `needle_bench.py`, 08.12.2026 auf `0.2.29-xtx3`): Das
+(mit MTP 58 → 51 T/s), MTP bringt dort in jeder Tiefe 20–35 %, das Einlesen bleibt ab 16K bei 1.210–1.470 T/s, über die x4-Strecke. Den Vergleich mit dem ersten Lauf vom 17.10. auf 0.1.44.1 zeigt [docs/geschichte.de.md](docs/geschichte.de.md#tempo-über-die-kontexttiefe-der-erste-lauf-vom-17102026). **Recall** (Stratas `needle_bench.py`, 08.12.2026 auf `0.2.29-xtx3`): Das
 Codewort wurde bei 32K und 128K in 10, 50 und 90 % Tiefe und bei 250K in 50 % Tiefe jedes Mal gefunden, vom Original und von der unzensierten Fassung, je 7 von 7 (`messen/daten/2026-12-08-strata-xtx-0.2.29/needles-*.json`).
 
 ![MTP-Annahmequote über die Kontexttiefe](bilder/mtp-annahme-de.png)
@@ -220,7 +206,7 @@ Gemessen am Original (`faber`) auf `0.2.29-xtx3` am 08.12.2026, an der USV, an d
 | Schreiben, 71,3 Token/s | 380 W | 230 W |
 | frische 82K-Prompts einlesen, 3.281 Token/s | 447 W | 284 W |
 
-Das sind **1,5 Wh je 1.000 geschriebene Token** für NAS und Dock (1,2 Wh über Leerlauf) und 0,04 Wh je 1.000 gelesene Token (das Release ohne die Schalter: 0,07 bis 0,09 Wh, siehe die Vergleichstabelle unten). Seit dem 03.12. hängen an dieser USV nur noch das NAS und das Dock der Karte. Ein geladenes, ruhendes Modell kostet nichts Messbares gegenüber der leeren Karte. Beim Einlesen schwankt der USV-Wert von Lauf zu Lauf: 447 W in diesem Lauf, 434 W mit der unzensierten Fassung, am 05.12. waren es 493 und 445 W; die Karte allein zog 284 bis 299 W. Beim Schreiben zog die Karte etwa so viel wie am 05.12. (230 gegen 231 W beim Original, 222 gegen 225 W bei der unzensierten Fassung).
+Das sind **1,5 Wh je 1.000 geschriebene Token** für NAS und Dock (1,2 Wh über Leerlauf) und 0,04 Wh je 1.000 gelesene Token (das Release ohne die Schalter: 0,07 bis 0,09 Wh, siehe die [Vergleichstabelle vom 18.11.](docs/geschichte.de.md#was-das-schnellere-einlesen-an-strom-kostet-die-messung-vom-18112026)). Seit dem 03.12. hängen an dieser USV nur noch das NAS und das Dock der Karte. Ein geladenes, ruhendes Modell kostet nichts Messbares gegenüber der leeren Karte. Beim Einlesen schwankt der USV-Wert von Lauf zu Lauf: 447 W in diesem Lauf, 434 W mit der unzensierten Fassung, am 05.12. waren es 493 und 445 W; die Karte allein zog 284 bis 299 W. Beim Schreiben zog die Karte etwa so viel wie am 05.12. (230 gegen 231 W beim Original, 222 gegen 225 W bei der unzensierten Fassung).
 
 | Fassung des 125B-Modells | Stand | Schreiben T/s | NAS und Dock | je 1.000 geschriebene Token |
 |---|---|---:|---:|---:|
@@ -236,17 +222,7 @@ Die Karte läuft bei mir mit einem Taktdeckel von 2.800 MHz und 100 mV weniger S
 
 ### Was das schnellere Einlesen an Strom kostet
 
-Am 18.11.2026 an einem Abend, mit demselben Skript und im Wechsel gemessen (`faber`, je 150 s Last nach 80 s Ruhe, Eigenbau noch auf der Basis 0.2.15, `messen/daten/2026-11-18-strata-xtx/stromvergleich/`):
-
-| Stand | Karte beim Schreiben | Karte beim Einlesen | NAS und Dock beim Einlesen | Einlesen | je 1.000 gelesene Token |
-|---|---:|---:|---:|---:|---:|
-| Release 0.2.14 ohne Schalter (zwei Läufe) | 235 / 238 W | 270 / 267 W | 413 / 341 W | 1.314 / 1.348 T/s | 0,087 / 0,070 Wh |
-| Release 0.2.14 mit den 28 Schaltern | 245 W | 300 W | 469 W | 2.975 T/s | 0,044 Wh |
-| Eigenbau (zwei Läufe) | 235 / 236 W | 292 / 296 W | 494 / 483 W | 2.943 / 2.945 T/s | 0,047 / 0,046 Wh |
-
-Beim Schreiben zieht die Karte in allen Ständen gleich viel. Beim Einlesen zieht sie mit den Schaltern 25 bis 30 W mehr. Was NAS und Dock zusammen beim Einlesen ziehen, schwankt von Lauf zu Lauf zu stark für eine feste Zahl: auf meinen Bauten vom 19.11. bis 08.12. zwischen 390 und 501 W. Sicher ist die Energie je gelesenem Token: Sie ist mit dem Eigenbau rund halb so hoch (0,03 bis 0,05 gegen 0,070 bis 0,087 Wh je 1.000 Token), weil das Einlesen gut doppelt so schnell fertig ist.
-
-Zwischen den Tagen unterscheiden sich die Werte stärker als zwischen den Ständen: Am 16.11.2026 zog dieselbe Maschine auf dem Release 0.2.14 beim Schreiben 336 W (Karte 205 W, 65,9 Token/s, 1,4 Wh) und beim Einlesen 377 W (Karte 231 W, 1.339 Token/s), im Leerlauf 49 W (`messen/daten/2026-11-16-betrieb/`). Am 18.11. lag derselbe Stand bei 235 W an der Karte und 60 W im Leerlauf. Die Ursache dieses Unterschieds zwischen den Tagen kenne ich nicht; verglichen wird deshalb nur innerhalb eines Abends. Auf 0.2.12 waren es am 15.11. beim Schreiben 66,3 Token/s bei 355 W und 1,5 Wh, beim Einlesen 1.159 Token/s (`messen/daten/2026-11-15-betrieb/`). Die allererste Messung mit einem Netzwerk-Switch an derselben USV liegt mit ihrem Abzug in `messen/daten/2026-11-15-betrieb/mit-switch/`.
+Die Karte zieht beim Einlesen mit den Schaltern 25 bis 30 W mehr, die Energie je gelesenem Token ist mit dem Eigenbau aber rund halb so hoch (0,03 bis 0,05 gegen 0,070 bis 0,087 Wh je 1.000 Token), weil das Einlesen gut doppelt so schnell fertig ist; die Vergleichsmessung vom 18.11.2026 und die Schwankungen zwischen den Tagen stehen in [docs/geschichte.de.md](docs/geschichte.de.md#was-das-schnellere-einlesen-an-strom-kostet-die-messung-vom-18112026).
 
 ### Kaltstart
 
@@ -351,7 +327,6 @@ mit FP16-KV ohne MTP-Vorschläge, der Einfluss von int8-KV ist also nicht erfass
 
 | Einstellung | Wert | Wirkung |
 |---|---|---|
-| `--pool-workers` | 9 bis 0.2.0, **ab 0.2.1 weglassen** | bis 0.2.0: 76,8 statt 56,1 T/s gegenüber der Automatik (gemessen mit IQ2_XS); 0.2.1 plant selbst 10 Worker und lässt die LP-E-Kerne frei |
 | `--pcie-frac` | 0 | fehlende Experten rechnet die CPU, statt sie über x4 zu kopieren; kein Tempoverlust, schont den Link |
 | `--kv` | int8 | halbiert den KV-Cache, 256k Kontext passen |
 | `--max-context` | 262144 | trainiertes Maximum; 250.000 Token liest **strata-xtx in 79 s**, das Release in 102 s (am 04.12.2026 gemessen, gleiche Engine) |
@@ -361,7 +336,7 @@ mit FP16-KV ohne MTP-Vorschläge, der Einfluss von int8-KV ist also nicht erfass
 | Quantisierung | IQ3_XXS statt IQ3_S | 53 statt 60 GiB RAM für die Engine (gemessen im Oktober 2026); IQ3_S lässt neben den übrigen NAS-Diensten keinen Platz |
 | Eigenbau [strata-xtx](https://github.com/faf-net/strata-xtx) statt Release-Engine | keine Einstellung: die Engine schaltet ihre Schalter für das Einlesen selbst ein | Einlesen bei 4K / 16K / 32K **1.601 / 2.515 / 3.001** statt 843 / 1.994 / 2.263 Token/s (Release 0.2.29), Schreiben 11 bis 13 % schneller, gleiche Punktzahl im Aufgabensatz; in der Laufkonfiguration steht dafür kein Schalter mehr ([Abschnitt unten](#der-eigenbau-strata-xtx-die-schalter-fürs-einlesen-im-code)) |
 
-![--pool-workers auf einer Hybrid-CPU](bilder/pool-workers-de.png)
+`--pool-workers` galt nur bis 0.2.0; Zeile und Messung stehen in [docs/geschichte.de.md](docs/geschichte.de.md#--pool-workers-bis-020).
 
 ### Der Eigenbau strata-xtx: die Schalter fürs Einlesen im Code
 
@@ -373,20 +348,7 @@ Stratas Engine bringt Schalter (Umgebungsvariablen) für das Einlesen des Prompt
 - **Was ich vor der Übernahme geprüft habe (`0.2.29-xtx3`, 08.12.2026):** Tempo gegen den laufenden Bau (`0.2.28-xtx3`: Einlesen gleich, Schreiben nicht langsamer) und vor der Umstellung im Wechsel mit den unveränderten Paketen 0.2.28 und 0.2.29 im Format der Release-Notes; die Zahlen stehen in der [Tabelle oben](#strata-xtx-gegen-das-standard-release) und in [docs/releases.de.md](docs/releases.de.md). Der Aufgabensatz ergibt je 96 von 102 mit dem Original und mit der unzensierten Fassung, in sechs Läufen am selben Tag je 96 bis 98 (über meine Bauten auf 0.2.15 bis 0.2.29 landen beide je nach Lauf bei 95 bis 98, auf dem unveränderten Release 0.2.16 waren es 97); den Prompt mit 247.954 Token lasen beide in 73,3 bis 75,1 s. Zwei der Aufgaben bestand das Modell auf 0.2.16 in je fünf Wiederholungen auf Eigenbau und Release gleichermaßen mal ja, mal nein, die Punktzahlen schwanken deshalb von Lauf zu Lauf um ein bis zwei. 90 Minuten Dauerlast liefen ohne Fehler durch (1.309 Anfragen, 187 von 187 versteckten Zahlen gefunden, kein einziger nicht-endlicher Wert im Log, verfügbarer RAM nie unter 5,6 GiB). Werkzeugaufruf, Bildeingang und Steuervektor arbeiten wie auf dem Release. Die Selbstrettung ist mit der unzensierten Fassung geprüft.
 - **Preis:** Die Antworten sind nicht Bit für Bit dieselben wie ohne die Tabelle, und die Karte zieht beim Einlesen 25 bis 30 W mehr (siehe [Strom](#was-das-schnellere-einlesen-an-strom-kostet)).
 
-Jedes neue Strata-Release prüfe ich zuerst unverändert, baue dann den Eigenbau darauf und stelle erst um, wenn die Prüfungen mit beiden Fassungen bestanden sind. Bauweg, Patch und der gepatchte Quelltext je Version liegen im Repository [strata-xtx](https://github.com/faf-net/strata-xtx); die Herleitung steht in [docs/schalter.de.md](docs/schalter.de.md).
-
-### Wie er entstand: 28 Umgebungsschalter auf dem Release 0.2.14 (17./18.11.2026)
-
-Stratas Engine bringt Umgebungsschalter für das Einlesen mit, die auf dieser Kartengeneration aus sind. Einen Satz von 28 davon habe ich am 17. und 18.11.2026 auf der unveränderten Engine von Strata 0.2.14 gemessen. Am 18.11.2026 liefen die unzensierte Fassung und das Original hier einen Tag lang damit, als Einträge in der Laufkonfiguration; diese Messung war der Anlass für den Eigenbau. Stahlblau ist vorher, Bernstein nachher:
-
-![Einlesen und Schreiben ohne und mit 28 Umgebungsschaltern](bilder/schalter-de.png)
-
-![Lange Prompts von 70K bis 250K Token, unzensierte Fassung und Original](bilder/schalter-lang-de.png)
-
-- Ein Prompt von 250.000 Token war in 90 statt 201 Sekunden eingelesen, einer von 16K mit 2.365 statt 1.406 Token/s. Das Schreiben war in dieser Messung rund 10 % schneller; im Eigenbau zeigt es sich nur in `strata_bench.py`: im Wechsel mit dem Release 72,5 gegen 69,6 Token/s im Chat auf 0.2.16, 77,7 gegen 67,9 auf 0.2.17, 76,3 gegen 69,5 auf 0.2.18, 75,3 gegen 70,6 auf 0.2.19 (im Agentenlauf 81,7 gegen 75,9), 72,2 gegen 65,1 auf 0.2.20 (83,6 gegen 79,7); in den übrigen Messreihen kein klarer Unterschied.
-- Mein Aufgabensatz kam ohne Schalter auf 98 und 98 von 102, mit Schaltern auf 98 und 97. 90 Minuten Dauerlast liefen ohne Fehler durch (1.232 Anfragen).
-- Aus den 28 wurden im Eigenbau 27: `STRATA_PREFILL_AUTO_MAX` ist dort eine feste Regel für die Stückgröße bei `--prefill auto`, `GPU_MAX_HW_QUEUES` brachte nichts und entfiel, `STRATA_CVEC_FUSE` kam dazu. Mit `0.2.19-xtx3` kam `STRATA_GFX11_CHUNK` als 28. hinzu.
-- Strata schaltet sie auf dieser Kartengeneration bewusst nicht von selbst ein, weil sich die Rundung ändert; 12 der 28 sind auch nicht beschrieben. Jeder kann mit einem Release entfallen, und die Engine ignoriert einen unbekannten Namen stillschweigend. Als Einträge in jeder Laufkonfiguration war das fehleranfällig; im Eigenbau stehen die Namen an einer Stelle im Code, und sein Patch bricht ab, wenn ein neues Release die Stellen ändert, an denen er ansetzt. Die Messung im Einzelnen: [docs/schalter.de.md](docs/schalter.de.md).
+Jedes neue Strata-Release prüfe ich zuerst unverändert, baue dann den Eigenbau darauf und stelle erst um, wenn die Prüfungen mit beiden Fassungen bestanden sind. Bauweg, Patch und der gepatchte Quelltext je Version liegen im Repository [strata-xtx](https://github.com/faf-net/strata-xtx); die Herleitung steht in [docs/schalter.de.md](docs/schalter.de.md). Die erste Messung der 28 Schalter auf dem Release 0.2.14 (17./18.11.2026) steht in [docs/geschichte.de.md](docs/geschichte.de.md#wie-er-entstand-28-umgebungsschalter-auf-dem-release-0214-1718112026).
 
 ## Starten
 
@@ -398,17 +360,13 @@ Die Konfigurationen `konfig/arbeit.json`, `konfig/schnell.json` und `konfig/llam
 
 ### Volle Geschwindigkeit im Docker-Image
 
-**Die Engine findet ihre hipBLASLt-Tabelle für gfx1100 jetzt selbst.** Ohne `STRATA_HIPBLASLT_TUNING` in der Laufkonfiguration steht im Log trotzdem `hipBLASLt tuning enabled (26 rows, gfx1100, version 100200)`. Für Besitzer einer RX 7000, die das Docker-Image mit Voreinstellungen nutzen, ist das die größte Änderung von 0.2.3: Es liest 16K-Prompts mit 1.220 statt 781 Token/s, das erste Token eines 16K-Prompts kommt nach 13,5 statt 21 Sekunden.
-
-![Docker-Image mit Voreinstellungen gegen abgestimmte Konfiguration](bilder/docker-image-de.png)
-
-Mit 0.2.3 liegt das unveränderte Image wenige Prozent hinter der abgestimmten Konfiguration. Was noch abweicht: Setup wählt `--max-context 131072` und 700 MiB VRAM-Reserve, und die Engine warnte einmal, dass zu Beginn einer Anfrage nur 427 MiB frei waren. Wer 256K braucht, setzt `CONTEXT` und eine Reserve von etwa 830 MiB selbst. Bei Images vor 0.2.3 `STRATA_HIPBLASLT_TABLE=on` setzen. **Ab 0.2.13 lässt das Linux-Image die Tabelle wieder standardmäßig aus, dort also ebenfalls `-e STRATA_HIPBLASLT_TABLE=on` setzen** (gemessen: 769 statt 1.193 Token/s bei 16K, siehe [docs/releases.de.md](docs/releases.de.md)).
+Wie sich das Image mit Voreinstellungen bis 0.2.3 entwickelt hat, steht in [docs/geschichte.de.md](docs/geschichte.de.md#das-docker-image-bis-023). **Ab 0.2.13 lässt das Linux-Image die Tabelle wieder standardmäßig aus, dort also ebenfalls `-e STRATA_HIPBLASLT_TABLE=on` setzen** (gemessen: 769 statt 1.193 Token/s bei 16K, siehe [docs/releases.de.md](docs/releases.de.md)).
 
 ## Was ich an UGOS ändern musste
 
 | # | Problem | Lösung |
 |---|---|---|
-| 1 | **Gelöst in UGOS 1.21.** Bis 1.19 lieferte UGOS **keine Firmware für Navi 31** (gfx1100). `amdgpu` endete mit `Fatal error during GPU init`. 1.21 bringt alle 15 Dateien mit, dazu fünf neuere `*_kicker.bin` (Stand Ende Oktober 2026) | **Unter 1.21: eigene Kopien entfernen** und den Restore-Dienst abschalten, sonst verdecken die älteren Dateien in der oberen Overlay-Schicht die neueren von UGREEN (siehe unten). Bis 1.19: 15 Dateien aus Debians `firmware-amd-graphics` (20250410) nach `/lib/firmware/amdgpu/` kopieren: `gc_11_0_0_{imu,me,mec,mes,mes1,mes_2,pfp,rlc,rlc_1}.bin`, `psp_13_0_0_{sos,ta}.bin`, `smu_13_0_0.bin`, `sdma_6_0_0.bin`, `vcn_4_0_0.bin`, `dcn_3_2_0_dmcub.bin`. Sie überlebten das Update auf 1.19 (UGOS arbeitet mit einem Overlay). Sicherheitsnetz: `ugos/` |
+| 1 | **Gelöst in UGOS 1.21.** Bis 1.19 lieferte UGOS **keine Firmware für Navi 31** (gfx1100). `amdgpu` endete mit `Fatal error during GPU init`. 1.21 bringt alle 15 Dateien mit, dazu fünf neuere `*_kicker.bin` (Stand Ende Oktober 2026) | **Unter 1.21: eigene Kopien entfernen** und den Restore-Dienst abschalten, sonst verdecken die älteren Dateien in der oberen Overlay-Schicht die neueren von UGREEN; Umstieg und der Weg bis 1.19: [docs/geschichte.de.md](docs/geschichte.de.md#ugos-bis-119-und-der-umstieg-auf-ugreens-firmware-unter-121). Sicherheitsnetz: `ugos/` |
 | 2 | UGOS setzt systemweit `GODEBUG=tlskyber=0`, Go-Programme ab Go 1.24 (z. B. llama-swap) brechen sofort ab | in der systemd-Unit `Environment=GODEBUG=` |
 | 3 | Container sehen die Karte nicht | `--device /dev/kfd --device /dev/dri --group-add video --group-add render` (bei mir gid 44 und 105) |
 | 4 | `docker --device` verträgt keinen Doppelpunkt (`/dev/dri/by-path/pci-0000:…`); einen umbenannten Render-Knoten findet Vulkan nicht und rechnet still auf der CPU | Pfad vorher auflösen, Namen beibehalten |
@@ -420,13 +378,6 @@ Mit 0.2.3 liegt das unveränderte Image wenige Prozent hinter der abgestimmten K
 | 10 | Journal auf 50 MB begrenzt, reicht nur gut eine Stunde zurück | für Fehlersuche eigene Mitschnitte |
 | 11 | Nicht-interaktive SSH-Sitzungen haben kein `/sbin` im PATH, `modinfo` fehlt | ein `command not found` ist kein Negativbefund |
 | 12 | sshd bietet keinen Post-Quanten-Schlüsseltausch an (`high_crypt.conf`), obwohl OpenSSH 9.2p1 ihn kann; aktuelle Clients warnen bei jeder Verbindung | `/etc/ssh/sshd_config.d/00-pq-kex.conf` mit `KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,…`; der Name muss alphabetisch vor `high_crypt.conf` liegen, weil der erste Treffer gilt |
-
-**Umstieg auf UGREENs Firmware unter 1.21** (so am 02.11.2026 gemacht): die eigenen Kopien aus
-`/overlay/upper/usr/lib/firmware/amdgpu/` herausnehmen (als Rückweg auf dem Datenpool aufheben), `systemctl disable
-amdgpu-gfx1100-restore.service`, neu starten. Nicht über `/lib/firmware` löschen: Auf einem Overlay entsteht dabei
-ein Whiteout, der UGREENs Dateien gleich mit verdeckt. Ergebnis bei mir: Karte 8 s nach dem Start bereit,
-DMUB-Firmware 0x07002D00 → 0x07003101, Modelle laden, Tempo im Rahmen der Messschwankung unverändert. Alles andere
-in der oberen Schicht (eigene Units, `modprobe.d`, Docker) hat das Update überstanden.
 
 Was UGOS gut macht: Watchdog, ein lesbarer Grund für den letzten Neustart, pstore für Absturzprotokolle, ein
 NUT-Server für die USV. Version 1.19 brachte Kernel 6.18 und rund 700 amdgpu-Firmwaredateien, 1.21 endlich die Firmware für Navi 31.
@@ -481,14 +432,7 @@ später neu. Bei mir dreimal reproduziert. Upstream behoben mit Linux `6cca686df
 **Meine Gegenmaßnahme:** llama-swap entlädt das Modell nach 30 Minuten Leerlauf (`globalTTL: 1800`). Ohne
 geladenes Modell übersteht die iDX einen Abriss, die Karte ist dann aber bis zum nächsten Neustart weg.
 
-**Unter UGOS 1.21 unverändert (getestet am 02.11.2026).** Der Kernel ist weiter 6.18.15, neu gebaut am 16.10.2026.
-Gleicher Test wie zuvor: Modell geladen (25 GB VRAM), Karte mit `echo 1 > /sys/bus/pci/devices/<GPU>/remove` vom Bus
-genommen. Sofort dieselbe Warnung, und der Aufruf zum Entfernen kehrt nie zurück. Rund 8 Minuten später räumt
-`kswapd` Speicher auf, läuft über `amdgpu_hmm_invalidate_hsa` / `amdgpu_amdkfd_evict_userptr` in
-`kfd_process_evict_queues` und trifft auf eine Schutzverletzung: Der KFD-Prozess hält noch Speicherzuordnungen der
-entfernten Karte. Kernel-Panik, Neustart. Die Wartezeit (im September 3 Minuten, jetzt 8) hängt davon ab, wann die
-Speicherverwaltung diese Seiten anfasst, nicht an einer festen Frist. An UGREEN gemeldet, mit pstore-Aufzeichnung.
-Die Gegenmaßnahme bleibt dieselbe.
+**Unter UGOS 1.21 unverändert (getestet am 02.11.2026)**, der Kernel ist weiter 6.18.15; den Nachtest bis zur Kernel-Panik beschreibt [docs/geschichte.de.md](docs/geschichte.de.md#dock-abriss-unter-ugos-121-der-nachtest-vom-02112026).
 
 ## Ein Agent (Hermes) obendrauf
 
@@ -499,19 +443,19 @@ Die Gegenmaßnahme bleibt dieselbe.
   jede lange Sitzung wird danach neu eingelesen. Der Gesprächsparkplatz von Strata (`--conversation-cache-*`) löst
   das.
 
-**Dichte Modelle auf derselben Karte, und wie der Agent weniger erfindet (14.11.2026).** Zwei dichte Modelle, ganz im VRAM, schreiben halb so schnell wie die MoE-Modelle und urteilen nicht besser. In meiner eigenen Probe heben vier Regeln im Systemprompt den Anteil des Erfundenen, den ein Modell erkennt, von 41–72 % auf 89–99 % (von Hand nachgelesen, faber und liber am 03.12.2026 neu gemessen). Für angekündigte Schritte ohne Werkzeug reichen die Regeln nicht, deshalb drei Schichten:
+**Dichte Modelle auf derselben Karte, und wie der Agent weniger erfindet (14.11.2026).** In meiner eigenen Probe heben vier Regeln im Systemprompt den Anteil des Erfundenen, den ein Modell erkennt, von 41–72 % auf 89–99 %; für angekündigte Schritte ohne Werkzeug reichen die Regeln nicht, deshalb drei Schichten:
 
 ![Drei Schichten gegen Erfinden, und was jede abfängt](bilder/schichten-de.png)
 
-**Gegenprobe mit öffentlichen Fragensätzen (15./16.11.2026): Eine kurze Regel reicht gegen fremd Klingendes, nicht bei Befehlen.** Die vier Regeln nennen die Arten von Dingen, nach denen meine Probe fragt; deshalb die Prüfung mit Fragen, die ich nicht geschrieben habe. Eine Grundregel („Beantworte, was du weißt. Kennst du eine Sache, einen Namen oder ein Werkzeug gar nicht, sag das, statt etwas zu erfinden.“) senkt die Zahl erfundener Dinge, die das Modell als echt behandelt, von 20 auf 6 von 150 und lässt echte Fragen, wie sie sind (90 gegen 87 von 150 richtig). Eine strenge Regel mit festem „Weiß ich nicht“ halbiert die falschen Antworten (58 auf 30) und kostet einige richtige (90 auf 84). Die vier Regeln kosten doppelt so viele richtige Antworten für wenig mehr. Eine Grenze zeigte die Nachprobe mit meinen eigenen Fragen: Von 24 erfundenen Befehlsoptionen erkennt das unzensierte Modell mit der Grundregel 7, mit den vier Regeln 21 (Ortsnamen 12 gegen 22, nach Durchsicht von Hand). Für Befehle, Optionen und Orte braucht es also die ausdrückliche Nennung. Eine Kombination leistet das in einem Satz (die Grundregel plus „Das gilt besonders für Befehle, Optionen und Ortsnamen: Kennst du sie nicht sicher, sag das, auch wenn sie plausibel klingen.“): 17 von 24 Befehlsoptionen und 19 von 24 Ortsnamen, insgesamt 104 von 120 erfundenen Dingen gegen 86 mit der Grundregel und 113 mit den vier Regeln, und 91 von 150 mittelschweren Fragen richtig gegen 95 ohne Regel und 76 mit den vier Regeln. Mein Agent läuft seit dem 16.11.2026 damit.
+**Gegenprobe mit öffentlichen Fragensätzen (15./16.11.2026): Eine kurze Regel reicht gegen fremd Klingendes, nicht bei Befehlen.** Mein Agent läuft seit dem 16.11.2026 mit der Grundregel plus einem Satz für Befehle, Optionen und Ortsnamen: Sie erkennt 104 von 120 erfundenen Dingen und beantwortet 91 von 150 mittelschweren Fragen richtig.
 
 ![Gegenprobe: Erfundenes als echt behandelt und der Preis bei echten Fragen, je Regel](bilder/gegenprobe-de.png)
 
 Die Messungen, die Regeln im Wortlaut und das Prüfer-Plugin: [docs/agent.de.md](docs/agent.de.md).
 
-**Das Gedächtnis des Agenten (29.11.2026):** Mein Agent nutzt Hindsight als Gedächtnis. Eine Abfrage brauchte rund 40 Sekunden, fast alles davon im Sortiermodell (Reranker). Jetzt sind es 2,6 Sekunden: Das Sortiermodell läuft als eigener llama.cpp-Dienst auf der eingebauten Intel-Grafik der iDX, die Karte im Dock bleibt frei. Ohne Grafik bringen schon drei Einstellungen 40 auf 12,7 Sekunden. Arbeitsspeicher wird dabei keiner frei. Messung, Fallen und Compose-Ausschnitt: [docs/gedaechtnis.de.md](docs/gedaechtnis.de.md).
+**Das Gedächtnis des Agenten (29.11.2026):** Eine Abfrage an Hindsight braucht 2,6 statt rund 40 Sekunden, seit das Sortiermodell (Reranker) als eigener llama.cpp-Dienst auf der eingebauten Intel-Grafik der iDX läuft; Messung, Fallen und Compose-Ausschnitt: [docs/gedaechtnis.de.md](docs/gedaechtnis.de.md).
 
-**Der Agent kann jedes der Modelle nutzen, auch ein unzensiertes.** Welches Modell er nimmt, ist eine Einstellung. `liber` ist dasselbe 125B-Modell, dem ein Steuervektor die Ablehnungen entfernt (Abliteration). Es beantwortet, was man es fragt, auch das, was das Originalmodell verweigert: alle 15 meiner Testaufgaben, die Modelle oft ablehnen, statt 11. Einen Filter gibt es nicht mehr; die Verantwortung liegt bei dem, der es betreibt. Aufgaben, Deutsch und Tempo bleiben gleich. Ohne Regeln erfindet es etwas mehr als das Original (es erkennt 41 statt 50 % des Erfundenen in meiner Probe, 25 gegen 20 von 150 Dingen, die es nicht gibt, behandelt es als echt), mit Regeln nicht (95 gegen 97 %; mit der Regel meines Agenten erkennen beide 107 von 120). Wie es funktioniert, die Konfiguration, alle Zahlen und was man damit auf sich nimmt: [docs/steuervektor.de.md](docs/steuervektor.de.md).
+**Der Agent kann jedes der Modelle nutzen, auch ein unzensiertes.** `liber` ist dasselbe 125B-Modell, dem ein Steuervektor die Ablehnungen entfernt (Abliteration); einen Filter gibt es nicht mehr, die Verantwortung liegt bei dem, der es betreibt. Wie es funktioniert, die Konfiguration, alle Zahlen und was man damit auf sich nimmt: [docs/steuervektor.de.md](docs/steuervektor.de.md).
 
 ## Bilder auf derselben Karte: ComfyUI über llama-swap
 
@@ -535,25 +479,12 @@ Modelle, Sekunden je Bild, was ich auf gfx1100 gelernt habe, und der Bild-Anbiet
   konfig/arbeit.json            Flash-Next IQ3_XXS, 256k, Denkstufe high
   konfig/schnell.json           Flash-Next IQ2_XS
   konfig/llama-swap.yaml        ein Endpunkt, ein Modell zur Zeit, Entladen nach 30 min
-  konfig/strata-0.2.1/          Startkonfigurationen und llama-swap-Makro für die fertigen 0.2.1-Pakete
-  konfig/strata-0.2.2/          dieselben Startkonfigurationen, llama-swap-Makro für die fertigen 0.2.2-Pakete
-  konfig/strata-0.2.3.1/        Startkonfigurationen (faber = vorher arbeit, velox = vorher schnell), llama-swap-Makro für 0.2.3.1
-  konfig/comfyui/               ComfyUI: llama-swap-Eintrag, Download-Skript, Arbeitsabläufe, Bild-Anbieter für Hermes Agent
-  konfig/strata-0.2.8/          Startkonfigurationen und llama-swap-Makro für 0.2.8 (Konfigurationen wie bei 0.2.3.1)
-  konfig/strata-0.2.11/         Startkonfigurationen und llama-swap-Makro für 0.2.11 (Konfigurationen wie seit 0.2.3.1)
-  konfig/strata-0.2.12/         Startkonfigurationen und llama-swap-Makro für 0.2.12, dazu die DFlash2-Testkonfiguration, dazu liber.json (das unzensierte Modell)
-  konfig/strata-0.2.14/         Startkonfigurationen und llama-swap-Makro für das Release 0.2.14, Stand vom 18.11.2026 mit den 28 Umgebungsschaltern (prompt-schalter.json); velox läuft weiter auf diesem Release, ohne Schalter
   konfig/strata-xtx-0.2.29/     was heute läuft: Startkonfigurationen ohne Schalter, mit dem Sampling-Block, und llama-swap-Makro für den Eigenbau strata-xtx 0.2.29-xtx3
   konfig/strata-xtx-0.2.28/     dasselbe für 0.2.28-xtx3 (in Betrieb vom 05.12. bis 08.12.2026)
-  konfig/strata-xtx-0.2.25/     dasselbe für 0.2.25-xtx3 (in Betrieb vom 04.12. bis 05.12.2026)
-  konfig/strata-xtx-0.2.23/     dasselbe für 0.2.23-xtx3 (29.11.2026, 08:51, bis 04.12., 03:33)
-  konfig/strata-xtx-0.2.22/     dasselbe für 0.2.22-xtx3 (26.11.2026, 07:15, bis 29.11., 08:51), mit dem Sampling-Block
-  konfig/strata-xtx-0.2.21/     dasselbe für 0.2.21-xtx3 (24.11.2026, 20:38, bis 26.11., 07:15), ohne Sampling-Block
-  konfig/strata-xtx-0.2.20/     dasselbe für 0.2.20-xtx3 (23.11.2026, 12:10, bis 24.11., 20:38)
-  konfig/strata-xtx-0.2.19/     dasselbe für 0.2.19-xtx3 (22.11.2026, 20:04, bis 23.11., 12:10)
-  konfig/strata-xtx-0.2.18/     dasselbe für 0.2.18-xtx2 (22.11.2026, 10:34 bis 20:04)
-  konfig/strata-xtx-0.2.17/     dasselbe für den Bau auf 0.2.17 (20. bis 22.11.2026)
-  konfig/strata-xtx-0.2.16/     dasselbe für den Bau auf 0.2.16 (19. bis 20.11.2026)
+  konfig/strata-xtx-<version>/  dasselbe je Version davor, 0.2.25 bis 0.2.16, mit Betriebszeiten in docs/geschichte.de.md
+  konfig/strata-0.2.14/         Startkonfigurationen und llama-swap-Makro für das Release 0.2.14, Stand vom 18.11.2026 mit den 28 Umgebungsschaltern (prompt-schalter.json); velox läuft weiter auf diesem Release, ohne Schalter
+  konfig/strata-<version>/      Startkonfigurationen und llama-swap-Makro je Release-Paket, 0.2.1 bis 0.2.12, in docs/geschichte.de.md
+  konfig/comfyui/               ComfyUI: llama-swap-Eintrag, Download-Skript, Arbeitsabläufe, Bild-Anbieter für Hermes Agent
   konfig/hermes-pruefer/        Plugin für Hermes Agent: prüft jede Antwort mit festen Regeln, ohne Sprachmodell
   konfig/hindsight-rerank/      Sortiermodell des Agenten-Gedächtnisses auf der Intel-Grafik: Compose-Ausschnitt und Prüfskript für Updates
   konfig/stack/                 Chat und Websuche: Compose-Datei für Open WebUI und SearXNG, auf dem NAS getestet (EN/DE)
@@ -604,66 +535,11 @@ Modelle, Sekunden je Bild, was ich auf gfx1100 gelernt habe, und der Bild-Anbiet
 ```
   messen/daten/                 Rohdaten: Tiefenmessung, strata_bench.py und needle_bench.py
   messen/daten/qualitaet/       die drei Läufe (gzip) und die Vergleichsergebnisse
-  messen/daten/2026-10-19/      Rohdaten des Nachtrags (README im Ordner)
-  messen/daten/2026-10-21/      Rohdaten samt vier standard-v1-Ergebnissen (README im Ordner)
-  messen/daten/2026-10-21-v0.2.2/  Rohdaten des 0.2.2-Nachtrags (README im Ordner)
-  messen/daten/dock-2026-10-21/ Auszug des Mitschnitts vom 21.10., das Mittwochsereignis auf die Minute
-  messen/daten/2026-10-23-v0.2.3.1/  Rohdaten samt memory.json und 128K-Gegentest (README im Ordner)
-  messen/daten/2026-10-23-bilder/  Sekunden je Bild, vier Modelle, erstes und warmes Bild
-  messen/daten/2026-10-31-v0.2.8/  Rohdaten des Nachtrags zu 0.2.8, auch als Strata-PR #4851 eingereicht (README darin)
-  messen/daten/2026-11-05-v0.2.11/  Rohdaten des Nachtrags zu 0.2.11, auch als Strata-Issue #5321 eingereicht (README darin)
-  messen/daten/2026-11-08-v0.2.12/  Rohdaten des Nachtrags zu 0.2.12 und des DFlash2-Tests, auch als Strata-Issue #5615 eingereicht (README darin)
-  messen/daten/2026-11-09-v0.2.13/  Rohdaten des Nachtrags zu 0.2.13, samt Docker-Image mit und ohne gfx1100-Tabelle auch als Strata-Issue #5666 eingereicht (README darin)
-  messen/daten/2026-11-15-v0.2.14/  Rohdaten des Tests von 0.2.14: Paare gegen 0.2.12, standard-v1, strata_bench, Nadeln, frische Engines (README darin)
-  messen/daten/2026-11-14-erfinden/  Zählwerte: Probe je Modell und Bereich, Nachtvergleich, Urteil mit 10 Runden
-  messen/daten/2026-12-03-erfinden/  Zählwerte: Probe von Hand nachgelesen, faber und liber neu auf xtx-0.2.23, die Läufe vom 14.11. nachgelesen (README darin)
-  messen/daten/2026-11-15-betrieb/  Strom, Kaltstart, NAS-Betrieb, dichtes 70B, UGREENs eingebautes Modell
-  messen/daten/2026-11-16-betrieb/  Nachmessung auf Strata 0.2.14: Strom und Tempo der drei Modelle, Kaltstart, Wartezeiten, zwei Personen, Aufgabensatz
-  messen/daten/2026-11-16-cloud-vergleich/  derselbe Aufgabensatz gegen Sonnet 5.5 über die API: Zählwerte je Aufgabenart, keine Texte
-  messen/daten/2026-11-16-v0.2.15/  Rohdaten des Tests von 0.2.15: drei Läufe strata_bench im Wechsel mit 0.2.14, standard-v1, Paare (README darin)
-  messen/daten/2026-11-18-prompt-switches/  28 Umgebungsschalter auf dem Release 0.2.14: Tempo, Aufgabensatz, Leerlauf, 90 Minuten Dauerlast, lange Prompts bis 250K auf unzensierter Fassung und Original, Abnahme nach der Übernahme (README darin)
-  messen/daten/2026-11-18-strata-xtx/  Eigenbau strata-xtx auf der Basis 0.2.15: Strom, Stromvergleich gegen das Release, Kaltstart, Wartezeiten, zwei Personen, Speicher
-  messen/daten/2026-11-29-dock-aer/           korrigierte PCIe-Fehler am Dock-Port nach dem Umzug, je Schub mit Anlass (28./29.11.2026)
-  messen/daten/2026-11-29-leise-max/          Taktdeckel leise gegen Werkseinstellung: Einlesen, Schreiben, Watt, Lüfter (29.11.2026)
-  messen/daten/2026-12-08-strata-xtx-0.2.29/  Eigenbau strata-xtx 0.2.29-xtx3, der heutige Stand: Prüfungen vor der Übernahme, Vergleichsblock im Format der Release-Notes (checks/),
-                                               drei strata_bench-Läufe im Wechsel mit dem Release 0.2.29 und einer bei voller Leistung,
-                                               Nadeln, Strom, Kaltstart, Wartezeiten, zwei Personen, Speicher (README darin)
-  messen/daten/2026-12-05-strata-xtx-0.2.28/  Eigenbau strata-xtx 0.2.28-xtx3: Prüfungen vor der Übernahme, Vergleichsblock im Format der Release-Notes (checks/),
-                                               drei strata_bench-Läufe im Wechsel mit dem Release 0.2.28 und einer bei voller Leistung,
-                                               Nadeln, Strom, Kaltstart, Wartezeiten, zwei Personen, Speicher (README darin)
-  messen/daten/2026-12-04-strata-xtx-0.2.25/  Eigenbau strata-xtx 0.2.25-xtx3, der erste Release-Lauf meiner Kette ohne Eingriff: Prüfungen vor der Übernahme,
-                                               Vergleichsblock im Format der Release-Notes (checks/), drei strata_bench-Läufe im Wechsel mit dem Release 0.2.25 und einer bei voller Leistung,
-                                               Nadeltest des unveränderten Release (release-0.2.25/), Nadeln, Strom, Kaltstart, Wartezeiten, zwei Personen, Speicher (README darin)
-  messen/daten/2026-12-02-strata-xtx-0.2.24/  Strata 0.2.24 und 0.2.24-xtx3, drei Stunden in Betrieb und zurückgenommen: Release-Test (release-0.2.24/), Prüfungen,
-                                               Vergleich im Format der Release-Notes und die langsamen Ladungen (checks/), Betriebsmessungen
-  messen/daten/2026-11-29-strata-xtx-0.2.23/  Eigenbau strata-xtx 0.2.23-xtx3: Prüfungen vor der Übernahme (unter checks/ auch der Test der 4-Zeilen-CPU-Kernel zu #7075 und die Zusammenfassung des Dauerlaufs), drei strata_bench-Läufe im Wechsel mit dem Release 0.2.23 und einer bei voller Leistung, Nadeln, Strom, Kaltstart, Wartezeiten, zwei Personen, Speicher (README darin)
-  messen/daten/2026-11-26-strata-xtx-0.2.22/  Eigenbau strata-xtx 0.2.22-xtx3: Prüfungen vor der Übernahme (unter checks/ auch der Ursachentest über Kreuz, der Sampling-Test zu #7070 und der Test zur Prompt-Injektion), drei strata_bench-Läufe im Wechsel mit dem Release 0.2.22, Nadeln, Strom, Kaltstart, Wartezeiten, zwei Personen, Speicher; unter release-0.2.22/ der Test des unveränderten Release (README darin)
-  messen/daten/2026-11-24-strata-xtx-0.2.21/  Eigenbau strata-xtx 0.2.21-xtx3: Prüfungen vor der Übernahme (unter checks/ auch der Test der Folgeanfragen gegen die Stream-Schwelle), drei strata_bench-Läufe im Wechsel mit dem Release 0.2.21, Nadeln, Strom, Kaltstart, Wartezeiten, zwei Personen, Speicher; unter release-0.2.21/ der Test des unveränderten Release (README darin)
-  messen/daten/2026-11-23-strata-xtx-0.2.20/  Eigenbau strata-xtx 0.2.20-xtx3: Prüfungen vor der Übernahme (unter checks/ auch der Grenztest für den CPU-Anteil und der Nachttest zu CPU-Anteil und hipBLASLt-Tabelle), drei strata_bench-Läufe im Wechsel mit dem Release 0.2.20, Nadeln, Strom, Kaltstart, Wartezeiten, zwei Personen, Speicher; unter release-0.2.20/ der Test des unveränderten Release (README darin)
-  messen/daten/2026-11-22-strata-xtx-0.2.19/  Eigenbau strata-xtx 0.2.19-xtx3: Prüfungen vor der Übernahme (unter checks/ auch der alte Patch auf 0.2.19, die Diagnose der Einlese-Bremse und der Vergleich GDN_PP 1 gegen 2), read-brake-0.2.19.json für das Diagramm der Bremse, drei Läufe strata_bench im Wechsel mit dem Release 0.2.19, Nadeln, Strom, Kaltstart, Wartezeiten, zwei Personen, Speicher; unter release-0.2.19/ der Test des unveränderten Release (README darin)
-  messen/daten/2026-11-22-strata-xtx-0.2.18/  Eigenbau strata-xtx 0.2.18-xtx2: Prüfungen vor der Übernahme, drei Läufe strata_bench im Wechsel mit dem Release 0.2.18, Nadeln, Strom, Kaltstart, Wartezeiten, zwei Personen, Speicher; unter release-0.2.18/ der Test des unveränderten Release (README darin)
-  messen/daten/2026-11-21-strata-xtx-0.2.17/  Eigenbau strata-xtx auf der Basis 0.2.17: Prüfungen vor der Übernahme, drei Läufe strata_bench im Wechsel mit dem Release 0.2.17, Nadeln, Strom, Kaltstart, Wartezeiten, zwei Personen, Speicher; unter release-0.2.17/ der Test des unveränderten Release
-  messen/daten/2026-11-19-strata-xtx-0.2.16/  Eigenbau strata-xtx auf der Basis 0.2.16: Prüfungen vor der Übernahme, drei Läufe strata_bench im Wechsel mit dem Release 0.2.16, Nadeln, Strom, Kaltstart, Wartezeiten, zwei Personen, Speicher; unter release-0.2.16/ der Test des unveränderten Release
-  messen/daten/2026-11-18-unsloth-ud-iq2xs/  Unsloth UD-IQ2_XS v3.1 gegen die IQ3_XXS-Datei: Perplexität, Tempo ohne und mit Schaltern (README darin)
-  messen/daten/2026-11-21-nvme-streaming/  größere Quants (UD-IQ4_XS, UD-Q4_K_XL) mit Experten von der NVMe: Tempo, Speicher, NVMe-Lesen, Aufgabensatz (README darin)
-  messen/daten/2026-11-22-hy4-flash/       Tencent Hy4-Flash (220B) gegen Flash-Next: Tempo, Speicher, NVMe-Lesen, die RAM-Falle (README darin)
-  messen/daten/2026-11-23-hy4-0.2.20/      Hy4-Flash auf 0.2.20 mit der RAM-Aufteilung des Setups nachgeprüft: die Falle ist behoben (README darin)
-  messen/daten/2026-12-04-qwen4-35b-a3b/   Qwen4-35B-A3B (IQ4_XS, Q4_K_M, Q8_0; llama.cpp und Strata 0.2.27) gegen Flash-Next bei 256K: Tempo bis 200K, Aufgabensatz, Deutsch blind (README darin)
-  messen/daten/2026-12-04-inkling-0.2.25/  Inkling 2 Mini auf 0.2.25: alle Experten auf der Karte, Tempo bis 197K, Agentenlauf, Aufgabensatz (README darin)
-  messen/daten/2026-11-23-inkling-2-mini/  Inkling 2 Mini gegen Flash-Next auf 0.2.19 und 0.2.20: Tempo, Speicher, Aufgabensatz (README darin)
-  messen/daten/2026-11-23-orcarouter/      OrcaRouters unzensiertes Flash-Next gegen das Original mit Steuervektor: Tempo, Speicher, Aufgabensatz (README darin)
+  messen/daten/<datum>-<thema>/  je Messung oder Version ein Ordner, meist mit README darin; der heutige Stand: 2026-12-08-strata-xtx-0.2.29/
+  messen/daten/tiefe-<datum>-<version>.jsonl  Tempo über die Kontexttiefe, je Version eine Datei
+  messen/daten/README.md        alle Datenordner und Tiefendateien mit je einem Satz
   messen/schalter.py            die 28 Schalter in eine Laufkonfiguration eintragen, herausnehmen, prüfen (Stand 18.11., für das unveränderte Release)
   messen/schalter_pruefen.py    kennt eine Engine die 28 Namen noch? Prüfung für jedes Release, ohne Karte
-  messen/daten/2026-11-16-speicher/  Speicherbelegung von Original und unzensierter Fassung auf 0.2.14
-  messen/daten/tiefe-20261208-0.2.29.jsonl  Tempo über die Kontexttiefe auf 0.2.29-xtx3, Original, unzensierte Fassung und Original ohne MTP-Kopf
-  messen/daten/tiefe-20261205-0.2.28.jsonl  Tempo über die Kontexttiefe auf 0.2.28-xtx3, Original, unzensierte Fassung und Original ohne MTP-Kopf
-  messen/daten/tiefe-20261204-0.2.25.jsonl  Tempo über die Kontexttiefe auf 0.2.25-xtx3, Original, unzensierte Fassung und Original ohne MTP-Kopf
-  messen/daten/tiefe-20261129-0.2.23.jsonl  dasselbe auf 0.2.23-xtx3 (drei Wiederholungen bei 128K gekennzeichnet)
-  messen/daten/tiefe-20261126-0.2.22.jsonl  dasselbe auf 0.2.22-xtx3
-  messen/daten/tiefe-20261124-0.2.21.jsonl  dasselbe auf 0.2.21-xtx3
-  messen/daten/tiefe-20261123-0.2.20.jsonl  dasselbe auf 0.2.20-xtx3
-  messen/daten/tiefe-20261122-0.2.19.jsonl  dasselbe auf 0.2.19-xtx3, Original, unzensierte Fassung und Original ohne MTP-Kopf (22.11. mittags auf 0.2.18: tiefe-20261122.jsonl, 21.11. auf 0.2.17: tiefe-20261121.jsonl, 19.11. auf 0.2.16: tiefe-20261119.jsonl, 18.11. auf 0.2.15: tiefe-20261118.jsonl)
-  messen/daten/tiefe-20261116.jsonl  Tempo über die Kontexttiefe auf dem Release 0.2.14, mit und ohne MTP-Kopf (Oktober: tiefe-20261017.jsonl)
 ```
 
 **Dokumentation und Diagramme**
@@ -677,8 +553,6 @@ Modelle, Sekunden je Bild, was ich auf gfx1100 gelernt habe, und der Bild-Anbiet
 Die Messskripte sprechen nur `/v1/chat/completions` an, laufen mit der Standardbibliothek von Python und lesen
 VRAM, GPU-Last, Leistung und RAM aus sysfs mit (`KARTE` in `bench.py` auf die eigene Karte setzen). Die
 Code-Aufgaben laufen in einem Wegwerf-Container ohne Netz.
-
-`liber`, `faber` und `velox` sind die Namen der drei Fassungen hier (unzensiert, Original IQ3_XXS, IQ2_XS; in Dateien bis 0.2.2 heißen faber und velox `arbeit` und `schnell`).
 
 ## Lizenz
 
