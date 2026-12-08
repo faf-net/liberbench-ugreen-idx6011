@@ -1,0 +1,279 @@
+{
+ "model": "faber",
+ "beginn": "2026-12-08T13:45:18",
+ "phasen": {
+  "allein": {
+   "A": {
+    "fragen": 5,
+    "warten_median_s": 0.25,
+    "warten_max_s": 0.34,
+    "tps_median": 75.3,
+    "gesamt_median_s": 5.4,
+    "summe_s": 21.5
+   },
+   "laeufe": [
+    {
+     "erste_antwort_s": 0.34,
+     "gesamt_s": 6.61,
+     "prompt_token": 36,
+     "neu_token": 400,
+     "schreib_s": 6.27,
+     "person": "A",
+     "frage": 1,
+     "beginn_s": 1796733940.3,
+     "tps": 63.8
+    },
+    {
+     "erste_antwort_s": 0.25,
+     "gesamt_s": 5.56,
+     "prompt_token": 465,
+     "neu_token": 400,
+     "schreib_s": 5.31,
+     "person": "A",
+     "frage": 2,
+     "beginn_s": 1796733947.0,
+     "tps": 75.3
+    },
+    {
+     "erste_antwort_s": 0.24,
+     "gesamt_s": 5.36,
+     "prompt_token": 893,
+     "neu_token": 400,
+     "schreib_s": 5.13,
+     "person": "A",
+     "frage": 3,
+     "beginn_s": 1796733952.6,
+     "tps": 78.0
+    },
+    {
+     "erste_antwort_s": 0.28,
+     "gesamt_s": 1.85,
+     "prompt_token": 1323,
+     "neu_token": 132,
+     "schreib_s": 1.57,
+     "person": "A",
+     "frage": 4,
+     "beginn_s": 1796733957.9,
+     "tps": 84.1
+    },
+    {
+     "erste_antwort_s": 0.23,
+     "gesamt_s": 2.12,
+     "prompt_token": 1482,
+     "neu_token": 122,
+     "schreib_s": 1.9,
+     "person": "A",
+     "frage": 5,
+     "beginn_s": 1796733959.8,
+     "tps": 64.2
+    }
+   ]
+  },
+  "gleichzeitig": {
+   "A": {
+    "fragen": 5,
+    "warten_median_s": 7.12,
+    "warten_max_s": 7.69,
+    "tps_median": 74.2,
+    "gesamt_median_s": 11.0,
+    "summe_s": 52.2
+   },
+   "B": {
+    "fragen": 5,
+    "warten_median_s": 5.54,
+    "warten_max_s": 7.98,
+    "tps_median": 81.1,
+    "gesamt_median_s": 9.6,
+    "summe_s": 47.1
+   },
+   "dauer_s": 52.2,
+   "laeufe": [
+    {
+     "erste_antwort_s": 0.27,
+     "gesamt_s": 5.51,
+     "prompt_token": 25,
+     "neu_token": 395,
+     "schreib_s": 5.24,
+     "person": "B",
+     "frage": 1,
+     "beginn_s": 1796733971.9,
+     "tps": 75.4
+    },
+    {
+     "erste_antwort_s": 5.75,
+     "gesamt_s": 11.89,
+     "prompt_token": 36,
+     "neu_token": 400,
+     "schreib_s": 6.14,
+     "person": "A",
+     "frage": 1,
+     "beginn_s": 1796733971.9,
+     "tps": 65.1
+    },
+    {
+     "erste_antwort_s": 7.45,
+     "gesamt_s": 12.39,
+     "prompt_token": 446,
+     "neu_token": 400,
+     "schreib_s": 4.93,
+     "person": "B",
+     "frage": 2,
+     "beginn_s": 1796733977.4,
+     "tps": 81.1
+    },
+    {
+     "erste_antwort_s": 7.12,
+     "gesamt_s": 12.51,
+     "prompt_token": 465,
+     "neu_token": 400,
+     "schreib_s": 5.39,
+     "person": "A",
+     "frage": 2,
+     "beginn_s": 1796733983.8,
+     "tps": 74.2
+    },
+    {
+     "erste_antwort_s": 7.98,
+     "gesamt_s": 12.75,
+     "prompt_token": 876,
+     "neu_token": 400,
+     "schreib_s": 4.78,
+     "person": "B",
+     "frage": 3,
+     "beginn_s": 1796733989.8,
+     "tps": 83.7
+    },
+    {
+     "erste_antwort_s": 7.61,
+     "gesamt_s": 9.46,
+     "prompt_token": 893,
+     "neu_token": 138,
+     "schreib_s": 1.86,
+     "person": "A",
+     "frage": 3,
+     "beginn_s": 1796733996.3,
+     "tps": 74.2
+    },
+    {
+     "erste_antwort_s": 4.92,
+     "gesamt_s": 6.86,
+     "prompt_token": 1301,
+     "neu_token": 148,
+     "schreib_s": 1.93,
+     "person": "B",
+     "frage": 4,
+     "beginn_s": 1796734002.6,
+     "tps": 76.7
+    },
+    {
+     "erste_antwort_s": 5.12,
+     "gesamt_s": 7.32,
+     "prompt_token": 1061,
+     "neu_token": 168,
+     "schreib_s": 2.2,
+     "person": "A",
+     "frage": 4,
+     "beginn_s": 1796734005.8,
+     "tps": 76.4
+    },
+    {
+     "erste_antwort_s": 5.54,
+     "gesamt_s": 9.64,
+     "prompt_token": 1478,
+     "neu_token": 344,
+     "schreib_s": 4.1,
+     "person": "B",
+     "frage": 5,
+     "beginn_s": 1796734009.4,
+     "tps": 83.9
+    },
+    {
+     "erste_antwort_s": 7.69,
+     "gesamt_s": 11.04,
+     "prompt_token": 1256,
+     "neu_token": 240,
+     "schreib_s": 3.35,
+     "person": "A",
+     "frage": 5,
+     "beginn_s": 1796734013.1,
+     "tps": 71.6
+    }
+   ]
+  },
+  "wechsel": {
+   "warten_s": [
+    0.26,
+    18.65,
+    21.57,
+    18.56,
+    21.44,
+    20.03
+   ],
+   "warten_median_s": 20.0,
+   "laeufe": [
+    {
+     "erste_antwort_s": 0.26,
+     "gesamt_s": 3.36,
+     "prompt_token": 36,
+     "neu_token": 200,
+     "schreib_s": 3.11,
+     "person": "A",
+     "model": "faber",
+     "runde": 1
+    },
+    {
+     "erste_antwort_s": 18.65,
+     "gesamt_s": 21.45,
+     "prompt_token": 25,
+     "neu_token": 200,
+     "schreib_s": 2.8,
+     "person": "B",
+     "model": "velox",
+     "runde": 1
+    },
+    {
+     "erste_antwort_s": 21.57,
+     "gesamt_s": 24.72,
+     "prompt_token": 27,
+     "neu_token": 200,
+     "schreib_s": 3.15,
+     "person": "A",
+     "model": "faber",
+     "runde": 2
+    },
+    {
+     "erste_antwort_s": 18.56,
+     "gesamt_s": 21.43,
+     "prompt_token": 25,
+     "neu_token": 200,
+     "schreib_s": 2.87,
+     "person": "B",
+     "model": "velox",
+     "runde": 2
+    },
+    {
+     "erste_antwort_s": 21.44,
+     "gesamt_s": 24.26,
+     "prompt_token": 26,
+     "neu_token": 200,
+     "schreib_s": 2.82,
+     "person": "A",
+     "model": "faber",
+     "runde": 3
+    },
+    {
+     "erste_antwort_s": 20.03,
+     "gesamt_s": 23.05,
+     "prompt_token": 28,
+     "neu_token": 200,
+     "schreib_s": 3.03,
+     "person": "B",
+     "model": "velox",
+     "runde": 3
+    }
+   ],
+   "warten_median_mit_ausreissern_s": 20.0,
+   "ausreisser_laeufe": []
+  }
+ }
+}

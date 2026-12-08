@@ -6,6 +6,28 @@ In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modell
 
 Die neueste zuerst. Jede Version ist gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Übersichtstabelle und Diagramm: [README](../README.de.md#strata-versionen-auf-dieser-karte).
 
+## Nachtrag 08.12.2026: Strata 0.2.29 ohne neue Engine für dieses Modell, der Eigenbau läuft jetzt als `0.2.29-xtx3`
+
+Engine 0.1.73 wie seit 0.2.25, neu ist Control 0.1.77. Die Release-Notes bringen eine neue MTP-Schicht für Qwen4-35B-A3B, DFlash2 für NVIDIA und Korrekturen an App und Terminal, für Flash-Next auf dieser Karte nichts. Mein Patch passte unverändert auf den Quelltext von 0.2.29. Die Release-Kette hat alles allein geprüft und um 13:00 Uhr umgestellt.
+
+| Median | Release 0.2.29 | Vergleich |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 Läufe im Wechsel: Prompt 4K / 16K / 32K, Token/s | 843 / 1.994 / 2.263 | **1.601 / 2.515 / 3.001** (`0.2.29-xtx3`); Release 0.2.28 am 05.12.: 846 / 1.993 / 2.395 |
+| dieselben Läufe: Schreiben Chat / Agent, Token/s | 72,9 / 78,0 | 82,5 / 86,4 (`0.2.29-xtx3`) |
+| eine Runde mit voller Leistung: Prompt 4K / 16K / 32K | 848 / 1.992 / 2.363 | 1.592 / 2.501 / 2.918 |
+| im Format der Release-Notes, unzensierte Fassung: Prosa / Dokument 4K, Token/s | 64,7 / 63,2 | Release 0.2.28: 65,2 / 66,2 · `0.2.29-xtx3`: 68,2 / 73,3 |
+| dasselbe mit dem Original | 70,3 / 73,7 | Release 0.2.28: 68,8 / 69,2 · `0.2.29-xtx3`: 71,8 / 79,5 |
+| Aufgabensatz, bestanden von 102 | nicht bewertet | unzensierte Fassung 96, Original 96 (`0.2.29-xtx3`; `0.2.28-xtx3`: 98 / 94) |
+
+- **Release 0.2.28 gegen 0.2.29:** dieselbe Engine, im selben Block gleich schnell beim Einlesen (32K 2.534 gegen 2.537 Token/s, unzensierte Fassung). Beim Schreiben lag die unzensierte Fassung auf 0.2.29 etwas tiefer, das Original etwas höher; beides im Rauschen.
+- **Gegen den laufenden Bau `0.2.28-xtx3`:** Einlesen (unzensierte Fassung 16K / 58K / 128K: 2.393 / 3.379 / 3.537 gegen 2.378 / 3.382 / 3.471 Token/s, Median zweier Runden), Tool-Call, Bildeingang und Steuervektor wie bisher, versteckte Zahlen 26 von 26; 250.000 Token in 73,3 bis 75,1 s; Selbstrettung mit der unzensierten Fassung geprüft; 90 Minuten Dauerlast mit 1.309 Anfragen ohne Fehler, 187 von 187 versteckten Zahlen.
+- **Übernommen** am 08.12.2026 um 13:00 Uhr von der Release-Kette, ohne Eingriff; die Abnahme danach bestanden beide Fassungen.
+- **Langsame Ladungen:** Im Vergleichsblock schrieb 1 von 10 Ladungen des Release-Pakets 0.2.29 langsamer (Original, 65,0 statt rund 72 Token/s), der Eigenbau in 0 von 16, das Paket 0.2.28 in 0 von 10. Nach der Umstellung im Betrieb keine. Ursache weiter offen ([#7694](https://github.com/Niko1221/Strata/issues/7694)).
+- **Wie fest ist ein Punkt im Aufgabensatz?** Neu seit diesem Release: Ich habe den Aufgabensatz auf `0.2.29-xtx3` fünfmal hintereinander gestellt, mit Temperatur 0 und frisch geladener Engine. Das Original kam auf 96 bis 98, die unzensierte Fassung auf 96 bis 97 von 102; zwischen zwei Läufen kippten bis zu drei Aufgaben, und nur etwa die Hälfte der Antworten war wörtlich gleich. Unterschiede von ein bis zwei Punkten zwischen Versionen sind also kein Befund.
+- **Stückgröße beim Einlesen ([#6687](https://github.com/Niko1221/Strata/issues/6687)):** Das Release wählt die 32K-Stücke nur, wenn beim Laden rund 7,6 GiB (7.747 MiB) für Puffer und Reserve frei sind. In meinen Messungen (Agent pausiert) reichte es, mit laufendem Agenten fehlte etwa 1 GiB, und es las in 16K-Stücken. `STRATA_PREFILL_RAM_RESERVE_MIB` wirkt wie beschrieben: 8192 und mehr führen zu 8K-Stücken und rund 29 % langsamerem Einlesen. Mein Eigenbau setzt die Stückgröße fest und hängt nicht daran.
+- **Strom und Kaltstart:** Die Strommessung des Tages ergab 1,6 statt 1,5 Wh je 1.000 geschriebene Token (unzensierte Fassung). Kaltstart (Median, Spanne): unzensierte Fassung 19,5 s (19,5 bis 20,5 s); Original 20,6 s (20,5 bis 21,5 s), wie bisher.
+- Daten: [`messen/daten/2026-12-08-strata-xtx-0.2.29/`](../messen/daten/2026-12-08-strata-xtx-0.2.29/) (README darin).
+
 ## Nachtrag 05.12.2026: Strata 0.2.27 und 0.2.28 ohne neue Engine für dieses Modell, der Eigenbau läuft jetzt als `0.2.28-xtx3`
 
 Control 0.1.75.0, kein neues Engine-Paket für die RX 7900: Die Engine für dieses Modell bleibt 0.1.73, wie in 0.2.25, 0.2.26 und 0.2.27. Die Release-Notes nennen einen Download-Dienst, eigene Modelldateien und Änderungen für Qwen4 und nichts für Flash-Next auf dieser Karte; mein Patch greift unverändert auf dem Quelltext von 0.2.28. „Release 0.2.28“ heißt hier also: Engine-Paket aus 0.2.25, Control aus 0.2.28.

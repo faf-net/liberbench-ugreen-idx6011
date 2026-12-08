@@ -6,6 +6,28 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
+## Follow-up 8 Dec 2026: Strata 0.2.29 without a new engine for this model, my own build now runs as `0.2.29-xtx3`
+
+Engine 0.1.73 as since 0.2.25, new is control 0.1.77. The release notes bring an updated MTP layer for Qwen4-35B-A3B, DFlash2 for NVIDIA and fixes to the app and the terminal, nothing for Flash-Next on this card. My patch applied unchanged to the 0.2.29 source. The release chain checked everything on its own and switched over at 13:00.
+
+| Median | Release 0.2.29 | Comparison |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 alternating runs: prompt 4K / 16K / 32K, tokens/s | 843 / 1,994 / 2,263 | **1,601 / 2,515 / 3,001** (`0.2.29-xtx3`); release 0.2.28 on 5 Dec: 846 / 1,993 / 2,395 |
+| the same runs: decode chat / agent, tokens/s | 72.9 / 78.0 | 82.5 / 86.4 (`0.2.29-xtx3`) |
+| one round at full power: prompt 4K / 16K / 32K | 848 / 1,992 / 2,363 | 1,592 / 2,501 / 2,918 |
+| in the format of the release notes, uncensored version: prose / 4K document, tokens/s | 64.7 / 63.2 | Release 0.2.28: 65.2 / 66.2 · `0.2.29-xtx3`: 68.2 / 73.3 |
+| the same with the original | 70.3 / 73.7 | Release 0.2.28: 68.8 / 69.2 · `0.2.29-xtx3`: 71.8 / 79.5 |
+| task set, passed of 102 | not graded | uncensored version 96, original 96 (`0.2.29-xtx3`; `0.2.28-xtx3`: 98 / 94) |
+
+- **Release 0.2.28 against 0.2.29:** the same engine, equally fast at reading in the same block (32K 2,534 against 2,537 tokens/s, uncensored version). The uncensored version decoded a little lower on 0.2.29, the original a little higher; both within the noise.
+- **Against the build in use, `0.2.28-xtx3`:** reading (uncensored version 16K / 58K / 128K: 2,393 / 3,379 / 3,537 against 2,378 / 3,382 / 3,471 tokens/s, median of two rounds), tool call, image input and control vector as before, hidden numbers 26 of 26; 250,000 tokens in 73.3 to 75.1 s; self-rescue checked with the uncensored version; 90 minutes of continuous load with 1,309 requests and no errors, 187 of 187 hidden numbers.
+- **Adopted** on 8 Dec 2026 at 13:00 by the release chain without stepping in; both versions passed the acceptance test afterwards.
+- **Slow loads:** in the comparison block 1 of 10 loads of the 0.2.29 release package decoded slower (original, 65.0 instead of about 72 tokens/s), my build 0 of 16, the 0.2.28 package 0 of 10. None in production after the switch-over. Cause still open ([#7694](https://github.com/Niko1221/Strata/issues/7694)).
+- **How firm is a point in the task set?** New with this release: I ran the task set on `0.2.29-xtx3` five times in a row, at temperature 0 with a freshly loaded engine. The original scored 96 to 98, the uncensored version 96 to 97 of 102; up to three tasks flipped between two runs, and only about half of the answers were word for word the same. A difference of one or two points between versions is therefore not a finding.
+- **Chunk size while reading ([#6687](https://github.com/Niko1221/Strata/issues/6687)):** the release picks 32K chunks only when about 7.6 GiB (7,747 MiB) are free for buffer and reserve at load time. In my measurements (agent paused) that was enough; with my agent running about 1 GiB was missing and it read in 16K chunks. `STRATA_PREFILL_RAM_RESERVE_MIB` works as described: 8192 and above lead to 8K chunks and about 29 % slower reading. My own build fixes the chunk size and does not depend on it.
+- **Power and cold start:** the day's power run gave 1.6 instead of 1.5 Wh per 1,000 written tokens (uncensored version). Cold start (median, range): uncensored version 19.5 s (19.5 to 20.5 s); original 20.6 s (20.5 to 21.5 s), as before.
+- Data: [`messen/daten/2026-12-08-strata-xtx-0.2.29/`](../messen/daten/2026-12-08-strata-xtx-0.2.29/) (README inside).
+
 ## Follow-up 5 Dec 2026: Strata 0.2.27 and 0.2.28 without a new engine for this model, my own build now runs as `0.2.28-xtx3`
 
 Control 0.1.75.0, no new engine package for the RX 7900: the engine for this model stays 0.1.73, as in 0.2.25, 0.2.26 and 0.2.27. The release notes name a download service, using model files of your own and changes for Qwen4, and nothing for Flash-Next on this card; my patch applies unchanged to the 0.2.28 source. So "release 0.2.28" here means the engine package from 0.2.25 with the control from 0.2.28.

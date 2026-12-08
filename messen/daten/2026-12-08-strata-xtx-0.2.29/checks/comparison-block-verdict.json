@@ -1,0 +1,87 @@
+{
+ "version": "0.2.29",
+ "alt": "0.2.28",
+ "gruen": true,
+ "gruende": [],
+ "nachmessung": "voll",
+ "nachmessung_gruende": [
+  "Stufe 4 liber 4K: Ableger 765.8 gegen Betrieb 734.5 (+4.2 %)",
+  "Stufe 4 faber 58K: Ableger 3314.4 gegen Betrieb 3451.1 (-4.0 %)",
+  "xtx-liber leise: 1 Ausreißer",
+  "neu-faber leise: 1 langsame Ladung(en)"
+ ],
+ "stufe4": "<pfad>",
+ "stufe4_abstaende": [
+  {
+   "modell": "liber",
+   "messung": "schreiben",
+   "betrieb": 65.3,
+   "ableger": 65.9,
+   "abstand": 0.0092
+  },
+  {
+   "modell": "liber",
+   "messung": "4K",
+   "betrieb": 734.5,
+   "ableger": 765.8,
+   "abstand": 0.0425
+  },
+  {
+   "modell": "liber",
+   "messung": "16K",
+   "betrieb": 2377.9,
+   "ableger": 2393.4,
+   "abstand": 0.0065
+  },
+  {
+   "modell": "liber",
+   "messung": "58K",
+   "betrieb": 3381.9,
+   "ableger": 3379.1,
+   "abstand": -0.0008
+  },
+  {
+   "modell": "liber",
+   "messung": "128K",
+   "betrieb": 3471.4,
+   "ableger": 3536.6,
+   "abstand": 0.0188
+  },
+  {
+   "modell": "faber",
+   "messung": "schreiben",
+   "betrieb": 65.8,
+   "ableger": 65.7,
+   "abstand": -0.0015
+  },
+  {
+   "modell": "faber",
+   "messung": "4K",
+   "betrieb": 827.5,
+   "ableger": 823.2,
+   "abstand": -0.0053
+  },
+  {
+   "modell": "faber",
+   "messung": "16K",
+   "betrieb": 2526.9,
+   "ableger": 2505.0,
+   "abstand": -0.0087
+  },
+  {
+   "modell": "faber",
+   "messung": "58K",
+   "betrieb": 3451.1,
+   "ableger": 3314.4,
+   "abstand": -0.0396
+  }
+ ],
+ "grenzen": {
+  "langsam": 0.9,
+  "paket": {
+   "prosa": 0.97,
+   "dokument": 0.95
+  },
+  "nachmessung": 0.03
+ }
+}
