@@ -26,6 +26,24 @@ In this report "own build" always means strata-xtx and "release" the unchanged S
 | `faber` | the original as IQ3_XXS | first measurement and fallback |
 | `velox` | the original in the smaller, faster IQ2_XS quantization | now only for comparison |
 
+## Liberbench in one minute
+
+Five goals, each checked against measurements, and three limits. The same overview, with pictures, is on [faf.net/local-ai](https://faf.net/local-ai/#ueberblick).
+
+| Goal | Status quo | Status | in detail |
+|---|---|---|---|
+| 1 · A large language model at home | 125 billion parameters on a 24 GB card in the NAS; chat, agent, images; model and documents stay at home | achieved | [The combination](#the-combination), [where the memory goes](#how-long-a-long-prompt-takes-and-where-the-memory-goes) |
+| 2 · Every Strata release tested, everything open | 22 releases measured; since 3 Dec 2026 a chain tests every new one on release day and switches over only if everything is green | running | [Strata releases on this card](#strata-releases-on-this-card) |
+| 3 · Good German, long texts, no refusals | German 56 of 60, graded blind (Qwen4 38 to 44); 256K context, the hidden number found 7 of 7 times up to 250K; 96 to 98 of 102 tasks in six runs each; the uncensored version in daily use | achieved | [Six alternatives](#six-alternatives-that-did-not-make-it), [Throughput vs context depth](#throughput-vs-context-depth-1k-to-248k), [How exact are the numbers?](#how-exact-are-the-numbers) |
+| 4 · Answers right away | first word in a conversation after about 0.3 s; writing up to 86 tokens/s | achieved | [At a glance](#at-a-glance), [Cold start](#cold-start), [Two people at the same time](#two-people-at-the-same-time) |
+| 5 · The NAS stays a NAS | download at 1,174 instead of 1,175 MB/s while the model writes | achieved | [The NAS at work while the model writes](#the-nas-at-work-while-the-model-writes) |
+
+**Limits:**
+
+- **Memory is tight:** 3.5 to 6.5 GiB free with the model loaded ([where the memory goes](#how-long-a-long-prompt-takes-and-where-the-memory-goes)).
+- **Waiting with very long prompts and for a second person:** 250,000 tokens take 79 s to the first word, a second person waits 6 to 7 s ([Two people at the same time](#two-people-at-the-same-time)).
+- **Dock dropout:** with a model loaded the NAS reboots; mitigated, not solved ([Dock and link](#dock-and-link-what-you-need-to-know), followed by the biggest open risk).
+
 ## Strata releases on this card
 
 **Every Strata release since 0.2.0-beta is tested here, 22 releases up to 0.2.29.** Since 3 Dec 2026 every new release goes through my test chain on the day it comes out, without me stepping in, and goes into use only if everything is green:
@@ -305,7 +323,7 @@ The same task set against a cloud model, Sonnet 5.5 over the API at two effort l
 | two at once, person B | 6.4 s | 84.9 |
 | alternating between two models | 18 s | – |
 
-Strata answers one request after the other: the second person waits until the first answer is finished, three to eight seconds with answers of up to 400 tokens, and then gets the full speed. If two people use two different models, the card reloads on every change, about 18 s each time. For shared use, one model for everyone. Measured on 8 Dec 2026 on `0.2.29-xtx3`: the two waited 7.1 and 5.5 s in the median; a model change took 18.6 to 21.6 s. On 29 Nov a model change once took 49 and once 69 s: the engine then read the model's 40 GiB from disk at 1.5 instead of 8.4 GiB/s, because the other model had pushed them out of the page cache – 62 GiB of RAM do not hold both. On the 0.2.14 release the second person waited 9.5 s.
+Strata answers one request after the other: the second person waits until the first answer is finished, six to seven seconds with answers of up to 400 tokens, and then gets the full speed. If two people use two different models, the card reloads on every change, about 20 s each time. For shared use, one model for everyone. Measured on 8 Dec 2026 on `0.2.29-xtx3`: the two waited 7.1 and 5.5 s in the median; a model change took 18.6 to 21.6 s. On 29 Nov a model change once took 49 and once 69 s: the engine then read the model's 40 GiB from disk at 1.5 instead of 8.4 GiB/s, because the other model had pushed them out of the page cache – 62 GiB of RAM do not hold both. On the 0.2.14 release the second person waited 9.5 s.
 
 Scripts: `messen/betrieb.py`, `messen/dicht70.py`, `messen/werksmodell.py`, `messen/transkodieren.sh`, `messen/zwei.py`. Raw data: `messen/daten/2026-12-08-strata-xtx-0.2.29/` (`0.2.29-xtx3`), `messen/daten/2026-12-05-strata-xtx-0.2.28/` (`0.2.28-xtx3`), `messen/daten/2026-12-04-strata-xtx-0.2.25/` (`0.2.25-xtx3`), `messen/daten/2026-11-29-strata-xtx-0.2.23/` (`0.2.23-xtx3`), `messen/daten/2026-11-26-strata-xtx-0.2.22/` (`0.2.22-xtx3`), `messen/daten/2026-11-24-strata-xtx-0.2.21/` (`0.2.21-xtx3`), `messen/daten/2026-11-23-strata-xtx-0.2.20/` (`0.2.20-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.19/` (`0.2.19-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.18/` (own build on 0.2.18), `messen/daten/2026-11-21-strata-xtx-0.2.17/` (own build on 0.2.17), `messen/daten/2026-11-19-strata-xtx-0.2.16/` (own build on 0.2.16, with the load test), `messen/daten/2026-11-18-strata-xtx/` (own build on 0.2.15), `messen/daten/2026-11-16-betrieb/` (release 0.2.14) and `messen/daten/2026-11-15-betrieb/`.
 

@@ -27,6 +27,24 @@ Strata-Code**, nur Bauweg, Startkonfigurationen, UGOS-Anpassungen, Hilfsskripte 
 | `faber` | das Original als IQ3_XXS | erste Messung und Rückfall |
 | `velox` | das Original in der kleineren, schnelleren Quantisierung IQ2_XS | nur noch zum Vergleich |
 
+## Liberbench in einer Minute
+
+Fünf Ziele, jedes an Messungen geprüft, und drei Grenzen. Dieselbe Übersicht steht bebildert auf [faf.net/lokale-ki](https://faf.net/lokale-ki/#ueberblick).
+
+| Ziel | Stand | Status | ausführlich |
+|---|---|---|---|
+| 1 · Ein großes Sprachmodell zu Hause | 125 Mrd. Parameter auf einer 24-GB-Karte im NAS; Chat, Agent, Bilder; Modell und Dokumente bleiben im Haus | erreicht | [Die Kombination](#die-kombination), [wohin der Speicher geht](#wie-lange-ein-langer-prompt-dauert-und-wohin-der-speicher-geht) |
+| 2 · Jede Strata-Version geprüft, alles offen | 22 Versionen gemessen; seit 03.12.2026 prüft eine Kette jede neue am Erscheinungstag und stellt nur bei Grün um | läuft | [Strata-Versionen auf dieser Karte](#strata-versionen-auf-dieser-karte) |
+| 3 · Gutes Deutsch, lange Texte, keine Verweigerung | Deutsch 56 von 60 blind benotet (Qwen4 38 bis 44); 256K Kontext, die versteckte Zahl bis 250K 7 von 7 gefunden; 96 bis 98 von 102 Aufgaben in je sechs Läufen; im Alltag die unzensierte Fassung | erreicht | [Sechs Alternativen](#sechs-alternativen-die-es-nicht-geworden-sind), [Tempo über die Kontexttiefe](#tempo-über-die-kontexttiefe-1k-bis-248k), [Wie genau sind die Zahlen?](#wie-genau-sind-die-zahlen) |
+| 4 · Antwortet sofort | erstes Wort im Gespräch nach rund 0,3 s; Schreiben bis 86 Token/s | erreicht | [Auf einen Blick](#auf-einen-blick), [Kaltstart](#kaltstart), [Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig) |
+| 5 · Das NAS bleibt ein NAS | Download mit 1.174 statt 1.175 MB/s, während das Modell schreibt | erreicht | [NAS-Betrieb, während das Modell schreibt](#nas-betrieb-während-das-modell-schreibt) |
+
+**Grenzen:**
+
+- **Arbeitsspeicher knapp:** 3,5 bis 6,5 GiB frei mit geladenem Modell ([wohin der Speicher geht](#wie-lange-ein-langer-prompt-dauert-und-wohin-der-speicher-geht)).
+- **Warten bei sehr langen Prompts und zu zweit:** 250.000 Token brauchen 79 s bis zum ersten Wort, eine zweite Person wartet 6 bis 7 s ([Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig)).
+- **Dock-Abriss:** Bei geladenem Modell startet das NAS neu; entschärft, nicht gelöst ([das größte offene Risiko](#das-größte-offene-risiko-ein-dock-abriss-startet-das-nas-neu)).
+
 ## Strata-Versionen auf dieser Karte
 
 **Jede Strata-Version seit 0.2.0-beta ist hier getestet, 22 Versionen bis 0.2.29.** Seit dem 03.12.2026 läuft jede neue Version am Tag ihres Erscheinens durch meine Prüfkette, ohne dass ich eingreife, und geht nur bei Grün in Betrieb:
@@ -306,7 +324,7 @@ Derselbe Aufgabensatz gegen ein Modell aus der Cloud, Sonnet 5.5 über die API m
 | zwei zugleich, Person B | 6,4 s | 84,9 |
 | abwechselnd an zwei Modellen | 18 s | – |
 
-Strata beantwortet eine Anfrage nach der anderen: Die zweite Person wartet, bis die erste Antwort fertig ist, bei Antworten bis 400 Token drei bis acht Sekunden, und bekommt dann das volle Tempo. Nutzen zwei Personen zwei verschiedene Modelle, lädt die Karte bei jedem Wechsel um, rund 18 s jedes Mal. Für gemeinsame Nutzung also ein Modell für alle. Gemessen am 08.12.2026 auf `0.2.29-xtx3`: Die beiden warteten im Median 7,1 und 5,5 s; ein Modellwechsel dauerte 18,6 bis 21,6 s. Am 29.11. dauerte ein Modellwechsel einmal 49 und einmal 69 s: Dann las die Engine die 40 GiB des Modells mit 1,5 statt 8,4 GiB/s von der Platte, weil das andere Modell sie aus dem Seitencache verdrängt hatte – 62 GiB RAM fassen nicht beide. Auf dem Release 0.2.14 wartete die zweite Person 9,5 s.
+Strata beantwortet eine Anfrage nach der anderen: Die zweite Person wartet, bis die erste Antwort fertig ist, bei Antworten bis 400 Token sechs bis sieben Sekunden, und bekommt dann das volle Tempo. Nutzen zwei Personen zwei verschiedene Modelle, lädt die Karte bei jedem Wechsel um, rund 20 s jedes Mal. Für gemeinsame Nutzung also ein Modell für alle. Gemessen am 08.12.2026 auf `0.2.29-xtx3`: Die beiden warteten im Median 7,1 und 5,5 s; ein Modellwechsel dauerte 18,6 bis 21,6 s. Am 29.11. dauerte ein Modellwechsel einmal 49 und einmal 69 s: Dann las die Engine die 40 GiB des Modells mit 1,5 statt 8,4 GiB/s von der Platte, weil das andere Modell sie aus dem Seitencache verdrängt hatte – 62 GiB RAM fassen nicht beide. Auf dem Release 0.2.14 wartete die zweite Person 9,5 s.
 
 Skripte: `messen/betrieb.py`, `messen/dicht70.py`, `messen/werksmodell.py`, `messen/transkodieren.sh`, `messen/zwei.py`. Rohdaten: `messen/daten/2026-12-08-strata-xtx-0.2.29/` (`0.2.29-xtx3`), `messen/daten/2026-12-05-strata-xtx-0.2.28/` (`0.2.28-xtx3`), `messen/daten/2026-12-04-strata-xtx-0.2.25/` (`0.2.25-xtx3`), `messen/daten/2026-11-29-strata-xtx-0.2.23/` (`0.2.23-xtx3`), `messen/daten/2026-11-26-strata-xtx-0.2.22/` (`0.2.22-xtx3`), `messen/daten/2026-11-24-strata-xtx-0.2.21/` (`0.2.21-xtx3`), `messen/daten/2026-11-23-strata-xtx-0.2.20/` (`0.2.20-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.19/` (`0.2.19-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.18/` (Eigenbau auf 0.2.18), `messen/daten/2026-11-21-strata-xtx-0.2.17/` (Eigenbau auf 0.2.17), `messen/daten/2026-11-19-strata-xtx-0.2.16/` (Eigenbau auf 0.2.16, mit dem Lasttest), `messen/daten/2026-11-18-strata-xtx/` (Eigenbau auf 0.2.15), `messen/daten/2026-11-16-betrieb/` (Release 0.2.14) und `messen/daten/2026-11-15-betrieb/`.
 

@@ -124,3 +124,77 @@ h3{margin:32px 0 12px}
 .deutsch-warnung .schlecht .wort{color:var(--status-rose)}
 .deutsch-warnung p:last-child{margin-top:10px;font-size:14px}
 @media (max-width:640px){.deutsch-warnung .dz{grid-template-columns:1fr 3ch 10ch}.deutsch-warnung .dz .name{grid-column:1/-1}}
+
+/* Liberbench in einer Minute (08.12.2026): fünf Ziele als Messprotokoll, Grenzen in Gold */
+.pille.salbei{background:var(--pille-salbei);color:var(--status-salbei);border-left:3px solid var(--salbei)}
+[id]{scroll-margin-top:72px}
+@media (max-width:760px){[id]{scroll-margin-top:96px}}
+.auftakt .kacheln{grid-template-columns:minmax(0,360px)}
+.protokoll{position:relative;background:var(--panel);border:1px solid var(--linie);border-radius:6px;margin:32px 0 20px;padding:14px 20px 4px}
+.protokoll .kopfleiste{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font:500 11px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gedaempft);padding:8px 0 12px;border-bottom:1px solid var(--linie)}
+.protokoll .kopfleiste b{color:var(--fett);font-weight:700}
+.kanal{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(280px,340px);grid-template-areas:"kennung inhalt anzeige";gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--linie)}
+.protokoll>.kanal:last-child{border-bottom:0}
+.kanal .kennung{grid-area:kennung;font:700 26px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--bernstein);padding-top:2px}
+.kanal .inhalt{grid-area:inhalt;min-width:0}
+.kanal .anzeige{grid-area:anzeige;min-width:0}
+.protokoll .dach2{display:block;font:500 11px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gedaempft);margin-bottom:4px}
+.protokoll h3{font:700 18px/1.3 "Atkinson Hyperlegible Next",sans-serif;color:var(--fett);margin:0 0 6px}
+.protokoll .inhalt p{font-size:15px;line-height:1.55;margin:0 0 8px;color:var(--schrift)}
+.protokoll .weiter{font:13px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace}
+.anzeige-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;min-height:24px}
+.anzeige-kopf .pille,.zielkopf .pille{margin-right:0;white-space:nowrap}
+.messwert{font:700 22px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--fett);letter-spacing:-.01em;white-space:nowrap}
+.messwert small{font-size:13px;font-weight:400;color:var(--gedaempft);letter-spacing:0;margin-left:4px}
+.skala{display:grid;grid-template-columns:7.4em minmax(0,1fr) auto;column-gap:10px;row-gap:6px;align-items:center;font:10.5px/1.3 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gedaempft)}
+.skala .titel{grid-column:1/-1;letter-spacing:.16em;margin-bottom:2px}
+.skala .name{overflow-wrap:anywhere}
+.skala .w{text-align:right;justify-self:end;color:var(--fett);font-weight:700;letter-spacing:0;text-transform:none;font-size:12px;white-space:nowrap}
+.skala .w.vgl{color:var(--schrift);font-weight:400}
+.skala .naechste{color:var(--schrift);text-transform:none;letter-spacing:0}
+.skala .spur{position:relative;height:10px;background:var(--rille);border:1px solid var(--linie)}
+.skala .spur i{position:absolute;top:-1px;bottom:-1px;display:block}
+.skala .spur .fuell{left:0;width:var(--b);background:var(--bernstein)}
+.skala .spur .fuell.vgl{background:var(--stahl)}
+.skala .spur .bereich{left:var(--von);width:calc(var(--bis) - var(--von));min-width:2px;background:var(--marker-bernstein);outline:1px solid var(--bernstein);outline-offset:-1px}
+.skala .spur .bereich.vgl{background:var(--marker-stahl);outline-color:var(--stahl)}
+.striche{position:relative;height:16px;border-top:1px solid var(--linie);margin-top:-6px}
+.striche span{position:absolute;top:0;transform:translateX(-50%);padding-top:3px;font-size:9.5px;letter-spacing:.04em;text-transform:none;color:var(--gedaempft);white-space:nowrap}
+.striche span::before{content:"";position:absolute;left:50%;top:-1px;height:4px;border-left:1px solid var(--gedaempft)}
+.striche span:first-child{transform:none}.striche span:first-child::before{left:0}
+.striche span:last-child{transform:translateX(-100%)}.striche span:last-child::before{left:auto;right:0}
+.zaehler{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.zaehler i{display:block;width:10px;height:10px;background:var(--bernstein)}
+.zaehler i.offen{background:transparent;outline:1px dashed var(--gedaempft);outline-offset:-1px}
+.grenzwerte{background:var(--dezent-gold);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:14px 20px 8px;margin:0 0 24px}
+.grenzwerte .titel{font:500 11px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--status-gold);margin:0 0 6px}
+.grenzwerte ul{list-style:none;margin:0;padding:0}
+.grenzwerte li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:8px 0;border-top:1px solid var(--linie);font-size:15px;line-height:1.55}
+.grenzwerte li:first-child{border-top:0}
+.grenzwerte .pille{margin-right:0;justify-self:start}
+.grenzwerte li a{text-decoration:none}
+.grenzwerte li a b{color:var(--fett)}
+.grenzwerte li a:hover b{color:var(--bernstein)}
+.grenzwerte .mehr{font:13px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;margin:4px 0 6px}
+/* Kopfzeile jedes Ziel-Kapitels: dieselben Kennzahlen wie die Karte */
+.zielkopf{border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:10px 0;margin:0 0 20px}
+.zielkopf .zeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.zielkopf .ziel-was{font:500 11px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gedaempft)}
+.zielkopf .hoch{margin-left:auto;font:13px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace}
+.zielkopf p{font-size:15px;line-height:1.55;color:var(--gedaempft);margin:8px 0 0}
+.gemessen{font:13px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--gedaempft);border-top:1px dashed var(--linie);padding-top:10px;margin-top:24px}
+.gemessen .was{color:var(--fett);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11px;margin-right:6px}
+/* Anhang: kein Ziel, optisch abgesetzt */
+.anhang-kopf{margin:72px 0 0;padding:16px 0 0;border-top:3px double var(--linie)}
+.anhang-kopf p{color:var(--gedaempft);margin:4px 0 0}
+section.anhang .nr{color:var(--gedaempft)}
+section.anhang h2{font-size:clamp(24px,3vw,32px)}
+@media (max-width:760px){
+ .protokoll{padding:14px 14px 4px}
+ .kanal{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"kennung inhalt" "anzeige anzeige";gap:14px 12px}
+ .kanal .kennung{font-size:22px}
+ .skala{grid-template-columns:6.2em minmax(0,1fr) auto;column-gap:8px}
+ .grenzwerte{padding:12px 14px 6px}
+ .grenzwerte li{grid-template-columns:1fr}
+ .zielkopf .hoch{margin-left:0}
+}

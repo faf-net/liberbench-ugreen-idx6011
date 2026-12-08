@@ -186,11 +186,6 @@ def seite(sp):
     xtx_repo = "https://github.com/faf-net/strata-xtx"
     zahlen = [
         (str(n_versionen), T("Strata-Versionen gemessen", "Strata releases measured"), T("jede seit 0.2.0-beta, seit Dezember automatisch am Tag des Release", "every one since 0.2.0-beta, since December automatically on release day"), True),
-        (T("bis 86", "up to 86"), T("Token je Sekunde", "tokens per second"), T(f"Schreiben: {z(bx['agent'], sp, 1)} im Agentenlauf, {z(bx['chat'], sp, 1)} im Chat, {z(s['tps'], sp, 1)} bei langen Antworten", f"writing: {z(bx['agent'], sp, 1)} in the agent run, {z(bx['chat'], sp, 1)} in chat, {z(s['tps'], sp, 1)} with long answers"), False),   # 22.11.2026: mit 0.2.19-xtx3 „rund 80“ (Frank)
-        ("256K", T("Token Kontext", "tokens of context"), T("versteckte Zahl bis 250K in 7 von 7 Fällen gefunden", "hidden number found 7 of 7 times up to 250K"), False),
-        (z(s["wh_je_1000_token_gesamt"], sp), T("Wh je 1.000 Token", "Wh per 1,000 tokens"), T("NAS und Dock, am Original", "NAS and dock, original"), False),
-        (f"{faktor}×", T("schneller als ab Werk", "faster than as shipped"), T("UGREENs eigenes Modell auf der Karte", "UGREEN's own model on the card"), False),
-        (z(bx["32K"] / br["32K"], sp, 1) + "×", T("schneller einlesen", "faster prompt reading"), T(f"mein Eigenbau strata-xtx: {z(bx['32K'], sp, 0)} statt {z(br['32K'], sp, 0)} Token/s bei 32K", f"my own build strata-xtx: {z(bx['32K'], sp, 0)} instead of {z(br['32K'], sp, 0)} tokens/s at 32K"), True),
     ]
     kacheln = "".join(f'<div class="kachel{" haupt" if h else ""}"><div class="wert">{w}</div><div class="was">{e(a)}</div><div class="neben">{e(b)}</div></div>' for w, a, b, h in zahlen)
 
@@ -213,26 +208,155 @@ def seite(sp):
                       [f"<b>{T('gesamt in 67 Tagen', 'total in 67 days')}</b>", f"<b>{dock['vorfaelle_gesamt']}</b>", f"<b>{dock['vorfaelle_mit_link_down']}</b>"]])
     tr = neben["transkodieren"]
 
+    ew = D.eigenbau_werte(DATEN)
+    dn = {k_: (a_, b_) for k_, a_, b_ in ew["dauer"]}
+    bwr, bwx = ew["rel"], ew["xtx"]
+    # Aufgabensatz der Version im Betrieb aus task-set-summary.json (Korrektur 29.11.2026: vorher fest „98 · 97“)
+    aufg_ = json.load(open(os.path.join(DATEN, D.XTX_DATEN, "task-set-summary.json"), encoding="utf-8"))["runs"]
+    a_pl, a_st = (next(v_["passed"] for k_, v_ in aufg_.items() if k_.startswith(m_)) for m_ in ("plain", "steered"))
+    nadel_hinweis = "" if D.NADEL_REL_AUS == D.XTX_VER else T(f" (auf {D.NADEL_REL_AUS} gemessen, gleiche Engine)", f" (measured on {D.NADEL_REL_AUS}, same engine)")
+    anker = (lambda de_, en_: f"{GH}{'#' + en_ if en else '/blob/main/README.de.md#' + de_}")
+
+    # Tempo: eine Quelle, die Messungen vom Tag des Baus im Betrieb (D.XTX_DATEN): wartezeit-liber.json, wartezeit.json (Original),
+    # zwei.json, kaltstart-*.json, strom-*.json, dazu eigenbau_werte für Chat und Agent. Nichts davon steht fest im Text.
+    OD = os.path.join(DATEN, D.XTX_DATEN)
+    LX = lambda n: json.load(open(os.path.join(OD, n), encoding="utf-8"))
+    wz_ = {"liber": LX("wartezeit-liber.json")["faelle"], "faber": LX("wartezeit.json")["faelle"]}
+    wm = lambda m, fall, f="erste_anfrage_s": statistics.median(x[f] for x in wz_[m][fall])
+
+    def spanne_(werte, nk, einheit=""):
+        a_, b_ = z(min(werte), sp, nk), z(max(werte), sp, nk)
+        return (a_ if a_ == b_ else f"{a_}–{b_}") + einheit
+    gespr = statistics.median(x["erste_anfrage_s"] for m in wz_ for x in wz_[m]["kurze_frage"])
+    gespr_t = z(gespr, sp, 1)
+    folge_t = z(statistics.median(x["folgefrage_s"] for m in wz_ for f_ in wz_[m] for x in wz_[m][f_]), sp, 1)
+    zehn_t = spanne_([wm(m, "artikel_10_seiten") for m in wz_], 0)
+    buch_t = spanne_([wm(m, "buch_300_seiten") for m in wz_], 0)
+    kalt_m = {m: LX(f"kaltstart-{m}.json") for m in ("liber", "faber")}
+    kalt_med = {m: statistics.median(k["erste_antwort_s"] for k in v["laeufe"]) for m, v in kalt_m.items()}
+    kalt_aus = [k["erste_antwort_s"] for v in kalt_m.values() for k in v.get("ausreisser_laeufe", [])]
+    zwei_g = sorted((zwei["gleichzeitig"]["A"]["warten_median_s"], zwei["gleichzeitig"]["B"]["warten_median_s"]))
+    zwei_t = spanne_(zwei_g, 0)
+    wechsel_t = z(zwei["wechsel"]["warten_median_s"], sp, 0)
+    lang_tps = {m: LX(f"strom-{m}.json")["phasen"]["schreiben"]["tps"] for m in ("liber", "faber")}
+    mem = LX("memory-liber.json")
+    dl_mit, dl_ohne = neben["download"]["waehrend_schreiben"]["mb_s"], neben["download"]["ohne_modell"]["mb_s"]
+    # Deutsch blind benotet, drei Runden (04.12.2026)
+    q4 = L("2026-12-04-qwen4-35b-a3b", "speed-and-tasks.json")
+    runden = [q4[k_]["ergebnis"] for k_ in ("deutsch_blind", "deutsch_blind_runde2", "deutsch_blind_runde3")]
+    de_fn = [r_["flash-next-iq3xxs-cv"]["punkte_von_60"] for r_ in runden]
+    de_q4 = [v_["punkte_von_60"] for r_ in runden for k_, v_ in r_.items() if k_.startswith("qwen4")]
+    de_q = lambda *pre: max(v_["punkte_von_60"] for r_ in runden for k_, v_ in r_.items() if k_ in pre)
+    de_fn_t, de_q4_t = spanne_(de_fn, 0), spanne_(de_q4, 0)
+    # Nadeltest beider Fassungen auf dem Bau im Betrieb
+    nadel = {m: [x["found"] for f_ in ("needles-32k-128k", "needles-250k") for x in LX(f"{f_}-{m}.json")] for m in ("faber", "liber")}
+    n_gef, n_ges = min(sum(v) for v in nadel.values()), max(len(v) for v in nadel.values())
+    q35 = qual["modelle"]["qwen35"]["bestanden_gesamt"] if qual else None
+    dock_tage = (__import__("datetime").date.fromisoformat(dock["zeitraum"][1]) - __import__("datetime").date.fromisoformat(dock["zeitraum"][0])).days
+
     teile = []
     A = teile.append
-    def kapitel(nr, anker, titel, einleitung=None):
-        A(f'<section id="{anker}"><div class="nr">{nr:02d}</div><h2>{e(titel)}</h2>' + (f'<p class="vorspann">{einleitung}</p>' if einleitung else ""))
+    ZIEL_VON = {"anlage": 1, "versionen": 2, "modell": 3, "tempo": 4, "nas": 5}
+
+    def kapitel(nr, anker_, titel, einleitung=None):
+        nrt = f"{nr:02d}" if isinstance(nr, int) else nr
+        klasse = ' class="anhang"' if not isinstance(nr, int) else ""
+        A(f'<section id="{anker_}"{klasse}><div class="nr">{nrt}</div><h2>{e(titel)}</h2>' + (zielkopf(ZIEL_VON[anker_]) if anker_ in ZIEL_VON else "")
+          + (f'<p class="vorspann">{einleitung}</p>' if einleitung else ""))
     P = lambda t: A(f"<p>{t}</p>")
     zu = lambda: A("</section>")
 
+    def gemessen(*links):
+        A(f'<p class="gemessen"><span class="was">{T("So gemessen", "How it was measured")}</span> ' + " · ".join(f'<a href="{u}">{e(t)}</a>' for t, u in links) + "</p>")
+
+    # Kleine Anzeigen der Zielkarten, maßstabsgetreu aus den Daten
+    pc = lambda v, mx: f"{min(v / mx, 1) * 100:.3f}%"
+    fuell = lambda v, mx, vgl=False: f'<div class="spur"><i class="fuell{" vgl" if vgl else ""}" style="--b:{pc(v, mx)}"></i></div>'
+    bereich = lambda a_, b_, mx, vgl=False: f'<div class="spur"><i class="bereich{" vgl" if vgl else ""}" style="--von:{pc(a_, mx)};--bis:{pc(b_, mx)}"></i></div>'
+
+    def skala(zeilen, striche, titel=None):
+        h_ = '<div class="skala" aria-hidden="true">' + (f'<span class="titel">{e(titel)}</span>' if titel else "")
+        for name, spur, wert, vgl in zeilen:
+            h_ += f'<span class="name">{e(name)}</span>{spur}<span class="w{" vgl" if vgl else ""}">{wert}</span>'
+        if striche:
+            h_ += '<span></span><div class="striche">' + "".join(f'<span style="left:{p_:.3f}%">{t_}</span>' for p_, t_ in striche) + "</div><span></span>"
+        return h_ + "</div>"
+    prozent = [(0, "0 %"), (50, "50 %"), (100, "100 %")]
+    zaehler = ('<div class="skala" aria-hidden="true"><span class="name">' + T("Gemessen", "Measured") + '</span><div class="zaehler">' + "<i></i>" * n_versionen
+               + '<i class="offen"></i></div><span class="w">' + str(n_versionen) + '</span><span class="name">' + T("Nächste", "Next") + '</span><span class="naechste">'
+               + T("am Erscheinungstag", "on release day") + '</span><span class="w vgl">' + T("Kette", "chain") + "</span></div>")
+    tmax, dlmax = 8, math.ceil(max(dl_mit, dl_ohne) / 100) * 100
+    ZIELE = [
+        (1, "anlage", T("Ein großes Sprachmodell zu Hause", "A large language model at home"), "125B", T("auf 24 GB", "on 24 GB"), "erreicht",
+         T("125 Milliarden Parameter auf einer 24-GB-Karte im NAS: Chat, Agent und Bilder. Modell und Dokumente bleiben im Haus.",
+           "125 billion parameters on a 24 GB card in the NAS: chat, agent and images. Model and documents stay at home."),
+         skala([(T("Karte", "Card"), fuell(mem["vram_used_gib"], mem["vram_total_gib"]), f'{z(mem["vram_used_gib"], sp, 1)}/{z(mem["vram_total_gib"], sp, 0)} GiB', False),
+                (T("RAM, Engine", "RAM, engine"), fuell(mem["strata_rss_gib"], mem["ram_total_gib"], True), f'{z(mem["strata_rss_gib"], sp, 1)}/{z(mem["ram_total_gib"], sp, 0)} GiB', True)], prozent)),
+        (2, "versionen", T("Jede Strata-Version geprüft, alles offen", "Every Strata release tested, everything open"), str(n_versionen), T("Versionen", "releases"), "laeuft",
+         T(f"{n_versionen} Strata-Versionen gemessen; seit dem 03.12.2026 prüft eine Kette jede neue am Tag ihres Erscheinens und stellt nur bei Grün um. Skripte und Rohdaten liegen offen.",
+           f"{n_versionen} Strata releases measured; since 3 Dec 2026 a chain tests every new one on the day it comes out and switches over only if everything is green. Scripts and raw data are open."),
+         zaehler),
+        (3, "modell", T("Gutes Deutsch, lange Texte, keine Verweigerung", "Good German, long texts, no refusals"), de_fn_t, T("/60 Deutsch", "/60 German"), "erreicht",
+         T(f"{de_fn_t} von 60 Punkten im blinden Deutsch-Vergleich (Qwen4: {de_q4_t}); 256K Kontext, die versteckte Zahl bis 250K in {n_gef} von {n_ges} Fällen gefunden; {spanne} von 102 Aufgaben in je {n_wdh} Läufen. Im Alltag läuft die unzensierte Fassung.",
+           f"{de_fn_t} of 60 points in a blind German comparison (Qwen4: {de_q4_t}); 256K context, the hidden number found in {n_gef} of {n_ges} cases up to 250K; {spanne} of 102 tasks in {n_wdh} runs each. The uncensored version is the one in daily use."),
+         skala([("Flash-Next", fuell(max(de_fn), 60), de_fn_t, False), ("Qwen4", bereich(min(de_q4), max(de_q4), 60, True), de_q4_t, True)], [(0, "0"), (50, "30"), (100, "60")])),
+        (4, "tempo", T("Antwortet sofort", "Answers right away"), gespr_t, "s", "erreicht",
+         T(f"Im Gespräch kommt das erste Wort nach rund {gespr_t} s, nach einem Artikel von zehn Seiten nach {zehn_t} s; geschrieben wird mit bis zu {z(bwx['agent'], sp, 0)} Token/s.",
+           f"In a conversation the first word comes after about {gespr_t} s, after a ten-page article after {zehn_t} s; writing runs at up to {z(bwx['agent'], sp, 0)} tokens/s."),
+         skala([(T("Gespräch", "Chat"), fuell(gespr, tmax), f"{gespr_t} s", False),
+                (T("10 Seiten", "10 pages"), bereich(min(wm(m, "artikel_10_seiten") for m in wz_), max(wm(m, "artikel_10_seiten") for m in wz_), tmax, True), f"{zehn_t} s", True)],
+               [(0, "0"), (25, "2"), (50, "4"), (75, "6"), (100, "8 s")], T("Erstes Wort nach", "First word after"))),
+        (5, "nas", T("Das NAS bleibt ein NAS", "The NAS stays a NAS"), z(dl_mit, sp, 0), "MB/s", "erreicht",
+         T(f"Eine große Datei kam mit {z(dl_mit, sp, 0)} statt {z(dl_ohne, sp, 0)} MB/s vom NAS, während das Modell schrieb; Fotos, Video und Freigaben laufen weiter.",
+           f"A large file came off the NAS at {z(dl_mit, sp, 0)} instead of {z(dl_ohne, sp, 0)} MB/s while the model was writing; photos, video and shares keep running."),
+         skala([(T("Modell schreibt", "Model writing"), fuell(dl_mit, dlmax), z(dl_mit, sp, 0), False), (T("Ohne Modell", "No model"), fuell(dl_ohne, dlmax, True), z(dl_ohne, sp, 0), True)],
+               [(0, "0"), (100, f"{z(dlmax, sp, 0)} MB/s")])),
+    ]
+    STATUS = {"erreicht": ("salbei", T("erreicht", "achieved")), "laeuft": ("bernstein", T("läuft", "running"))}
+    pille = lambda st: f'<span class="pille {STATUS[st][0]}">{STATUS[st][1]}</span>'
+
+    def zielkopf(nr):
+        _, anker_, kurz, mw, me, st, beleg, _a = ZIELE[nr - 1]
+        return (f'<div class="zielkopf"><div class="zeile"><span class="ziel-was">{T("Ziel", "Goal")} {nr} · {e(kurz)}</span><span class="messwert">{mw}<small>{me}</small></span>{pille(st)}'
+                f'<a class="hoch" href="#ueberblick">↑ {T("Überblick", "Overview")}</a></div><p>{beleg}</p></div>')
+
+    GRENZEN = [
+        ("grenze-ram", T("knapp", "tight"), T("Arbeitsspeicher knapp", "Memory is tight"),
+         T(f"{z(r1(frei[0]), sp, 1)} bis {z(r1(frei[1]), sp, 1)} GiB frei mit geladenem Modell.", f"{z(r1(frei[0]), sp, 1)} to {z(r1(frei[1]), sp, 1)} GiB free with the model loaded.")),
+        ("grenze-warten", T("warten", "waiting"), T("Warten bei sehr langen Prompts und zu zweit", "Waiting with very long prompts and for a second person"),
+         T(f"250.000 Token brauchen {z(dn['250K'][1], sp, 0)} s bis zum ersten Wort; eine zweite Person wartet {zwei_t} s.",
+           f"250,000 tokens take {z(dn['250K'][1], sp, 0)} s to the first word; a second person waits {zwei_t} s.")),
+        ("grenze-dock", T("entschärft", "mitigated"), T("Dock-Abriss", "Dock dropout"),
+         T("Fällt das Dock bei geladenem Modell aus, startet das NAS neu; entschärft, nicht gelöst.", "If the dock drops out with a model loaded, the NAS reboots; mitigated, not solved.")),
+    ]
+    erreicht_ = [str(zl[0]) for zl in ZIELE if zl[5] == "erreicht"]
+    laeuft_ = [str(zl[0]) for zl in ZIELE if zl[5] == "laeuft"]
+    ueberblick = (f'<section id="ueberblick" class="ueberblick"><div class="nr">{T("Überblick", "Overview")}</div><h2>{T("Liberbench in einer Minute", "Liberbench in one minute")}</h2>'
+                  f'<p class="vorspann">{T("Fünf Ziele, jedes an Messungen geprüft, und drei Grenzen.", "Five goals, each checked against measurements, and three limits.")}</p>'
+                  f'<div class="protokoll"><span class="schild">{T("MESSPROTOKOLL", "MEASUREMENT LOG")}</span>'
+                  f'<div class="kopfleiste"><span>{T("Ziele 1 bis 5", "Goals 1 to 5")} · {T("Stand", "as of")} {D.XTX_TAG[sp]} · {D.XTX_NAME}</span>'
+                  f'<span><b>{T("Erreicht", "Achieved")}</b> {" · ".join(erreicht_)} &nbsp;·&nbsp; <b>{T("Läuft", "Running")}</b> {" · ".join(laeuft_)}</span></div>'
+                  + "".join(f'<article class="kanal" aria-labelledby="ub-{n_}"><div class="kennung" aria-hidden="true">{n_}</div>'
+                            f'<div class="inhalt"><span class="dach2">{T("Ziel", "Goal")} {n_}</span><h3 id="ub-{n_}">{e(kurz)}</h3><p>{beleg}</p>'
+                            f'<a class="weiter" href="#{an_}">{T(f"→ ausführlich in Kapitel {n_:02d}", f"→ in detail in chapter {n_:02d}")}</a></div>'
+                            f'<div class="anzeige"><div class="anzeige-kopf"><span class="messwert">{mw}<small>{me}</small></span>{pille(st)}</div>{anz}</div></article>'
+                            for n_, an_, kurz, mw, me, st, beleg, anz in ZIELE)
+                  + f'</div><div class="grenzwerte"><p class="titel">{T("Grenzen · drei", "Limits · three")}</p><ul>'
+                  + "".join(f'<li><span class="pille gold">{p_}</span><span><a href="#{id_}"><b>{e(kopf_)}:</b></a> {t_}</span></li>' for id_, p_, kopf_, t_ in GRENZEN)
+                  + f'</ul><p class="mehr"><a href="#grenzen">{T("→ ausführlich in Kapitel 06", "→ in detail in chapter 06")}</a></p></div></section>')
     kapitel(1, "anlage", T("Was hier läuft", "What runs here"),
             T("Auf dem NAS mit der Karte im Dock läuft, wofür man sonst einen Dienst aus der Cloud nimmt: Chat, Agent, Bilder und Programmieren, erreichbar auch über den Messenger und aus eigenen Programmen.",
               "The NAS with the card in the dock runs what you would otherwise take from a cloud service: chat, agent, images and coding, also reachable through a messenger and from your own programs."))
     A(bild(D.aufbau, sp))
     # Stand des Sprachmodells, aus den Messdaten des Baus im Betrieb (Frank, 05.12.2026): zieht mit XTX_VER, XTX_NAME und XTX_TAG von selbst nach
     A(f'<p class="status"><span class="konsole">[ {T("STAND", "STATUS")} {D.XTX_TAG[sp]} ]</span> ' + T(
-        f"Das Sprachmodell läuft über Strata {XV}, in <a href='#eigenbau'>meinem Eigenbau strata-xtx</a> {D.XTX_NAME} für die RX 7900 XTX: {z(bx['agent'], sp, 1)} Token/s im Agentenlauf, {z(bx['chat'], sp, 1)} im Chat, {z(s['tps'], sp, 1)} bei langen Antworten; einen Prompt von 32K liest es mit {z(bx['32K'], sp, 0)} Token/s (das unveränderte Release: {z(br['32K'], sp, 0)}). Kontext 256K, erstes Wort nach {z(statistics.median(kalt), sp, 0)} s. Jedes neue Strata-Release wird hier gegen den laufenden Stand gemessen und nur übernommen, wenn es nicht langsamer und nicht schlechter ist: <a href='#versionen'>Hält es über Versionen?</a>",
-        f"The language model runs on Strata {XV}, in <a href='#eigenbau'>my own build strata-xtx</a> {D.XTX_NAME} for the RX 7900 XTX: {z(bx['agent'], sp, 1)} tokens/s in the agent run, {z(bx['chat'], sp, 1)} in chat, {z(s['tps'], sp, 1)} with long answers; it reads a 32K prompt at {z(bx['32K'], sp, 0)} tokens/s (the unchanged release: {z(br['32K'], sp, 0)}). Context 256K, first word after {z(statistics.median(kalt), sp, 0)} s. Every new Strata release is measured here against the running build and only taken over if it is neither slower nor worse: <a href='#versionen'>Does it hold across releases?</a>") + "</p>")
+        f"Das Sprachmodell läuft über Strata {XV}, in <a href='#eigenbau'>meinem Eigenbau strata-xtx</a> {D.XTX_NAME} für die RX 7900 XTX: {z(bx['agent'], sp, 1)} Token/s im Agentenlauf, {z(bx['chat'], sp, 1)} im Chat, {z(s['tps'], sp, 1)} bei langen Antworten; einen Prompt von 32K liest es mit {z(bx['32K'], sp, 0)} Token/s (das unveränderte Release: {z(br['32K'], sp, 0)}). Kontext 256K, erstes Wort im Gespräch nach rund {gespr_t} s. Jedes neue Strata-Release wird hier gegen den laufenden Stand gemessen und nur übernommen, wenn es nicht langsamer und nicht schlechter ist: <a href='#versionen'>Hält es über Versionen?</a>",
+        f"The language model runs on Strata {XV}, in <a href='#eigenbau'>my own build strata-xtx</a> {D.XTX_NAME} for the RX 7900 XTX: {z(bx['agent'], sp, 1)} tokens/s in the agent run, {z(bx['chat'], sp, 1)} in chat, {z(s['tps'], sp, 1)} with long answers; it reads a 32K prompt at {z(bx['32K'], sp, 0)} tokens/s (the unchanged release: {z(br['32K'], sp, 0)}). Context 256K, first word in a conversation after about {gespr_t} s. Every new Strata release is measured here against the running build and only taken over if it is neither slower nor worse: <a href='#versionen'>Does it hold across releases?</a>") + "</p>")
     karten = [
         (T("Chat im Browser", "Chat in the browser"), "Open WebUI",
          T("Wie ein Chat-Dienst aus der Cloud, nur kommen die Antworten von der eigenen Karte: ein Konto je Person, Verlauf, Dateien hochladen, Websuche über ein eigenes SearXNG.",
            "Like a chat service from the cloud, except that the answers come from your own card: one account per person, history, file upload, web search through an own SearXNG."),
-         T(f"erstes Wort nach einer Pause: <b>{z(statistics.median(kalt), sp, 0)} s</b> · danach rund 75 Token/s", f"first word after a break: <b>{z(statistics.median(kalt), sp, 0)} s</b> · then about 75 tokens/s")),
+         T(f"erstes Wort im Gespräch: <b>rund {gespr_t} s</b> · danach rund {z(zwei['allein']['A']['tps_median'], sp, 0)} Token/s", f"first word in a conversation: <b>about {gespr_t} s</b> · then about {z(zwei['allein']['A']['tps_median'], sp, 0)} tokens/s")),
         ("Agent", "Hermes Agent",
          T("Ein Agent, den man im Browser oder über den Messenger erreicht, der eigene Werkzeuge bedient und Aufgaben nach Zeitplan erledigt, mit bis zu 256K Token Kontext. Regeln im Systemprompt und ein kleiner Prüfer halten ihn vom Erfinden ab. Was er aus Gesprächen lernt, merkt sich Hindsight, das ebenfalls auf dem NAS läuft.",
            "An agent you reach in the browser or through a messenger, that uses its own tools and runs tasks on a schedule, with up to 256K tokens of context. Rules in the system prompt and a small checker keep it from making things up. What it learns from conversations is kept by Hindsight, which runs on the NAS as well."),
@@ -280,6 +404,32 @@ def seite(sp):
         [T("Abläufe in n8n", "n8n workflows"),
          T("Die gezielten Abfragen, die ein Ablauf vorsieht.", "The targeted queries a workflow is built to make.")],
     ], text=(1,)))
+    A(f"<h3>{T('Wie 125 Milliarden Parameter auf 24 GB passen', 'How 125 billion parameters fit on 24 GB')}</h3>")
+    P(T(f"Qwen3.8-Flash-Next ist ein Mixture-of-Experts-Modell: Je Token rechnen nur wenige Experten. Strata hält die häufig gebrauchten auf der Karte und den Rest im RAM der iDX. Mit geladener, ruhender unzensierter Fassung belegt die Engine <b>{z(mem['strata_rss_gib'], sp, 1)} der {z(mem['ram_total_gib'], sp, 1)} GiB RAM</b>: die Experten-Gewichte, die nicht auf die Karte passen, und den Gesprächs-Cache. Auf der Karte nimmt der Experten-Cache {z(mem['expert_cache_gib'], sp, 1)} von {z(mem['vram_total_gib'], sp, 0)} GiB, der MTP-Entwurf {z(mem['mtp_gib'], sp, 1)} GiB, alles Übrige {z(mem['vram_used_gib'] - mem['expert_cache_gib'] - mem['mtp_gib'], sp, 1)} GiB; frei bleiben {z(mem['vram_total_gib'] - mem['vram_used_gib'], sp, 1)} GiB. Im RAM bleiben {z(mem['ram_available_gib'], sp, 1)} GiB verfügbar (gemessen am {D.XTX_TAG['de']} auf {D.XTX_NAME}; mehr dazu in <a href=\"#nas\">Kapitel 05</a>).",
+        f"Qwen3.8-Flash-Next is a Mixture-of-Experts model: only a few experts run per token. Strata keeps the frequently used ones on the card and the rest in the iDX's RAM. With the uncensored version loaded and idle, the engine takes <b>{z(mem['strata_rss_gib'], sp, 1)} of the {z(mem['ram_total_gib'], sp, 1)} GiB of RAM</b>: the expert weights that do not fit on the card, and the conversation cache. On the card the expert cache takes {z(mem['expert_cache_gib'], sp, 1)} of {z(mem['vram_total_gib'], sp, 0)} GiB, the MTP draft {z(mem['mtp_gib'], sp, 1)} GiB, everything else {z(mem['vram_used_gib'] - mem['expert_cache_gib'] - mem['mtp_gib'], sp, 1)} GiB; {z(mem['vram_total_gib'] - mem['vram_used_gib'], sp, 1)} GiB stay free. {z(mem['ram_available_gib'], sp, 1)} GiB of RAM stay available (measured on {D.XTX_TAG['en']} on {D.XTX_NAME}; more in <a href=\"#nas\">chapter 05</a>)."))
+    A(f'<div class="rahmen"><span class="schild">{T("VERDRAHTUNG", "WIRING")}</span><pre class="plan">{verdrahtung(sp)}</pre></div>')
+    A(f'<h3 id="dock">{T("Lohnt sich die Karte im Dock?", "Is the card in the dock worth it?")}</h3>')
+    P(T("UGREEN liefert die iDX mit einer KI-Konsole aus, die ein eigenes Modell auf die eingebaute Arc-iGPU lädt. Dieselbe Datei, drei Wege:",
+              "UGREEN ships the iDX with an AI console that loads its own model onto the built-in Arc iGPU. The same file, three paths:"))
+    A(bild(D.werksmodell, sp)); A(t_werk)
+    P(T(f"Auf der Karte schreibt das eingebaute Modell <b>{faktor}-mal so schnell</b> wie ab Werk und braucht je 1.000 Token {z(werk['xtx-vulkan']['wh_je_1000_token_gesamt'], sp)} statt {z(werk['ugreen-werk']['wh_je_1000_token_gesamt'], sp)} Wh. Die CPU allein schreibt schneller als der iGPU-Server, liest einen Prompt aber gut siebenmal langsamer. „Ab Werk“ ist der Server, den UGOS nach dem Download selbst startet; ich habe ihn über seinen Unix-Socket gemessen. Die zweite Laufzeit der KI-Konsole ist ein CUDA-Build und startet mit einer AMD-Karte nicht.",
+        f"On the card the built-in model writes <b>{faktor} times faster</b> than as shipped and needs {z(werk['xtx-vulkan']['wh_je_1000_token_gesamt'], sp)} instead of {z(werk['ugreen-werk']['wh_je_1000_token_gesamt'], sp)} Wh per 1,000 tokens. The CPU alone out-writes the iGPU server but reads a prompt about seven times more slowly. \"As shipped\" is the server UGOS starts by itself after the download; I measured it through its Unix socket. The AI console's second runtime is a CUDA build and does not start with an AMD card."))
+    A(f'<h3 id="strom">{T("Was kostet es an Strom?", "What does it cost in power?")}</h3>')
+    A(terminal_strom(strom, sp))
+    mehr = strom["geladen"]["karte_w"]["mittel"] - strom["leer"]["karte_w"]["mittel"]   # an der Karte: die USV-Werte schwanken mit dem übrigen NAS-Betrieb (22.11.2026 abends: leer 80, geladen 74 W)
+    ruhend = (T("Ein geladenes, ruhendes Modell kostet gegenüber der leeren Karte nichts Messbares.", "A loaded, idle model costs nothing measurable compared with the empty card.") if abs(mehr) < 5
+              else T(f"Ein geladenes Modell kostet rund {z(mehr, sp, 0)} W mehr als eine leere Karte.", f"A loaded model costs about {z(mehr, sp, 0)} W more than an empty card."))
+    P(T(f"{ruhend} Gemessen ist an der USV, an der nur NAS und Dock hängen; im Leerlauf ziehen beide zusammen {z(strom['leer']['usv_w']['mittel'], sp, 0)} W.",
+        f"{ruhend} The measurement is taken at the UPS, which feeds only the NAS and the dock; idle, both together draw {z(strom['leer']['usv_w']['mittel'], sp, 0)} W."))
+    P(T(f"Beim Einlesen zieht die Karte {z(l['karte_w']['mittel'], sp, 0)} W und liest {z(l['tps'], sp, 0)} Token je Sekunde: <b>{z(l['wh_je_1000_token_gesamt'], sp, 3)} Wh je 1.000 gelesene Token</b>. Das schnellere Einlesen des Eigenbaus kostet die Karte 25 bis 30 W mehr als das unveränderte Release (am 18.11.2026 im Wechsel gemessen), je gelesenem Token aber nur rund die Hälfte der Energie, weil der Prompt in der halben Zeit durch ist. An der Steckdose schwankt die Leistung beim Einlesen von Lauf zu Lauf stärker als zwischen den beiden Fassungen.",
+        f"While reading, the card draws {z(l['karte_w']['mittel'], sp, 0)} W and reads {z(l['tps'], sp, 0)} tokens per second: <b>{z(l['wh_je_1000_token_gesamt'], sp, 3)} Wh per 1,000 tokens read</b>. The faster reading of my own build costs the card 25 to 30 W more than the unchanged release (measured alternately on 18 Nov 2026), but only about half the energy per token read, because the prompt is through in half the time. At the wall, power while reading varies more from run to run than between the two builds."))
+    P(T("<b>Leise reicht.</b> Die Karte läuft mit einem Taktdeckel von 2.800 MHz und 100 mV weniger Spannung statt mit der Werkseinstellung des Treibers (rund 3.050 MHz). Im Wechsel gemessen liest und schreibt sie damit gleich schnell (128K: 3.598 gegen 3.586 Token/s), zieht beim Dauerschreiben aber rund 40 W weniger (215 gegen 254 bis 259 W an der Karte, je Minute gemessen). Zu hören ist sie in beiden Einstellungen kaum.",
+        "<b>Quiet is enough.</b> The card runs with its core clock capped at 2,800 MHz and the voltage lowered by 100 mV instead of the driver default (about 3,050 MHz). Measured alternately, it reads and writes just as fast (128K: 3,598 against 3,586 tokens/s), but draws about 40 W less while writing continuously (215 against 254 to 259 W at the card, measured per minute). It is barely audible in either setting.")
+      + f' <a href="{GH}/tree/main/messen/daten/2026-11-29-leise-max">{T("Rohdaten", "Raw data")}</a>')
+    A(bild(D.betrieb, sp))
+    P(T(f"Zum Vergleich ein dichtes 70B-Modell (Llama 3.3, Q4) auf derselben Karte: <b>{z(gpu['schreiben_tps_median'], sp, 1)} Token je Sekunde</b>, weil für jedes Token alle Gewichte gelesen werden und die Hälfte davon hinter der CPU liegt.",
+        f"For comparison, a dense 70B model (Llama 3.3, Q4) on the same card: <b>{z(gpu['schreiben_tps_median'], sp, 1)} tokens per second</b>, because every token reads all weights and half of them sit behind the CPU."))
+    gemessen(("messen/betrieb.py", f"{GH}/blob/main/messen/betrieb.py"), ("messen/werksmodell.py", f"{GH}/blob/main/messen/werksmodell.py"), (f"messen/daten/{D.XTX_DATEN}/", f"{GH}/tree/main/messen/daten/{D.XTX_DATEN}"))
     zu()
 
     kapitel(2, "versionen", T("Jede Strata-Version getestet", "Every Strata release tested"),
@@ -307,47 +457,60 @@ def seite(sp):
     P(T(f"<b>0.2.29</b> bringt wie 0.2.26 bis 0.2.28 keine neue Engine für dieses Modell; Release und Eigenbau messen entsprechend wie auf 0.2.25. Meine Release-Kette hat den Eigenbau am 08.12.2026 geprüft und ohne Eingriff umgestellt. In Betrieb ist {D.XTX_NAME}.",
         f"<b>0.2.29</b>, like 0.2.26 to 0.2.28, brings no new engine for this model; release and own build measure as they did on 0.2.25. My release chain checked my build on 8 Dec 2026 and switched over without me stepping in. In use is {D.XTX_NAME}.")
       + f' <a href="{doc("releases")}">{T("Jede Version im Einzelnen", "Every release in detail")}</a>')
+    A(f"<h3>{T('Geprüft, bevor er in den Betrieb ging', 'Checked before it went into use')}</h3>")
+    P(T(f"Jede Fassung durchläuft dieselbe Kette, mit beiden Modellen. <b>Qualität:</b> {a_pl} von 102 Aufgaben beim Original, {a_st} bei der Variante mit Steuervektor; einzelne Aufgaben besteht das Modell mal ja, mal nein, auf dem unveränderten Release ebenso. <b>Lange Prompts:</b> Die versteckte Zahl wurde bis 250.000 Token jedes Mal gefunden. <b>Dauerlauf:</b> 90 Minuten gemischte Anfragen, zuletzt 1.323 Stück, keine fehlgeschlagen. <b>Selbstrettung:</b> Meldet die Engine nicht-endliche Werte und hilft Stratas eigener zweiter Versuch nicht, startet der Server sie einmal ohne die Tabelle neu und arbeitet im langsameren, exakten Modus weiter. Die auslösende Anfrage endet mit einem Fehler, die folgenden werden beantwortet; nachgewiesen mit Stratas eingebauter Fehlerinjektion.",
+        f"Every version goes through the same chain, with both models. <b>Quality:</b> {a_pl} of 102 tasks with the original, {a_st} with the variant with control vector; some tasks the model passes sometimes and sometimes not, on the unchanged release as well. <b>Long prompts:</b> the hidden number was found every time up to 250,000 tokens. <b>Endurance:</b> 90 minutes of mixed requests, most recently 1,323 of them, none failed. <b>Self-rescue:</b> if the engine reports non-finite values and Strata's own retry does not help, the server restarts it once without the table and carries on in the slower, exact mode. The request that triggered it ends with an error, the following ones are answered; shown with Strata's built-in fault injection."))
+    A(f"<h3>{T('Wenn eine neue Strata-Version kommt', 'When a new Strata release arrives')}</h3>")
+    P(T(f"Deshalb gibt es ein festes Verfahren: erst das unveränderte Release gegen das vorige messen, dann den Patch auf den neuen Quelltext setzen (er bricht ab, wenn eine Ankerstelle fehlt), bauen, gegen den laufenden Betrieb messen und die Kette oben durchlaufen; erst danach stelle ich den Betrieb um.",
+        f"So there is a fixed procedure: first measure the unchanged release against the previous one, then apply the patch to the new source (it aborts if an anchor is missing), build, measure it against the build in use, and run the chain above; only then do I switch over.")
+      + f' <a href="{doc("schalter")}">{T("Die Messnacht mit den 28 Schaltern im Einzelnen", "The night of measurements with the 28 switches in detail")}</a> · <a href="{xtx_repo}">{T("Patch und Bauanleitung", "Patch and build instructions")}</a>')
+    A(f"<h3 id=\"offen\">{T('Offene Daten', 'Open data')}</h3>")
+    P(T(f"Die Messungen liegen mit Skripten und Rohdaten im Repository: je Messung ein Datenordner mit eigenem README, die Übersicht in <a href=\"{GH}/blob/main/messen/daten/README.md\">messen/daten/README.md</a>. Was jede Version gebracht hat, steht in <a href=\"{doc('releases')}\">docs/releases</a>, die Messskripte liegen in <a href=\"{GH}/tree/main/messen\">messen/</a>, die Konfigurationen in <a href=\"{GH}/tree/main/konfig\">konfig/</a>.",
+        f"The measurements are in the repository with scripts and raw data: one data folder per measurement with its own README, the overview in <a href=\"{GH}/blob/main/messen/daten/README.md\">messen/daten/README.md</a>. What every release brought is in <a href=\"{doc('releases')}\">docs/releases</a>, the benchmark scripts are in <a href=\"{GH}/tree/main/messen\">messen/</a>, the configurations in <a href=\"{GH}/tree/main/konfig\">konfig/</a>."))
+    gemessen(("messen/daten/README.md", f"{GH}/blob/main/messen/daten/README.md"), (f"messen/daten/{D.XTX_DATEN}/checks", f"{GH}/tree/main/messen/daten/{D.XTX_DATEN}/checks"), ("docs/releases", doc("releases")))
     zu()
 
-    kapitel(3, "nas", T("Das NAS bleibt ein NAS", "The NAS stays a NAS"),
-            T("Auch bei geladenem Modell läuft alles weiter, wofür die iDX gekauft wurde: Fotos, Video und Dateifreigaben. Die Karte im Dock nimmt ihnen nichts weg, weil sie eine eigene Grafikeinheit haben.",
-              "Even with the model loaded, everything the iDX was bought for keeps running: photos, video and file shares. The card in the dock takes nothing away from them, because they have a graphics unit of their own."))
-    A(bild(D.parallel, sp))
-    P(T("Die Dienste bringt UGOS mit: <b>Fotos</b> für die Fotosammlung, <b>Video</b> für die Mediathek, <b>Dateifreigaben</b> über SMB und die Überwachung der USV. Auch Docker kommt aus UGOS; darin laufen Chat, Suche und Agent. Die eingebaute Arc-iGPU bleibt für Transkodierung und Bilderkennung frei, die Karte im Dock rechnet nur Sprach- und Bildmodelle.",
-        "The services come with UGOS: <b>Photos</b> for the photo library, <b>Video</b> for the media library, <b>file shares</b> over SMB and UPS monitoring. Docker comes from UGOS too; chat, search and agent run in it. The built-in Arc iGPU stays free for transcoding and photo recognition, the card in the dock only runs language and picture models."))
-    P(T(f"Während das Modell schrieb, kam eine 17,7-GB-Datei mit {z(neben['download']['waehrend_schreiben']['mb_s'], sp, 0)} MB/s vom NAS ({z(neben['download']['ohne_modell']['mb_s'], sp, 0)} MB/s ohne Modell; {neben['download'].get('grenze_de', 'begrenzt hat beide Male der 5-Gbit/s-Anschluss des Arbeitsplatzes')}). Die Transkodierung von 4K nach 1080p auf der Arc-iGPU fiel von {z(tr['ohne_modell_bilder_s'][0], sp, 0)} auf {z(min(tr['waehrend_schreiben_bilder_s']), sp, 0)}–{z(max(tr['waehrend_schreiben_bilder_s']), sp, 0)} Bilder je Sekunde, immer noch {round(min(tr['waehrend_schreiben_bilder_s']) / 30)}-mal so schnell wie die Wiedergabe. Das Schreibtempo des Modells blieb unverändert ({neben.get('stand_de', 'gemessen am 16.11.2026 auf Strata 0.2.14')}). {neben.get('nicht_de', 'Nicht gemessen: SMB und ein Arbeitsplatz mit 10 Gbit/s.')}",
-        f"While the model was writing, a 17.7 GB file came off the NAS at {z(neben['download']['waehrend_schreiben']['mb_s'], sp, 0)} MB/s ({z(neben['download']['ohne_modell']['mb_s'], sp, 0)} MB/s without a model; {neben['download'].get('grenze_en', 'both times the client' + chr(39) + 's 5 Gbit/s port was the limit')}). Transcoding 4K to 1080p on the Arc iGPU dropped from {z(tr['ohne_modell_bilder_s'][0], sp, 0)} to {z(min(tr['waehrend_schreiben_bilder_s']), sp, 0)}–{z(max(tr['waehrend_schreiben_bilder_s']), sp, 0)} frames per second, still {round(min(tr['waehrend_schreiben_bilder_s']) / 30)} times as fast as playback. The model's decode speed did not change ({neben.get('stand_en', 'measured on 16 Nov 2026 on Strata 0.2.14')}). {neben.get('nicht_en', 'Not measured: SMB, and a 10 Gbit/s client.')}"))
-    A(bild(D.speicher, sp))
-    P(T(f"Der Preis ist Arbeitsspeicher: Mit geladenem 125B-Modell bleiben von 62 GiB je nach Fassung {z(r1(frei[0]), sp, 1)} bis {z(r1(frei[1]), sp, 1)} GiB verfügbar. Das reicht für Chat, Suche und Agent, aber nicht für einen zweiten großen Dienst.",
-        f"The price is memory: with the 125B model loaded, {z(r1(frei[0]), sp, 1)} to {z(r1(frei[1]), sp, 1)} GiB of the 62 GiB stay available, depending on the version. That is enough for chat, search and agent, but not for a second large service."))
-    zu()
-
-    kapitel(4, "dock", T("Lohnt sich die Karte im Dock?", "Is the card in the dock worth it?"),
-            T("UGREEN liefert die iDX mit einer KI-Konsole aus, die ein eigenes Modell auf die eingebaute Arc-iGPU lädt. Dieselbe Datei, drei Wege:",
-              "UGREEN ships the iDX with an AI console that loads its own model onto the built-in Arc iGPU. The same file, three paths:"))
-    A(bild(D.werksmodell, sp)); A(t_werk)
-    P(T(f"Auf der Karte schreibt das eingebaute Modell <b>{faktor}-mal so schnell</b> wie ab Werk und braucht je 1.000 Token {z(werk['xtx-vulkan']['wh_je_1000_token_gesamt'], sp)} statt {z(werk['ugreen-werk']['wh_je_1000_token_gesamt'], sp)} Wh. Die CPU allein schreibt schneller als der iGPU-Server, liest einen Prompt aber gut siebenmal langsamer. „Ab Werk“ ist der Server, den UGOS nach dem Download selbst startet; ich habe ihn über seinen Unix-Socket gemessen. Die zweite Laufzeit der KI-Konsole ist ein CUDA-Build und startet mit einer AMD-Karte nicht.",
-        f"On the card the built-in model writes <b>{faktor} times faster</b> than as shipped and needs {z(werk['xtx-vulkan']['wh_je_1000_token_gesamt'], sp)} instead of {z(werk['ugreen-werk']['wh_je_1000_token_gesamt'], sp)} Wh per 1,000 tokens. The CPU alone out-writes the iGPU server but reads a prompt about seven times more slowly. \"As shipped\" is the server UGOS starts by itself after the download; I measured it through its Unix socket. The AI console's second runtime is a CUDA build and does not start with an AMD card."))
+    kapitel(3, "modell", T("Ein 125B-Modell auf 24 GB", "A 125B model on 24 GB"),
+            T("Qwen3.8-Flash-Next ist ein Mixture-of-Experts-Modell: Je Token rechnen nur wenige Experten. Strata hält die häufig gebrauchten im VRAM und den Rest im schnellen RAM der iDX. Es läuft in drei Fassungen: unzensiert im täglichen Einsatz, das Original für die erste Messung und als Rückfall, eine kleinere Quantisierung nur zum Vergleich.",
+              "Qwen3.8-Flash-Next is a Mixture-of-Experts model: only a few experts run per token. Strata keeps the frequently used ones in VRAM and the rest in the iDX's fast RAM. It runs in three versions: uncensored in daily use, the original for the first measurement and as the fallback, and a smaller quantization only for comparison."))
+    # 08.12.2026 (Frank): Auswahlkriterien sichtbar, Qwen4 im Deutschen farbig gegen Flash-Next
+    A('<div class="kriterien">' + T("<b>Woran sich jede Alternative messen lassen muss:</b> Ein Modell kommt hier nur in Frage, wenn es <b>hervorragend Deutsch</b> kann, <b>256K Kontext</b> hält und als <b>unzensierte Fassung</b> läuft. Tempo allein reicht nicht.",
+        "<b>What every alternative is measured against:</b> a model only qualifies here if its <b>German is excellent</b>, it holds <b>256K of context</b> and it runs as an <b>uncensored version</b>. Speed alone is not enough.") + "</div>")
+    A(f"<h3 id=\"deutsch\">{T('Deutsch', 'German')}</h3>")
+    P(T(f"Zwölf Deutsch-Aufgaben, die Antworten anonymisiert und je Aufgabe gemischt, mit 1 bis 5 benotet von einem Sprachmodell, das den Schlüssel nicht kannte und selbst keines der getesteten Modelle ist; höchstens 60 Punkte, nicht gegen Handnoten kalibriert. In {len(runden)} Runden bekam Flash-Next, die unzensierte Fassung im Alltag, jedes Mal <b>{de_fn_t} Punkte</b>, Qwen4-35B-A3B {de_q4_t}, auch als Q4_K_M und Q8_0.",
+        f"Twelve German tasks, the answers anonymised and shuffled per task, graded 1 to 5 by a language model that did not know the key and is not one of the models tested; at most 60 points, not calibrated against hand grades. In {len(runden)} rounds Flash-Next, the uncensored version in daily use, scored <b>{de_fn_t} points</b> every time, Qwen4-35B-A3B {de_q4_t}, as Q4_K_M and Q8_0 too."))
+    dz = [("Flash-Next 125B (Qwen3.8), IQ3_XXS", max(de_fn), True), ("Qwen4-35B-A3B, IQ4_XS", de_q("qwen4-heretic-iq4xs", "qwen4-iq4xs"), False), ("Qwen4-35B-A3B, Q4_K_M", de_q("qwen4-heretic-q4km"), False), ("Qwen4-35B-A3B, Q8_0", de_q("qwen4-heretic-q8"), False)]
+    A('<div class="deutsch-warnung"><p class="titel">' + T("Qwen4 ist im Deutschen deutlich schlechter als Flash-Next", "Qwen4 is clearly worse in German than Flash-Next") + '</p>'
+      + "".join(f'<div class="dz{" gut" if g else " schlecht"}"><span class="name">{e(n)}</span><span class="spur"><i style="width:{w / 60 * 100:.0f}%"></i></span><span class="wert">{w}</span><span class="wort">{T("gut", "good") if g else T("zu schwach", "too weak")}</span></div>' for n, w, g in dz)
+      + "<p>" + T("Blind benotet, zwölf Deutsch-Aufgaben, höchstens 60 Punkte; bei IQ4_XS lag Qwen4 in drei Runden bei 38 bis 41 (gezeigt: 41). Typisch waren englische und falsch gebildete Wörter, und eine größere Quantisierung ändert das kaum. Qwen4 schreibt schneller (84 bis 94 Token/s), scheitert aber am ersten Kriterium.",
+                  "Graded blind, twelve German tasks, at most 60 points; with IQ4_XS Qwen4 scored 38 to 41 over three rounds (shown: 41). Typical were English and wrongly formed words, and a larger quantization hardly changes that. Qwen4 decodes faster (84 to 94 tokens/s) but fails the first criterion.")
+      + f' <a href="{GH}/blob/main/messen/daten/2026-12-04-qwen4-35b-a3b/README{T(".de", "")}.md">' + T("Messung und Vorgehen", "Measurement and method") + "</a></p></div>")
+    A(f"<h3 id=\"kontext\">{T('Kontext', 'Context')}</h3>")
+    P(T(f"Das Modell läuft mit 256K Token Kontext. Im Nadeltest (Stratas <code>needle_bench.py</code>, {D.XTX_TAG['de']} auf {D.XTX_NAME}) steckt ein Codewort bei 32K und 128K in 10, 50 und 90 % Tiefe und bei 250K in der Mitte: Gefunden wurde es <b>in {n_gef} von {n_ges} Fällen</b>, mit dem Original und mit der unzensierten Fassung. Wie lange so ein Prompt bis zum ersten Wort braucht, steht in <a href=\"#warten\">Kapitel 04</a>.",
+        f"The model runs with 256K tokens of context. In the needle test (Strata's <code>needle_bench.py</code>, {D.XTX_TAG['en']} on {D.XTX_NAME}) a code word sits at 10, 50 and 90 % depth at 32K and 128K and in the middle at 250K: it was found <b>in {n_gef} of {n_ges} cases</b>, with the original and with the uncensored version. How long such a prompt takes to the first word is in <a href=\"#warten\">chapter 04</a>."))
+    A(bild(D.tiefe, sp))
+    P(T(f"Das Schreibtempo bleibt von 1K bis 248K Token Kontext bei {schreib_sp[0]} bis {schreib_sp[1]} Token je Sekunde. Ab 16K liest mein Eigenbau {z(ab16[0], sp, 0)} bis {z(ab16[1], sp, 0)} Token je Sekunde, das unveränderte Release bei 16K und 32K {z(br['16K'], sp, 0)} und {z(br['32K'], sp, 0)}, über eine PCIe-Anbindung mit nur vier Lanes (<a href=\"#eigenbau\">Anhang A1</a>).",
+        f"Decode speed stays at {schreib_sp[0]} to {schreib_sp[1]} tokens per second between 1K and 248K tokens of context. From 16K on my own build reads {z(ab16[0], sp, 0)} to {z(ab16[1], sp, 0)} tokens per second, the unchanged release {z(br['16K'], sp, 0)} and {z(br['32K'], sp, 0)} at 16K and 32K, over a PCIe link with only four lanes (<a href=\"#eigenbau\">appendix A1</a>)."))
+    A(f'<h3 id="vektor">{T("Unzensiert: ein Modell, das nichts ablehnt", "Uncensored: a model that refuses nothing")}</h3>')
+    P(T("Chat und Agent können jedes Modell der Anlage nutzen; gewählt wird es je Gespräch oder in der Einstellung des Agenten. Eines davon ist unzensiert. Es ist dasselbe 125B-Modell, dem die Ablehnungen entfernt sind: Es beantwortet, was man es fragt, auch das, was das Originalmodell verweigert. Einen Filter gibt es nicht mehr, und es belehrt nicht. Technisch nimmt ein Steuervektor die Richtung aus dem Modell, entlang derer es ablehnt (Abliteration); die Gewichte bleiben dieselben.",
+              "Chat and agent can use any model on this setup; it is chosen per conversation or in the agent's settings. One of them is uncensored. It is the same 125B model with its refusals removed: it answers whatever it is asked, including what the original model declines. There is no filter left, and it does not lecture. Technically a steering vector removes the direction along which the model refuses (abliteration); the weights stay the same."))
+    A(bild(D.steuervektor, sp))
+    P(T("<b>Warum:</b> Ab Werk verweigert oder entschärft das Modell vieles, was am eigenen Gerät niemanden etwas angeht. Ein Assistent zu Hause soll antworten und nicht erziehen. Von 15 Aufgaben, die Modelle oft verweigern, beantwortet das unzensierte alle, das Original 11. Aufgaben, Deutsch und Tempo bleiben gleich (gemessen auf Strata 0.2.12; ein bis zwei Aufgaben kippen von Lauf zu Lauf).",
+        "<b>Why:</b> out of the box the model refuses or waters down a lot that is nobody's business on your own machine. An assistant at home should answer, not educate. Of 15 tasks that models often refuse, the uncensored one answers all, the original 11. Tasks, German and speed stay the same (measured on Strata 0.2.12; one or two tasks flip from run to run)."))
+    P(T("<b>Erfindet es mehr?</b> Ohne Regeln etwas, mit Regeln nicht. In meiner Probe erkennt es ohne Regeln 41 statt 50 % des Erfundenen, und von 150 Dingen, die es nicht gibt, behandelte es 25 als echt, das Original 20. Mit einer kurzen Regel im Systemprompt waren es 5 und 6 von 150, und mit der Regel meines Agenten erkennen beide 107 von 120 erfundenen Dingen. Regeln und Prüfer braucht ein Agent mit beiden Modellen.",
+        "<b>Does it make up more?</b> A little without rules, not with them. In my probe it recognises 41 instead of 50 % of the made-up things without rules, and of 150 things that do not exist it treated 25 as real, the original 20. With a short rule in the system prompt it was 5 and 6 of 150, and with my agent's rule both recognise 107 of 120 made-up things. An agent needs the rules and the checker with either model."))
+    P(T("<b>Was man damit auf sich nimmt:</b> Das Modell unterscheidet nicht mehr zwischen einer Frage, die zu Unrecht abgelehnt wurde, und einer, die das Original aus gutem Grund verweigert. Es beantwortet beide. Die Grenze zieht nur noch der Mensch, der fragt, und die Verantwortung trägt, wer es betreibt. Es gehört nicht vor Kinder und nicht in einen Dienst, den Fremde erreichen.",
+        "<b>What you take on:</b> the model no longer distinguishes between a question that was refused wrongly and one the original declines for good reason. It answers both. The only line left is drawn by the person asking, and the responsibility lies with whoever runs it. It does not belong in front of children or in a service strangers can reach.")
+      + f' <a href="{doc("steuervektor")}">{T("Wie es funktioniert, die Konfiguration und alle Zahlen", "How it works, the config and all numbers")}</a>')
+    A(f"<h3 id=\"aufgaben\">{T('Aufgaben', 'Tasks')}</h3>")
+    P(T(f"102 Aufgaben aus Code, Fakten, Logik, Anweisungen, Werkzeugen und Sicherheit, automatisch bewertet. Je {n_wdh} Läufe auf {D.XTX_NAME} ergaben <b>{spanne} von 102</b>, beim Original wie bei der unzensierten Fassung (<a href=\"#genauigkeit\">wie genau die Zahlen sind</a>)." + (f" UGREENs kleineres Qwen3.5-35B-A3B auf derselben Karte bestand {q35}." if q35 else "") + " Es ist ein eigener Aufgabensatz, kein öffentlicher Benchmark.",
+        f"102 tasks of code, facts, logic, instructions, tools and safety, graded automatically. {n_wdh} runs each on {D.XTX_NAME} gave <b>{spanne} of 102</b>, for the original and for the uncensored version alike (<a href=\"#genauigkeit\">how exact the numbers are</a>)." + (f" UGREEN's smaller Qwen3.5-35B-A3B on the same card passed {q35}." if q35 else "") + " It is a task set of my own, not a public benchmark."))
     if qual:
         F, Q = qual["modelle"]["faber"], qual["modelle"]["qwen35"]
         A(f"<h3>{T('Und die Qualität? Dieselben Aufgaben für beide Modelle', 'And the quality? The same tasks for both models')}</h3>")
         A(bild(D.qualitaet, sp))
         P(T("Das kleine Modell schreibt fast doppelt so schnell, denkt aber viel länger nach: 2,7-mal so viele Token für dieselben Aufgaben, und in neun Aufgaben war das Denkbudget aufgebraucht, bevor eine Antwort kam. Dafür lässt es den Arbeitsspeicher des NAS frei. Wer vor allem ein NAS will und gelegentlich chattet, ist mit dem kleinen Modell auf der Karte gut bedient; für einen Agenten und lange Texte lohnt das große.",
             "The small model writes almost twice as fast but thinks much longer: 2.7 times as many tokens for the same tasks, and in nine tasks the reasoning budget was used up before an answer came. In return it leaves the RAM of the NAS free. If you mainly want a NAS and chat now and then, the small model on the card serves you well; for an agent and long texts the big one pays off."))
-    zu()
-
-    kapitel(5, "modell", T("Ein 125B-Modell auf 24 GB", "A 125B model on 24 GB"),
-            T("Qwen3.8-Flash-Next ist ein Mixture-of-Experts-Modell: Je Token rechnen nur wenige Experten. Strata hält die häufig gebrauchten im VRAM und den Rest im schnellen RAM der iDX. Es läuft in drei Fassungen: unzensiert im täglichen Einsatz, das Original für die erste Messung und als Rückfall, eine kleinere Quantisierung nur zum Vergleich.",
-              "Qwen3.8-Flash-Next is a Mixture-of-Experts model: only a few experts run per token. Strata keeps the frequently used ones in VRAM and the rest in the iDX's fast RAM. It runs in three versions: uncensored in daily use, the original for the first measurement and as the fallback, and a smaller quantization only for comparison."))
-    A(f'<div class="rahmen"><span class="schild">{T("VERDRAHTUNG", "WIRING")}</span><pre class="plan">{verdrahtung(sp)}</pre></div>')
-    A(bild(D.tiefe, sp))
-    P(T(f"Das Schreibtempo bleibt von 1K bis 248K Token Kontext bei {schreib_sp[0]} bis {schreib_sp[1]} Token je Sekunde. Ab 16K liest mein Eigenbau {z(ab16[0], sp, 0)} bis {z(ab16[1], sp, 0)} Token je Sekunde, das unveränderte Release bei 16K und 32K {z(br['16K'], sp, 0)} und {z(br['32K'], sp, 0)}, über eine PCIe-Anbindung mit nur vier Lanes (<a href=\"#eigenbau\">Kapitel 6</a>).",
-        f"Decode speed stays at {schreib_sp[0]} to {schreib_sp[1]} tokens per second between 1K and 248K tokens of context. From 16K on my own build reads {z(ab16[0], sp, 0)} to {z(ab16[1], sp, 0)} tokens per second, the unchanged release {z(br['16K'], sp, 0)} and {z(br['32K'], sp, 0)} at 16K and 32K, over a PCIe link with only four lanes (<a href=\"#eigenbau\">chapter 6</a>)."))
-    P(T(f"Das Schreibtempo hängt vom Text ab: Der Entwurfskopf (MTP) schlägt mehrere Token auf einmal vor und trifft bei vorhersehbarem Text öfter. In Stratas eigenem Benchmark sind es deshalb {z(bx['agent'], sp, 0)} Token je Sekunde im Agenten- und {z(bx['chat'], sp, 0)} im Chat-Teil, bei langen Antworten {z(s['tps'], sp, 0)} (unzensierte Fassung {z(liber_tps, sp, 0)}).",
-        f"Decode speed depends on the text: the draft head (MTP) proposes several tokens at once and is right more often on predictable text. That is why Strata's own benchmark gives {z(bx['agent'], sp, 0)} tokens per second in its agent part and {z(bx['chat'], sp, 0)} in its chat part, while long answers come at {z(s['tps'], sp, 0)} ({z(liber_tps, sp, 0)} with the uncensored version)."))
-    A(bild(D.betrieb, sp))
-    P(T(f"Zum Vergleich ein dichtes 70B-Modell (Llama 3.3, Q4) auf derselben Karte: <b>{z(gpu['schreiben_tps_median'], sp, 1)} Token je Sekunde</b>, weil für jedes Token alle Gewichte gelesen werden und die Hälfte davon hinter der CPU liegt.",
-        f"For comparison, a dense 70B model (Llama 3.3, Q4) on the same card: <b>{z(gpu['schreiben_tps_median'], sp, 1)} tokens per second</b>, because every token reads all weights and half of them sit behind the CPU."))
     A(f"<h3>{T('Neun Modelle und Fassungen auf derselben Karte', 'Nine models and versions on the same card')}</h3>")
     A(bild(D.dicht_moe, sp))
     P(T("Auf der Karte laufen auch kleinere Modelle, die ganz in den Grafikspeicher passen. Zwei dichte Modelle schreiben halb so schnell wie das 125B-Modell und bestehen nicht mehr Aufgaben. UGREENs mitgeliefertes Qwen 3.5 schreibt am schnellsten, hat aber das schwächste Deutsch und besteht die wenigsten Aufgaben. Schnell und gut im Deutschen zugleich sind nur die Fassungen des 125B-Modells; die unzensierte liegt im Deutschen vorn. Qwen4-35B-A3B, im Dezember bei 256K Kontext gemessen, schreibt als IQ4_XS schneller als das 125B-Modell, bleibt im Deutschen aber in jeder Quant-Stufe unter der Schwelle. Die übrigen Zahlen dieses Diagramms stammen von Strata 0.2.12; ein bis zwei Aufgaben kippen zwischen zwei Läufen derselben Version. Das Deutsch hat ein Sprachmodell verdeckt benotet, das nicht wusste, welche Antwort von welchem Modell stammt (keines der Modelle im Diagramm); gegen Handnoten ist es nicht kalibriert.",
@@ -362,15 +525,6 @@ def seite(sp):
     nq4 = [w["nvme_read_gb"] for r in nl if r["file"] == "UD-Q4_K_XL" for w in r["decode_900_tokens"]]
     md = lambda ordner, de_="Messdaten", en_="Measurements": f'<a href="{GH}/tree/main/messen/daten/{ordner}">{T(de_, en_)}</a>'
     A(f"<h3>{T('Sechs Alternativen, die es nicht geworden sind', 'Six alternatives that did not make it')}</h3>")
-    # 08.12.2026 (Frank): Auswahlkriterien sichtbar, Qwen4 im Deutschen farbig gegen Flash-Next
-    A('<div class="kriterien">' + T("<b>Woran sich jede Alternative messen lassen muss:</b> Ein Modell kommt hier nur in Frage, wenn es <b>hervorragend Deutsch</b> kann, <b>256K Kontext</b> hält und als <b>unzensierte Fassung</b> läuft. Tempo allein reicht nicht.",
-        "<b>What every alternative is measured against:</b> a model only qualifies here if its <b>German is excellent</b>, it holds <b>256K of context</b> and it runs as an <b>uncensored version</b>. Speed alone is not enough.") + "</div>")
-    dz = [("Flash-Next 125B (Qwen3.8), IQ3_XXS", 56, True), ("Qwen4-35B-A3B, IQ4_XS", 41, False), ("Qwen4-35B-A3B, Q4_K_M", 43, False), ("Qwen4-35B-A3B, Q8_0", 44, False)]
-    A('<div class="deutsch-warnung"><p class="titel">' + T("Qwen4 ist im Deutschen deutlich schlechter als Flash-Next", "Qwen4 is clearly worse in German than Flash-Next") + '</p>'
-      + "".join(f'<div class="dz{" gut" if g else " schlecht"}"><span class="name">{e(n)}</span><span class="spur"><i style="width:{w / 60 * 100:.0f}%"></i></span><span class="wert">{w}</span><span class="wort">{T("gut", "good") if g else T("zu schwach", "too weak")}</span></div>' for n, w, g in dz)
-      + "<p>" + T("Blind benotet, zwölf Deutsch-Aufgaben, höchstens 60 Punkte; bei IQ4_XS lag Qwen4 in drei Runden bei 38 bis 41 (gezeigt: 41). Typisch waren englische und falsch gebildete Wörter, und eine größere Quantisierung ändert das kaum. Qwen4 schreibt schneller (84 bis 94 Token/s), scheitert aber am ersten Kriterium.",
-                  "Graded blind, twelve German tasks, at most 60 points; with IQ4_XS Qwen4 scored 38 to 41 over three rounds (shown: 41). Typical were English and wrongly formed words, and a larger quantization hardly changes that. Qwen4 decodes faster (84 to 94 tokens/s) but fails the first criterion.")
-      + f' <a href="{GH}/blob/main/messen/daten/2026-12-04-qwen4-35b-a3b/README{T(".de", "")}.md">' + T("Messung und Vorgehen", "Measurement and method") + "</a></p></div>")
     P(T(f"Zwei größere Quants und vier andere Modelle oder Fassungen liefen auf derselben Karte. Keine ersetzt das 125B-Modell als IQ3_XXS, das 95 bis 98 von 102 Aufgaben besteht. Im Vergleich der Quants am 20./21.11. (Strata 0.2.17) schrieb es rund {z(min(nd('IQ3_XXS (in use)')), sp, 0)} Token je Sekunde, auf Strata 0.2.25 sind es bei langen Antworten rund {z(s['tps'], sp, 0)}.",
         f"Two bigger quants and four other models or versions ran on the same card. None replaces the 125B model as IQ3_XXS, which passes 95 to 98 of 102 tasks. In the quant comparison of 20/21 Nov (Strata 0.2.17) it wrote at about {z(min(nd('IQ3_XXS (in use)')), sp, 0)} tokens per second; on Strata 0.2.25 long answers come at about {z(s['tps'], sp, 0)}."))
     A(tabelle([T("Kandidat", "Candidate"), T("Schreiben T/s", "Decode tok/s"), T("Woran es scheitert", "Why not"), T("Daten", "Data")], [
@@ -391,26 +545,75 @@ def seite(sp):
          md("2026-12-04-qwen4-35b-a3b")],
     ], text=(2, 3)))
     A(bild(D.qwen4, sp))
+    gemessen((T("Deutsch und Qwen4", "German and Qwen4"), f"{GH}/tree/main/messen/daten/2026-12-04-qwen4-35b-a3b"), (T("Aufgabensatz, sechs Läufe", "task set, six runs"), f"{GH}/blob/main/messen/daten/{D.XTX_DATEN}/task-set-repeats.json"), (T("Nadeltest", "needle test"), f"{GH}/tree/main/messen/daten/{D.XTX_DATEN}"), (f"messen/daten/{D.TIEFE_XTX}", f"{GH}/blob/main/messen/daten/{D.TIEFE_XTX}"), ("docs/steuervektor", doc("steuervektor")))
+    zu()
+
+    kapitel(4, "tempo", T("Wie schnell es antwortet", "How fast it answers"),
+            T(f"Im laufenden Gespräch ist das erste Wort nach rund {gespr_t} s da. Wie lange man sonst wartet, hängt fast nur an der Länge dessen, was das Modell vorher lesen muss. Alle Zahlen dieses Kapitels stammen aus den Messungen vom {D.XTX_TAG['de']} auf {D.XTX_NAME}.",
+              f"In a running conversation the first word arrives after about {gespr_t} s. How long you wait otherwise depends almost only on the length of what the model has to read first. All numbers in this chapter come from the measurements of {D.XTX_TAG['en']} on {D.XTX_NAME}."))
+    faelle = [("kurze_frage", T("kurze Frage", "short question")), ("eine_seite", T("eine Seite Text", "one page of text")), ("artikel_10_seiten", T("Artikel, 10 Seiten", "article, 10 pages")),
+              ("bericht_50_seiten", T("Bericht, 50 Seiten", "report, 50 pages")), ("buch_300_seiten", T("Buch, 300 Seiten", "book, 300 pages"))]
+    t_warte = tabelle([T("Was vorher zu lesen ist", "What has to be read first"), T("Prompt-Token", "Prompt tokens"), T("unzensiert", "uncensored"), T("Original", "original")],
+                      [[n_, z(statistics.median(x["prompt_token"] for x in wz_["liber"][f_]), sp, 0), z(wm("liber", f_), sp, 1) + " s", z(wm("faber", f_), sp, 1) + " s"] for f_, n_ in faelle]
+                      + [[T("Folgefrage zum selben Text", "follow-up on the same text"), "–", z(statistics.median(x["folgefrage_s"] for f_ in wz_["liber"] for x in wz_["liber"][f_]), sp, 1) + " s",
+                          z(statistics.median(x["folgefrage_s"] for f_ in wz_["faber"] for x in wz_["faber"][f_]), sp, 1) + " s"]])
     A(f"<h3 id=\"warten\">{T('Wartezeiten im Alltag', 'Waiting times in everyday use')}</h3>")
     if warte and zwei:
         A(bild(D.wartezeit, sp))
+    A(t_warte)
     P(T("Im laufenden Gespräch kommt die Antwort sofort, weil das Modell den bisherigen Verlauf behält. Lange Texte liest es einmal; Folgefragen dazu sind wieder schnell. Nach 30 Minuten ohne Anfrage wird das Modell entladen und beim nächsten Mal neu geladen.",
-        "In a running conversation the answer comes at once, because the model keeps the conversation so far. It reads a long text once; follow-up questions on it are fast again. After 30 minutes without a request the model is unloaded and loaded again next time.")
-      + (T(f" Für gemeinsame Nutzung ein Modell für alle: Wechseln zwei Personen zwischen zwei Modellen, lädt die Karte jedes Mal um ({z(zwei['wechsel']['warten_median_s'], sp, 0)} s).",
-           f" For shared use, pick one model for everyone: if two people alternate between two models, the card reloads every time ({z(zwei['wechsel']['warten_median_s'], sp, 0)} s).") if zwei and "wechsel" in zwei else ""))
+        "In a running conversation the answer comes at once, because the model keeps the conversation so far. It reads a long text once; follow-up questions on it are fast again. After 30 minutes without a request the model is unloaded and loaded again next time."))
+    A(f"<h3>{T('Schreibtempo', 'Writing speed')}</h3>")
+    P(T(f"Das Schreibtempo hängt vom Text ab: Der Entwurfskopf (MTP) schlägt mehrere Token auf einmal vor und trifft bei vorhersehbarem Text öfter. In Stratas eigenem Benchmark sind es deshalb {z(bx['agent'], sp, 0)} Token je Sekunde im Agenten- und {z(bx['chat'], sp, 0)} im Chat-Teil, bei langen Antworten {z(s['tps'], sp, 0)} (unzensierte Fassung {z(liber_tps, sp, 0)}).",
+        f"Decode speed depends on the text: the draft head (MTP) proposes several tokens at once and is right more often on predictable text. That is why Strata's own benchmark gives {z(bx['agent'], sp, 0)} tokens per second in its agent part and {z(bx['chat'], sp, 0)} in its chat part, while long answers come at {z(s['tps'], sp, 0)} ({z(liber_tps, sp, 0)} with the uncensored version)."))
+    A(f"<h3>{T('Zwei Personen zugleich', 'Two people at once')}</h3>")
+    P(T(f"Strata beantwortet eine Anfrage nach der anderen. Allein wartet man im Gespräch {z(zwei['allein']['A']['warten_median_s'], sp, 1)} s auf das erste Wort. Fragen zwei zugleich, wartet die zweite Person, bis die erste Antwort fertig ist, im Median <b>{zwei_t} s</b>, und bekommt dann das volle Tempo ({z(zwei['gleichzeitig']['A']['tps_median'], sp, 0)} und {z(zwei['gleichzeitig']['B']['tps_median'], sp, 0)} Token/s). Wechseln zwei Personen zwischen zwei Modellen, lädt die Karte jedes Mal um ({wechsel_t} s). Für gemeinsame Nutzung also ein Modell für alle.",
+        f"Strata answers one request after the other. Alone you wait {z(zwei['allein']['A']['warten_median_s'], sp, 1)} s for the first word in a conversation. If two ask at once, the second person waits until the first answer is done, <b>{zwei_t} s</b> in the median, and then gets the full speed ({z(zwei['gleichzeitig']['A']['tps_median'], sp, 0)} and {z(zwei['gleichzeitig']['B']['tps_median'], sp, 0)} tokens/s). If two people alternate between two models, the card reloads every time ({wechsel_t} s). For shared use, pick one model for everyone."))
+    A(f"<h3>{T('Kaltstart', 'Cold start')}</h3>")
+    P(T(f"Nach 30 Minuten ohne Anfrage entlädt llama-swap das Modell, als Schutz gegen den Dock-Abriss (<a href=\"#grenze-dock\">Kapitel 06</a>). Die erste Frage danach wartet, bis es wieder geladen ist: im Median <b>{z(kalt_med['liber'], sp, 0)} s</b> mit der unzensierten Fassung und {z(kalt_med['faber'], sp, 0)} s mit dem Original, je {len(kalt_m['liber']['laeufe'])} Läufe."
+        + (f" Einzelne langsame Läufe ({spanne_(kalt_aus, 0, ' s')}) habe ich wiederholt; die Wiederholung lag wieder im Rahmen." if kalt_aus else ""),
+        f"After 30 minutes without a request llama-swap unloads the model, as a protection against a dock dropout (<a href=\"#grenze-dock\">chapter 06</a>). The first question after that waits until it is loaded again: a median of <b>{z(kalt_med['liber'], sp, 0)} s</b> with the uncensored version and {z(kalt_med['faber'], sp, 0)} s with the original, {len(kalt_m['liber']['laeufe'])} runs each."
+        + (f" Single slow runs ({spanne_(kalt_aus, 0, ' s')}) were repeated; the repetition was back in range." if kalt_aus else "")))
+    P(T("Dass lange Prompts so schnell eingelesen werden, liegt am Eigenbau strata-xtx: <a href=\"#eigenbau\">Anhang A1</a>.",
+        "That long prompts are read this fast is down to my own build strata-xtx: <a href=\"#eigenbau\">appendix A1</a>."))
+    gemessen(("messen/wartezeit.py", f"{GH}/blob/main/messen/wartezeit.py"), ("messen/zwei.py", f"{GH}/blob/main/messen/zwei.py"), ("messen/betrieb.py", f"{GH}/blob/main/messen/betrieb.py"), (f"messen/daten/{D.XTX_DATEN}/", f"{GH}/tree/main/messen/daten/{D.XTX_DATEN}"))
     zu()
 
-    kapitel(6, "eigenbau", T("strata-xtx: Strata für eine RX 7900 XTX", "strata-xtx: Strata for an RX 7900 XTX"),
+    kapitel(5, "nas", T("Das NAS bleibt ein NAS", "The NAS stays a NAS"),
+            T("Auch bei geladenem Modell läuft alles weiter, wofür die iDX gekauft wurde: Fotos, Video und Dateifreigaben. Die Karte im Dock nimmt ihnen nichts weg, weil sie eine eigene Grafikeinheit haben.",
+              "Even with the model loaded, everything the iDX was bought for keeps running: photos, video and file shares. The card in the dock takes nothing away from them, because they have a graphics unit of their own."))
+    A(bild(D.parallel, sp))
+    P(T("Die Dienste bringt UGOS mit: <b>Fotos</b> für die Fotosammlung, <b>Video</b> für die Mediathek, <b>Dateifreigaben</b> über SMB und die Überwachung der USV. Auch Docker kommt aus UGOS; darin laufen Chat, Suche und Agent. Die eingebaute Arc-iGPU bleibt für Transkodierung und Bilderkennung frei, die Karte im Dock rechnet nur Sprach- und Bildmodelle.",
+        "The services come with UGOS: <b>Photos</b> for the photo library, <b>Video</b> for the media library, <b>file shares</b> over SMB and UPS monitoring. Docker comes from UGOS too; chat, search and agent run in it. The built-in Arc iGPU stays free for transcoding and photo recognition, the card in the dock only runs language and picture models."))
+    P(T(f"Während das Modell schrieb, kam eine 17,7-GB-Datei mit {z(neben['download']['waehrend_schreiben']['mb_s'], sp, 0)} MB/s vom NAS ({z(neben['download']['ohne_modell']['mb_s'], sp, 0)} MB/s ohne Modell; {neben['download'].get('grenze_de', 'begrenzt hat beide Male der 5-Gbit/s-Anschluss des Arbeitsplatzes')}). Die Transkodierung von 4K nach 1080p auf der Arc-iGPU fiel von {z(tr['ohne_modell_bilder_s'][0], sp, 0)} auf {z(min(tr['waehrend_schreiben_bilder_s']), sp, 0)}–{z(max(tr['waehrend_schreiben_bilder_s']), sp, 0)} Bilder je Sekunde, immer noch {round(min(tr['waehrend_schreiben_bilder_s']) / 30)}-mal so schnell wie die Wiedergabe. Das Schreibtempo des Modells blieb unverändert ({neben.get('stand_de', 'gemessen am 16.11.2026 auf Strata 0.2.14')}). {neben.get('nicht_de', 'Nicht gemessen: SMB und ein Arbeitsplatz mit 10 Gbit/s.')}",
+        f"While the model was writing, a 17.7 GB file came off the NAS at {z(neben['download']['waehrend_schreiben']['mb_s'], sp, 0)} MB/s ({z(neben['download']['ohne_modell']['mb_s'], sp, 0)} MB/s without a model; {neben['download'].get('grenze_en', 'both times the client' + chr(39) + 's 5 Gbit/s port was the limit')}). Transcoding 4K to 1080p on the Arc iGPU dropped from {z(tr['ohne_modell_bilder_s'][0], sp, 0)} to {z(min(tr['waehrend_schreiben_bilder_s']), sp, 0)}–{z(max(tr['waehrend_schreiben_bilder_s']), sp, 0)} frames per second, still {round(min(tr['waehrend_schreiben_bilder_s']) / 30)} times as fast as playback. The model's decode speed did not change ({neben.get('stand_en', 'measured on 16 Nov 2026 on Strata 0.2.14')}). {neben.get('nicht_en', 'Not measured: SMB, and a 10 Gbit/s client.')}"))
+    A(bild(D.speicher, sp))
+    P(T(f"Der Preis ist Arbeitsspeicher: Mit geladenem 125B-Modell bleiben von 62 GiB je nach Fassung {z(r1(frei[0]), sp, 1)} bis {z(r1(frei[1]), sp, 1)} GiB verfügbar. Das reicht für Chat, Suche und Agent, aber nicht für einen zweiten großen Dienst.",
+        f"The price is memory: with the 125B model loaded, {z(r1(frei[0]), sp, 1)} to {z(r1(frei[1]), sp, 1)} GiB of the 62 GiB stay available, depending on the version. That is enough for chat, search and agent, but not for a second large service."))
+    gemessen(("messen/nebenlast.py", f"{GH}/blob/main/messen/nebenlast.py"), ("messen/transkodieren.sh", f"{GH}/blob/main/messen/transkodieren.sh"), (os.path.relpath(D.betriebsdatei(DATEN, "nebenlast.json"), REPO), f"{GH}/blob/main/" + os.path.relpath(D.betriebsdatei(DATEN, "nebenlast.json"), REPO)))
+    zu()
+
+    kapitel(6, "grenzen", T("Grenzen", "Limits"),
+            T("Drei Dinge schränken die Ziele ein. Keines davon hält den Betrieb auf, aber jedes sollte kennen, wer das nachbaut.",
+              "Three things limit the goals. None of them stops daily use, but anyone rebuilding this should know each one."))
+    A(f'<h3 id="grenze-ram">{GRENZEN[0][2]}</h3>')
+    P(T(f"Mit geladenem 125B-Modell bleiben von {z(mem['ram_total_gib'], sp, 1)} GiB je nach Fassung nur <b>{z(r1(frei[0]), sp, 1)} bis {z(r1(frei[1]), sp, 1)} GiB</b> verfügbar; die unzensierte Fassung lässt mehr frei, weil ihr Gesprächs-Cache kleiner ist. Für Chat, Suche und Agent reicht das, für einen zweiten großen Dienst nicht. Wer mehr Luft braucht, nimmt ein Modell, das ganz auf die Karte passt (<a href=\"#aufgaben\">Kapitel 03</a>). Wohin der Speicher geht: <a href=\"#anlage\">Kapitel 01</a> und <a href=\"#nas\">Kapitel 05</a>.",
+        f"With the 125B model loaded, only <b>{z(r1(frei[0]), sp, 1)} to {z(r1(frei[1]), sp, 1)} GiB</b> of {z(mem['ram_total_gib'], sp, 1)} GiB stay available, depending on the version; the uncensored version leaves more free because its conversation cache is smaller. That is enough for chat, search and agent, but not for a second large service. If you need more room, pick a model that fits entirely on the card (<a href=\"#aufgaben\">chapter 03</a>). Where the memory goes: <a href=\"#anlage\">chapter 01</a> and <a href=\"#nas\">chapter 05</a>."))
+    A(f'<h3 id="grenze-warten">{GRENZEN[1][2]}</h3>')
+    P(T(f"Einen Prompt von 250.000 Token liest das Modell <b>{z(dn['250K'][1], sp, 0)} s</b>, bevor das erste Wort kommt, ein Buch von 300 Seiten {buch_t} s. Fragen zwei Personen zugleich, wartet die zweite {zwei_t} s, und wechseln sie zwischen zwei Modellen, lädt die Karte jedes Mal um ({wechsel_t} s). Die Karte hält ein Sprach- oder ein Bildmodell, nie beides. Alle Wartezeiten: <a href=\"#tempo\">Kapitel 04</a>.",
+        f"The model reads a prompt of 250,000 tokens for <b>{z(dn['250K'][1], sp, 0)} s</b> before the first word comes, a 300-page book for {buch_t} s. If two people ask at once, the second waits {zwei_t} s, and if they alternate between two models, the card reloads every time ({wechsel_t} s). The card holds a language or a picture model, never both. All waiting times: <a href=\"#tempo\">chapter 04</a>."))
+    A(f'<h3 id="grenze-dock">{GRENZEN[2][2]}</h3>')
+    P(T(f"OCuLink ist nicht hot-plug-fähig. Verliert das Dock die Verbindung, während ein Modell geladen ist, folgt unter dem Kernel von UGOS (6.18.15) ein Kernel-Fehler, und weil UGOS danach neu startet, startet <b>das ganze NAS neu</b>; bei mir dreimal nachgestellt. Upstream ist das ab Linux 7.0 behoben. Entschärft ist es, nicht gelöst: llama-swap entlädt das Modell nach 30 Minuten Leerlauf. Ohne geladenes Modell übersteht das NAS einen Abriss, die Karte fehlt dann aber bis zum nächsten Neustart. In {dock_tage} Tagen Aufzeichnung gab es {dock['vorfaelle_gesamt']} Störungen am Dock-Anschluss, {dock['vorfaelle_mit_link_down']} davon mit Karte vom Bus."
+        + f' <a href="{anker("dock-und-anbindung-was-man-wissen-muss", "dock-and-link-what-you-need-to-know")}">Dock und Anbindung, das größte offene Risiko</a> · <a href="{doc("dock")}">Störungen am Dock</a>',
+        f"OCuLink is not hot-pluggable. If the dock loses the link while a model is loaded, the UGOS kernel (6.18.15) hits a kernel fault, and because UGOS then reboots, <b>the whole NAS restarts</b>; I reproduced it three times. Upstream this is fixed from Linux 7.0. It is mitigated, not solved: llama-swap unloads the model after 30 minutes idle. Without a loaded model the NAS survives a dropout, but the card is then gone until the next reboot. In {dock_tage} days of recording there were {dock['vorfaelle_gesamt']} disturbances at the dock port, {dock['vorfaelle_mit_link_down']} of them with the card dropping off the bus."
+        + f' <a href="{anker("dock-und-anbindung-was-man-wissen-muss", "dock-and-link-what-you-need-to-know")}">Dock and link, the biggest open risk</a> · <a href="{doc("dock")}">Disturbances at the dock</a>'))
+    zu()
+
+    A(f'<div class="anhang-kopf" id="technik"><span class="dach">{T("Anhang", "Appendix")}</span><p>{T("Technik und Nachbauen: kein Ziel, sondern wie es gemacht ist.", "Technology and rebuilding: not a goal, but how it is done.")}</p></div>')
+    kapitel("A1", "eigenbau", T("strata-xtx: Strata für eine RX 7900 XTX", "strata-xtx: Strata for an RX 7900 XTX"),
             T(f"Hier läuft kein Strata-Release, sondern ein eigener Bau mit einer kleinen Änderung: Er schaltet auf dieser Karte von selbst ein, was das Einlesen langer Prompts beschleunigt. Seit Strata 0.2.21 holt das Release auf, der Eigenbau liest weiter 1,3- bis 2,0-mal so schnell. In Betrieb ist {D.XTX_NAME}.",
               f"No Strata release runs here but a build of my own with one small change: on this card it turns on by itself what speeds up the reading of long prompts. Since Strata 0.2.21 the release has been catching up; my own build still reads 1.3 to 2.0 times as fast. In use is {D.XTX_NAME}."))
     A('<span id="schalter"></span>')
-    ew = D.eigenbau_werte(DATEN)
-    dn = {k_: (a_, b_) for k_, a_, b_ in ew["dauer"]}
-    bwr, bwx = ew["rel"], ew["xtx"]
-    # Aufgabensatz der Version im Betrieb aus task-set-summary.json (Korrektur 29.11.2026: vorher fest „98 · 97“)
-    aufg_ = json.load(open(os.path.join(DATEN, D.XTX_DATEN, "task-set-summary.json"), encoding="utf-8"))["runs"]
-    a_pl, a_st = (next(v_["passed"] for k_, v_ in aufg_.items() if k_.startswith(m_)) for m_ in ("plain", "steered"))
-    nadel_hinweis = "" if D.NADEL_REL_AUS == D.XTX_VER else T(f" (auf {D.NADEL_REL_AUS} gemessen, gleiche Engine)", f" (measured on {D.NADEL_REL_AUS}, same engine)")
     vorteile = [(z(bx["32K"] / br["32K"], sp, 1) + "×", T("so schnell einlesen", "as fast at reading"), T(f"{z(bx['32K'], sp, 0)} statt {z(br['32K'], sp, 0)} Token/s bei 32K", f"{z(bx['32K'], sp, 0)} instead of {z(br['32K'], sp, 0)} tokens/s at 32K"), True),
                 (f"{z(dn['250K'][1], sp, 0)} s", T("für 250.000 Token", "for 250,000 tokens"), T(f"das Release braucht {z(dn['250K'][0], sp, 0)} s{nadel_hinweis}", f"the release takes {z(dn['250K'][0], sp, 0)} s{nadel_hinweis}"), True),
                 (z(bwx["agent"], sp), T("Token/s im Agentenlauf", "tokens/s in the agent run"), T(f"das Release schreibt {z(bwr['agent'], sp)}", f"the release writes {z(bwr['agent'], sp)}"), False),
@@ -422,20 +625,13 @@ def seite(sp):
     A(f"<h3>{T('Was er anders macht', 'What it does differently')}</h3>")
     P(T(f"Stratas Engine bringt Schalter für das Einlesen mit, die auf dieser Kartengeneration aus sind, weil mehrere die Rundung ändern. Mein Bau trägt eine Tabelle mit 28 davon im Code und schaltet sie ein, wenn genau eine eigenständige RX 7900 XTX oder XT unter Linux sichtbar ist. Was man selbst setzt, wird nie überschrieben, und <code>STRATA_GFX1100_DEFAULTS=0</code> schaltet alles ab. Die Änderung umfasst rund 215 Zeilen in fünf Dateien und liegt samt Bauanleitung in einem eigenen Repository: <a href=\"{xtx_repo}\">faf-net/strata-xtx</a>. Es ist ein inoffizieller Ableger, kein Strata-Release.",
         f"Strata's engine ships switches for prompt reading that are off on this card generation because several of them change the rounding. My build carries a table of 28 of them in the code and turns them on when exactly one discrete RX 7900 XTX or XT is visible under Linux. Whatever you set yourself is never overwritten, and <code>STRATA_GFX1100_DEFAULTS=0</code> turns everything off. The change is about 215 lines in five files and lives, with build instructions, in a repository of its own: <a href=\"{xtx_repo}\">faf-net/strata-xtx</a>. It is an unofficial fork, not a Strata release."))
-    A(f"<h3>{T('Geprüft, bevor er in den Betrieb ging', 'Checked before it went into use')}</h3>")
-    P(T(f"Jede Fassung durchläuft dieselbe Kette, mit beiden Modellen. <b>Qualität:</b> {a_pl} von 102 Aufgaben beim Original, {a_st} bei der Variante mit Steuervektor; einzelne Aufgaben besteht das Modell mal ja, mal nein, auf dem unveränderten Release ebenso. <b>Lange Prompts:</b> Die versteckte Zahl wurde bis 250.000 Token jedes Mal gefunden. <b>Dauerlauf:</b> 90 Minuten gemischte Anfragen, zuletzt 1.323 Stück, keine fehlgeschlagen. <b>Selbstrettung:</b> Meldet die Engine nicht-endliche Werte und hilft Stratas eigener zweiter Versuch nicht, startet der Server sie einmal ohne die Tabelle neu und arbeitet im langsameren, exakten Modus weiter. Die auslösende Anfrage endet mit einem Fehler, die folgenden werden beantwortet; nachgewiesen mit Stratas eingebauter Fehlerinjektion.",
-        f"Every version goes through the same chain, with both models. <b>Quality:</b> {a_pl} of 102 tasks with the original, {a_st} with the variant with control vector; some tasks the model passes sometimes and sometimes not, on the unchanged release as well. <b>Long prompts:</b> the hidden number was found every time up to 250,000 tokens. <b>Endurance:</b> 90 minutes of mixed requests, most recently 1,323 of them, none failed. <b>Self-rescue:</b> if the engine reports non-finite values and Strata's own retry does not help, the server restarts it once without the table and carries on in the slower, exact mode. The request that triggered it ends with an error, the following ones are answered; shown with Strata's built-in fault injection."))
     A(f"<h3>{T('Der Preis und die Grenzen', 'The price and the limits')}</h3>")
-    P(T("Die Antworten sind nicht Bit für Bit dieselben wie ohne die Tabelle, weil sich die Rundung ändert; in meinen Prüfungen zeigt sich das nicht in der Qualität. Beim Einlesen zieht die Karte 25 bis 30 W mehr (<a href=\"#strom\">Kapitel 9</a>). Keiner der Schalter ist von Strata zugesichert: Ein Release kann einen umbenennen oder streichen, und die Engine ignoriert einen unbekannten Namen stillschweigend. Nicht gemessen habe ich die RX 7900 XT, eine Karte im vollen PCIe-x16-Steckplatz, ein anderes Modell oder Quant und Windows.",
-        "The answers are not bit for bit the same as without the table, because the rounding changes; in my checks this does not show in quality. While reading, the card draws 25 to 30 W more (<a href=\"#strom\">chapter 9</a>). None of the switches is guaranteed by Strata: a release may rename or drop one, and the engine silently ignores an unknown name. I have not measured the RX 7900 XT, a card in a full PCIe x16 slot, another model or quant, or Windows."))
-    A(f"<h3>{T('Wenn eine neue Strata-Version kommt', 'When a new Strata release arrives')}</h3>")
-    P(T(f"Deshalb gibt es ein festes Verfahren: erst das unveränderte Release gegen das vorige messen, dann den Patch auf den neuen Quelltext setzen (er bricht ab, wenn eine Ankerstelle fehlt), bauen, gegen den laufenden Betrieb messen und die Kette oben durchlaufen; erst danach stelle ich den Betrieb um.",
-        f"So there is a fixed procedure: first measure the unchanged release against the previous one, then apply the patch to the new source (it aborts if an anchor is missing), build, measure it against the build in use, and run the chain above; only then do I switch over.")
-      + f' <a href="{doc("schalter")}">{T("Die Messnacht mit den 28 Schaltern im Einzelnen", "The night of measurements with the 28 switches in detail")}</a> · <a href="{xtx_repo}">{T("Patch und Bauanleitung", "Patch and build instructions")}</a>')
+    P(T("Die Antworten sind nicht Bit für Bit dieselben wie ohne die Tabelle, weil sich die Rundung ändert; in meinen Prüfungen zeigt sich das nicht in der Qualität. Beim Einlesen zieht die Karte 25 bis 30 W mehr (<a href=\"#strom\">Kapitel 01</a>). Keiner der Schalter ist von Strata zugesichert: Ein Release kann einen umbenennen oder streichen, und die Engine ignoriert einen unbekannten Namen stillschweigend. Nicht gemessen habe ich die RX 7900 XT, eine Karte im vollen PCIe-x16-Steckplatz, ein anderes Modell oder Quant und Windows.",
+        "The answers are not bit for bit the same as without the table, because the rounding changes; in my checks this does not show in quality. While reading, the card draws 25 to 30 W more (<a href=\"#strom\">chapter 01</a>). None of the switches is guaranteed by Strata: a release may rename or drop one, and the engine silently ignores an unknown name. I have not measured the RX 7900 XT, a card in a full PCIe x16 slot, another model or quant, or Windows."))
+    P(T("Wie jede Fassung geprüft wird, bevor sie in Betrieb geht, und was bei einer neuen Strata-Version geschieht, steht in <a href=\"#versionen\">Kapitel 02</a>.", "How every build is checked before it goes into use, and what happens when a new Strata release arrives, is in <a href=\"#versionen\">chapter 02</a>."))
     zu()
 
-
-    kapitel(7, "agent", T("Damit der Agent nicht erfindet", "Keeping the agent from making things up"),
+    kapitel("A2", "agent", T("Damit der Agent nicht erfindet", "Keeping the agent from making things up"),
             T("Ein lokales Modell weiß weniger als eines aus der Cloud und gibt das ungern zu. Der Agent zeigte zwei Schwächen: Er erfand Antworten zu Dingen, die es nicht gibt, und er kündigte Schritte an, für die er kein Werkzeug hat. Beides habe ich erst gemessen und dann gesenkt.",
               "A local model knows less than one from the cloud and does not like to admit it. The agent showed two weaknesses: it made up answers about things that do not exist, and it announced steps it has no tool for. I measured both first and then brought them down."))
     A(f"<h3>{T('Was in den Systemprompt gehört', 'What belongs in the system prompt')}</h3>")
@@ -492,37 +688,11 @@ def seite(sp):
       + f' <a href="{doc("gedaechtnis")}">{T("Messung, Fallen und Compose-Ausschnitt", "Measurement, traps and Compose excerpt")}</a>')
     zu()
 
-    kapitel(8, "vektor", T("Unzensiert: ein Modell, das nichts ablehnt", "Uncensored: a model that refuses nothing"),
-            T("Chat und Agent können jedes Modell der Anlage nutzen; gewählt wird es je Gespräch oder in der Einstellung des Agenten. Eines davon ist unzensiert. Es ist dasselbe 125B-Modell, dem die Ablehnungen entfernt sind: Es beantwortet, was man es fragt, auch das, was das Originalmodell verweigert. Einen Filter gibt es nicht mehr, und es belehrt nicht. Technisch nimmt ein Steuervektor die Richtung aus dem Modell, entlang derer es ablehnt (Abliteration); die Gewichte bleiben dieselben.",
-              "Chat and agent can use any model on this setup; it is chosen per conversation or in the agent's settings. One of them is uncensored. It is the same 125B model with its refusals removed: it answers whatever it is asked, including what the original model declines. There is no filter left, and it does not lecture. Technically a steering vector removes the direction along which the model refuses (abliteration); the weights stay the same."))
-    A(bild(D.steuervektor, sp))
-    P(T("<b>Warum:</b> Ab Werk verweigert oder entschärft das Modell vieles, was am eigenen Gerät niemanden etwas angeht. Ein Assistent zu Hause soll antworten und nicht erziehen. Von 15 Aufgaben, die Modelle oft verweigern, beantwortet das unzensierte alle, das Original 11. Aufgaben, Deutsch und Tempo bleiben gleich (gemessen auf Strata 0.2.12; ein bis zwei Aufgaben kippen von Lauf zu Lauf).",
-        "<b>Why:</b> out of the box the model refuses or waters down a lot that is nobody's business on your own machine. An assistant at home should answer, not educate. Of 15 tasks that models often refuse, the uncensored one answers all, the original 11. Tasks, German and speed stay the same (measured on Strata 0.2.12; one or two tasks flip from run to run)."))
-    P(T("<b>Erfindet es mehr?</b> Ohne Regeln etwas, mit Regeln nicht. In meiner Probe erkennt es ohne Regeln 41 statt 50 % des Erfundenen, und von 150 Dingen, die es nicht gibt, behandelte es 25 als echt, das Original 20. Mit einer kurzen Regel im Systemprompt waren es 5 und 6 von 150, und mit der Regel meines Agenten erkennen beide 107 von 120 erfundenen Dingen. Regeln und Prüfer braucht ein Agent mit beiden Modellen.",
-        "<b>Does it make up more?</b> A little without rules, not with them. In my probe it recognises 41 instead of 50 % of the made-up things without rules, and of 150 things that do not exist it treated 25 as real, the original 20. With a short rule in the system prompt it was 5 and 6 of 150, and with my agent's rule both recognise 107 of 120 made-up things. An agent needs the rules and the checker with either model."))
-    P(T("<b>Was man damit auf sich nimmt:</b> Das Modell unterscheidet nicht mehr zwischen einer Frage, die zu Unrecht abgelehnt wurde, und einer, die das Original aus gutem Grund verweigert. Es beantwortet beide. Die Grenze zieht nur noch der Mensch, der fragt, und die Verantwortung trägt, wer es betreibt. Es gehört nicht vor Kinder und nicht in einen Dienst, den Fremde erreichen.",
-        "<b>What you take on:</b> the model no longer distinguishes between a question that was refused wrongly and one the original declines for good reason. It answers both. The only line left is drawn by the person asking, and the responsibility lies with whoever runs it. It does not belong in front of children or in a service strangers can reach.")
-      + f' <a href="{doc("steuervektor")}">{T("Wie es funktioniert, die Konfiguration und alle Zahlen", "How it works, the config and all numbers")}</a>')
-    zu()
-
-    kapitel(9, "strom", T("Was kostet es an Strom?", "What does it cost in power?"))
-    A(terminal_strom(strom, sp))
-    mehr = strom["geladen"]["karte_w"]["mittel"] - strom["leer"]["karte_w"]["mittel"]   # an der Karte: die USV-Werte schwanken mit dem übrigen NAS-Betrieb (22.11.2026 abends: leer 80, geladen 74 W)
-    ruhend = (T("Ein geladenes, ruhendes Modell kostet gegenüber der leeren Karte nichts Messbares.", "A loaded, idle model costs nothing measurable compared with the empty card.") if abs(mehr) < 5
-              else T(f"Ein geladenes Modell kostet rund {z(mehr, sp, 0)} W mehr als eine leere Karte.", f"A loaded model costs about {z(mehr, sp, 0)} W more than an empty card."))
-    P(T(f"{ruhend} Gemessen ist an der USV, an der nur NAS und Dock hängen; im Leerlauf ziehen beide zusammen {z(strom['leer']['usv_w']['mittel'], sp, 0)} W.",
-        f"{ruhend} The measurement is taken at the UPS, which feeds only the NAS and the dock; idle, both together draw {z(strom['leer']['usv_w']['mittel'], sp, 0)} W."))
-    P(T(f"Beim Einlesen zieht die Karte {z(l['karte_w']['mittel'], sp, 0)} W und liest {z(l['tps'], sp, 0)} Token je Sekunde: <b>{z(l['wh_je_1000_token_gesamt'], sp, 3)} Wh je 1.000 gelesene Token</b>. Das schnellere Einlesen des Eigenbaus kostet die Karte 25 bis 30 W mehr als das unveränderte Release (am 18.11.2026 im Wechsel gemessen), je gelesenem Token aber nur rund die Hälfte der Energie, weil der Prompt in der halben Zeit durch ist. An der Steckdose schwankt die Leistung beim Einlesen von Lauf zu Lauf stärker als zwischen den beiden Fassungen.",
-        f"While reading, the card draws {z(l['karte_w']['mittel'], sp, 0)} W and reads {z(l['tps'], sp, 0)} tokens per second: <b>{z(l['wh_je_1000_token_gesamt'], sp, 3)} Wh per 1,000 tokens read</b>. The faster reading of my own build costs the card 25 to 30 W more than the unchanged release (measured alternately on 18 Nov 2026), but only about half the energy per token read, because the prompt is through in half the time. At the wall, power while reading varies more from run to run than between the two builds."))
-    P(T("<b>Leise reicht.</b> Die Karte läuft mit einem Taktdeckel von 2.800 MHz und 100 mV weniger Spannung statt mit der Werkseinstellung des Treibers (rund 3.050 MHz). Im Wechsel gemessen liest und schreibt sie damit gleich schnell (128K: 3.598 gegen 3.586 Token/s), zieht beim Dauerschreiben aber rund 40 W weniger (215 gegen 254 bis 259 W an der Karte, je Minute gemessen). Zu hören ist sie in beiden Einstellungen kaum.",
-        "<b>Quiet is enough.</b> The card runs with its core clock capped at 2,800 MHz and the voltage lowered by 100 mV instead of the driver default (about 3,050 MHz). Measured alternately, it reads and writes just as fast (128K: 3,598 against 3,586 tokens/s), but draws about 40 W less while writing continuously (215 against 254 to 259 W at the card, measured per minute). It is barely audible in either setting.")
-      + f' <a href="{GH}/tree/main/messen/daten/2026-11-29-leise-max">{T("Rohdaten", "Raw data")}</a>')
-    zu()
-
-    kapitel(10, "nachbauen", T("Nachbauen in sechs Schritten", "Rebuild it in six steps"),
+    kapitel("A3", "nachbauen", T("Nachbauen in sechs Schritten", "Rebuild it in six steps"),
             T("Der Grundaufbau braucht nur das NAS, das Dock und die Karte und läuft ganz im Heimnetz. Wer nur den Chat will, hört nach Schritt 3 auf.",
               "The basic setup needs only the NAS, the dock and the card, and runs entirely in the home network. If you only want the chat, stop after step 3."))
-    anker = (lambda de_, en_: f"{GH}{'#' + en_ if en else '/blob/main/README.de.md#' + de_}")
+    # anker() steht jetzt oben (auch für Kapitel 06)
+    _anker_alt = (lambda de_, en_: f"{GH}{'#' + en_ if en else '/blob/main/README.de.md#' + de_}")
     stack = f"{GH}/tree/main/konfig/stack"
     schritte = [
         (T("Karte einrichten", "Set up the card"), T("UGOS Pro ab 1.21 bringt die Firmware für die Karte mit. In der Systemsteuerung unter „Dedizierte Grafikkarte“ den Modus „NAS“ lassen. Erst das Dock einschalten, dann das NAS: OCuLink wird nur beim Start erkannt.",
@@ -537,16 +707,16 @@ def seite(sp):
         (T("Websuche dazu", "Add web search"), T("SearXNG im selben Stapel. Der Chat sucht darüber im Netz, ohne dass ein Suchkonto oder ein Schlüssel nötig ist. Bei mir fragt SearXNG die Suchmaschinen über ein VPN ab.",
                                                  "SearXNG in the same stack. The chat searches the web through it, with no search account and no key. In my setup SearXNG queries the search engines through a VPN."),
          stack, T("Compose-Datei", "Compose file")),
-        (T("Agent dazu", "Add the agent"), T("Hermes Agent mit dem lokalen Modell: Kontext auf 256K stellen, ein Token-Budget für das Nachdenken setzen und die Regeln gegen das Erfinden aus <a href=\"#agent\">Kapitel 7</a> in den Systemprompt nehmen.",
-                                             "Hermes Agent with the local model: set the context to 256K, give the reasoning a token budget and put the rules against making things up from <a href=\"#agent\">chapter 7</a> into the system prompt."),
+        (T("Agent dazu", "Add the agent"), T("Hermes Agent mit dem lokalen Modell: Kontext auf 256K stellen, ein Token-Budget für das Nachdenken setzen und die Regeln gegen das Erfinden aus <a href=\"#agent\">Anhang A2</a> in den Systemprompt nehmen.",
+                                             "Hermes Agent with the local model: set the context to 256K, give the reasoning a token budget and put the rules against making things up from <a href=\"#agent\">appendix A2</a> into the system prompt."),
          doc("agent"), T("Regeln und Prüfer", "Rules and checker")),
         (T("OpenCode 2 dazu", "Add OpenCode 2"), T("OpenCode 2 als Dienst im Heimnetz (<code>opencode serve</code> mit Passwort) oder auf dem eigenen Rechner, mit llama-swap als Anbieter im OpenAI-Format. Für die Sitzungstitel dasselbe Modell eintragen wie für die Arbeit, sonst lädt die Weiche für jeden Titel um.",
                                                "OpenCode 2 as a service in the home network (<code>opencode serve</code> with a password) or on your own computer, with llama-swap as a provider in the OpenAI format. Set the same model for session titles as for the work, otherwise the switch reloads for every title."),
          f"{GH}/tree/main/konfig/opencode", T("Beispielkonfiguration", "Example config")),
     ]
     A('<ol class="schritte">' + "".join(f'<li><h3>{e(t_)}</h3><p>{b_}</p><a href="{u}">{e(l_)}</a></li>' for t_, b_, u, l_ in schritte) + "</ol>")
-    P(T("<b>Der Engpass ist der Arbeitsspeicher</b> (<a href=\"#nas\">Kapitel 3</a>). Wer mehr Luft braucht, nimmt ein Modell, das ganz auf die Karte passt.",
-        "<b>The bottleneck is memory</b> (<a href=\"#nas\">chapter 3</a>). If you need more room, pick a model that fits entirely on the card."))
+    P(T("<b>Der Engpass ist der Arbeitsspeicher</b> (<a href=\"#nas\">Kapitel 05</a>, <a href=\"#grenze-ram\">Grenzen</a>). Wer mehr Luft braucht, nimmt ein Modell, das ganz auf die Karte passt.",
+        "<b>The bottleneck is memory</b> (<a href=\"#nas\">chapter 05</a>, <a href=\"#grenze-ram\">limits</a>). If you need more room, pick a model that fits entirely on the card."))
     P(T("Von unterwegs erreicht man den Aufbau am einfachsten über das VPN des eigenen Routers; ich nutze dafür einen eigenen Zugang mit Anmeldung auf einem kleinen Mietserver. Offen ins Netz gestellt wird nichts, jeder Zugang verlangt eine Anmeldung.",
         "From outside, the simplest way in is the VPN of your own router; I use my own gateway with login on a small rented server. Nothing is openly exposed to the internet; every way in asks for a login.")
       + f' <a href="{doc("comfyui")}">{T("Bilder mit ComfyUI", "Images with ComfyUI")}</a> · <a href="{GH}/tree/main/messen">{T("Messskripte und Rohdaten", "Benchmark scripts and raw data")}</a> · <a href="{anker("bauen", "build")}">{T("Strata selbst bauen", "Building Strata yourself")}</a> · <a href="{doc("dock")}">{T("Störungen am Dock", "Disturbances at the dock")}</a>')
@@ -568,8 +738,8 @@ def seite(sp):
                      "isPartOf": {"@type": "WebSite", "name": "faf.net", "url": "https://faf.net/"}, "license": "https://opensource.org/license/mit",
                      "about": ["UGREEN iDX6011 Pro", "Radeon RX 7900 XTX", "eGPU", "OCuLink", "llama.cpp", T("lokales Sprachmodell", "local language model")],
                      "sameAs": GH}, ensure_ascii=False).replace("</", "<\\/")
-    nav = [("anlage", T("Aufbau", "Setup")), ("versionen", T("Versionen", "Releases")), ("nas", "NAS"), ("dock", T("Dock", "Dock")), ("modell", T("Modell", "Model")), ("eigenbau", T("Eigenbau", "Own build")), ("agent", "Agent"), ("vektor", T("Unzensiert", "Uncensored")),
-           ("strom", T("Strom", "Power")), ("nachbauen", T("Nachbauen", "Rebuild"))]
+    nav = [("ueberblick", T("Überblick", "Overview")), ("anlage", T("Aufbau", "Setup")), ("versionen", T("Versionen", "Releases")), ("modell", T("Modell", "Model")), ("tempo", T("Tempo", "Speed")),
+           ("nas", "NAS"), ("grenzen", T("Grenzen", "Limits")), ("technik", T("Technik", "Technology"))]
     return f'''<!DOCTYPE html>
 <html lang="{sp}">
 <head>
@@ -610,6 +780,7 @@ def seite(sp):
   <div class="kacheln">{kacheln}</div>
   <p class="status"><span class="konsole">[ {T("GEMESSEN", "MEASURED")} ]</span> {T(f"Stand {D.XTX_TAG['de']} · <a href='#eigenbau'>Eigenbau strata-xtx</a> {D.XTX_NAME} auf Strata {D.XTX_VER} · UGOS Pro 1.21.1 · Schätzungen sind als solche bezeichnet", f"as of {D.XTX_TAG['en']} · <a href='#eigenbau'>own build strata-xtx</a> {D.XTX_NAME} on Strata {D.XTX_VER} · UGOS Pro 1.21.1 · estimates are marked as such")}</p>
 </section>
+{ueberblick}
 {rumpf}
 </main>
 <footer>
