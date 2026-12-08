@@ -1202,7 +1202,7 @@ def aufbau(d, sp):
     en = sp == "en"
     T = lambda de, en_: en_ if en else de
     s = Svg()
-    titel = T("Chat, Agent und Bilder auf einer Karte, und fast nichts verlässt das Haus", "Chat, agent and images on one card, and almost nothing leaves the house")
+    titel = T("Chat, Agent und Bilder auf einer Karte, und nichts verlässt unverschlüsselt das Haus", "Chat, agent and images on one card, and nothing leaves the house unencrypted")
     kopf(s, T("UGREEN iDX6011 Pro · eGPU-Dock · RX 7900 XTX · der Aufbau", "UGREEN iDX6011 Pro · eGPU dock · RX 7900 XTX · the setup"), titel)
     pf = f"pf-{sp}"
     s.roh(f'<defs><marker id="{pf}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1,1 L7,4 L1,7 z" fill="{MUTED}"/></marker>'

@@ -53,9 +53,9 @@ A language model with 125 billion parameters runs on a graphics card attached to
 
 ### 1 to 6 make sure that 7 becomes possible
 
-**7 · Day to day: chat, agent and images, almost nothing leaves the house.** This is what everything above is for: laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house.
+**7 · Day to day: chat, agent and images, nothing leaves the house unencrypted.** This is what everything above is for: laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house.
 
-![Chat, agent and images on one card, and almost nothing leaves the house](bilder/aufbau-en.png)
+![Chat, agent and images on one card, and nothing leaves the house unencrypted](bilder/aufbau-en.png)
 
 - **Chat in the browser:** Open WebUI, with accounts, history, files and web search through an own SearXNG.
 - **Agent:** Hermes Agent, in the browser or through a messenger, with tools, schedules and memory (Hindsight).

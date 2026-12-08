@@ -54,9 +54,9 @@ Ein Sprachmodell mit 125 Milliarden Parametern läuft auf einer außen angeschlo
 
 ### 1 bis 6 stellen sicher, dass 7 möglich wird
 
-**7 · Im Alltag: Chat, Agent und Bilder, fast nichts verlässt das Haus.** Das ist der Zweck von allem darüber: Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus.
+**7 · Im Alltag: Chat, Agent und Bilder, nichts verlässt unverschlüsselt das Haus.** Das ist der Zweck von allem darüber: Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus.
 
-![Chat, Agent und Bilder auf einer Karte, und fast nichts verlässt das Haus](bilder/aufbau-de.png)
+![Chat, Agent und Bilder auf einer Karte, und nichts verlässt unverschlüsselt das Haus](bilder/aufbau-de.png)
 
 - **Chat im Browser:** Open WebUI, mit Konten, Verlauf, Dateien und Websuche über ein eigenes SearXNG.
 - **Agent:** Hermes Agent, im Browser oder über den Messenger, mit Werkzeugen, Zeitplänen und Gedächtnis (Hindsight).
