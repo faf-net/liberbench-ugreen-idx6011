@@ -284,7 +284,7 @@ def seite(sp):
                + T("am Erscheinungstag", "on release day") + '</span><span class="w vgl">' + T("Kette", "chain") + "</span></div>")
     tmax, dlmax = 8, math.ceil(max(dl_mit, dl_ohne) / 100) * 100
     ZIELE = [
-        (1, "anlage", T("Im Alltag: Chat, Agent und Bilder", "Day to day: chat, agent and images"), "125B", T("auf 24 GB", "on 24 GB"), "erreicht",
+        (1, "anlage", T("trägt die fünf Säulen", "carries the five pillars"), "125B", T("auf 24 GB", "on 24 GB"), "erreicht",
          T("125 Milliarden Parameter auf einer 24-GB-Karte im NAS: Chat, Agent und Bilder. Modell und Dokumente bleiben im Haus.",
            "125 billion parameters on a 24 GB card in the NAS: chat, agent and images. Model and documents stay at home."),
          skala([(T("Karte", "Card"), fuell(mem["vram_used_gib"], mem["vram_total_gib"]), f'{z(mem["vram_used_gib"], sp, 1)}/{z(mem["vram_total_gib"], sp, 0)} GiB', False),
@@ -310,7 +310,7 @@ def seite(sp):
                [(0, "0"), (100, f"{z(dlmax, sp, 0)} MB/s")])),
     ]
     # Seit 08.12.2026 zählt der Überblick sieben Ziele (1 klug, 2 schnell, 3 Kontext, 4 Deutsch, 5 unzensiert, 6 geprüft, 7 Alltag)
-    ZIEL_MARKE = {"anlage": T("Ziel 7", "Goal 7"), "versionen": T("Ziel 6", "Goal 6"), "modell": T("Ziele 1, 3, 4, 5", "Goals 1, 3, 4, 5"),
+    ZIEL_MARKE = {"anlage": T("Grundlage", "Foundation"), "versionen": T("Ziel 6", "Goal 6"), "modell": T("Ziele 1, 3, 4, 5", "Goals 1, 3, 4, 5"),
                   "tempo": T("Ziel 2", "Goal 2"), "nas": T("Grundlage", "Foundation")}
     STATUS = {"erreicht": ("salbei", T("erreicht", "achieved")), "laeuft": ("bernstein", T("läuft", "running"))}
     pille = lambda st: f'<span class="pille {STATUS[st][0]}">{STATUS[st][1]}</span>'
@@ -388,67 +388,55 @@ def seite(sp):
         _, _, adesc, sa, ah = D.aufbau(DATEN, sp)
         auf = themen(f'<svg viewBox="0 82 {D.W} {ah - 82}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{e(adesc)}">' + "".join(sa.e) + "</svg>")
         alltag = (f'<div class="hs-teil hs-alltag">{zk("7", T("Im Alltag: Chat, Agent und Bilder, fast nichts verlässt das Haus", "Day to day: chat, agent and images, almost nothing leaves the house"))}'
-                  f'<p class="hs-alltag-text">{T("Das ist der Zweck von allem darüber: Die Ziele <b>1 bis 5</b> machen das Modell gut genug für den Alltag, <b>6</b> hält es mit jeder neuen Version so. Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus.", "This is what everything above is for: goals <b>1 to 5</b> make the model good enough for everyday use, <b>6</b> keeps it that way with every new release. Laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house.")}</p>'
+                  f'<p class="hs-alltag-text">{T("Das ist der Zweck von allem darüber: Die Ziele <b>1 bis 5</b> machen das Modell gut genug für den Alltag, <b>6</b> hält es mit jeder neuen Version so. Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus. Jede Karte unten sagt, was davon das Haus verlässt; alles andere, auch jedes hochgeladene Dokument, bleibt auf den eigenen Geräten.", "This is what everything above is for: goals <b>1 to 5</b> make the model good enough for everyday use, <b>6</b> keeps it that way with every new release. Laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house. Each card below says what of it leaves the house; everything else, including every uploaded document, stays on your own machines.")}</p>'
                   f'<div class="hs-diag hs-aufbau">{auf}</div>{anwendungen}</div>')
         return (f'<section id="ueberblick" class="hs"><div class="nr">{T("Überblick", "Overview")}</div><h2>{T("Was ist Liberbench?", "What is Liberbench?")}</h2>'
                 f'<div class="hs-haus">{dach}{saeulen}{fund}{grenzen}{brucke}{alltag}</div></section>')
 
-    kapitel(1, "anlage", T("Was hier läuft", "What runs here"),
-            T("Auf dem NAS mit der Karte im Dock läuft, wofür man sonst einen Dienst aus der Cloud nimmt: Chat, Agent, Bilder und Programmieren, erreichbar auch über den Messenger und aus eigenen Programmen.",
-              "The NAS with the card in the dock runs what you would otherwise take from a cloud service: chat, agent, images and coding, also reachable through a messenger and from your own programs."))
+    kapitel(1, "anlage", T("Ein großes Sprachmodell im eigenen Haus", "A large language model in your own home"))
+    # Karten für Block 7 (Frank, 09.12.2026): je Anwendung, was sie tut, ein Messwert und was davon das Haus verlässt (vorher eigene Tabelle in Kapitel 01)
+    IM, RAUS = T("im Haus", "stays home"), T("hinaus", "goes out")
     karten = [
         (T("Chat im Browser", "Chat in the browser"), "Open WebUI",
-         T("Wie ein Chat-Dienst aus der Cloud, nur kommen die Antworten von der eigenen Karte: ein Konto je Person, Verlauf, Dateien hochladen, Websuche über ein eigenes SearXNG.",
-           "Like a chat service from the cloud, except that the answers come from your own card: one account per person, history, file upload, web search through an own SearXNG."),
-         T(f"erstes Wort im Gespräch: <b>rund {gespr_t} s</b> · danach rund {z(zwei['allein']['A']['tps_median'], sp, 0)} Token/s", f"first word in a conversation: <b>about {gespr_t} s</b> · then about {z(zwei['allein']['A']['tps_median'], sp, 0)} tokens/s")),
+         T("Wie ein Chat-Dienst aus der Cloud, nur antwortet die eigene Karte: ein Konto je Person, Verlauf, Dateien hochladen.",
+           "Like a chat service from the cloud, except that your own card answers: one account per person, history, file upload."),
+         T(f"erstes Wort im Gespräch: <b>rund {gespr_t} s</b> · danach rund {z(zwei['allein']['A']['tps_median'], sp, 0)} Token/s", f"first word in a conversation: <b>about {gespr_t} s</b> · then about {z(zwei['allein']['A']['tps_median'], sp, 0)} tokens/s"),
+         (RAUS, T("Websuche über das eigene SearXNG und ein VPN; die Suchmaschinen sehen nur den VPN-Anbieter.", "web search through an own SearXNG and a VPN; the search engines only see the VPN provider."))),
         ("Agent", "Hermes Agent",
-         T("Ein Agent, den man im Browser oder über den Messenger erreicht, der eigene Werkzeuge bedient und Aufgaben nach Zeitplan erledigt, mit bis zu 256K Token Kontext. Regeln im Systemprompt und ein kleiner Prüfer halten ihn vom Erfinden ab. Was er aus Gesprächen lernt, merkt sich Hindsight, das ebenfalls auf dem NAS läuft.",
-           "An agent you reach in the browser or through a messenger, that uses its own tools and runs tasks on a schedule, with up to 256K tokens of context. Rules in the system prompt and a small checker keep it from making things up. What it learns from conversations is kept by Hindsight, which runs on the NAS as well."),
-         T("Erfundenes erkannt mit Regel: <b>104 von 120</b>", "made-up things recognised with the rule: <b>104 of 120</b>")),
+         T("Im Browser oder über den Messenger, mit eigenen Werkzeugen und Zeitplänen, bis 256K Kontext. Regeln und ein kleiner Prüfer halten ihn vom Erfinden ab, Hindsight merkt sich, was er lernt.",
+           "In the browser or through a messenger, with its own tools and schedules, up to 256K of context. Rules and a small checker keep it from making things up; Hindsight keeps what it learns."),
+         T("Erfundenes erkannt mit Regel: <b>104 von 120</b>", "made-up things recognised with the rule: <b>104 of 120</b>"),
+         (RAUS, T("Suchanfragen an einen Suchdienst mit Konto (etwa Exa, der sie sieht), gelesene Seiten über Crawl4AI und VPN. Post holt die Proton Bridge verschlüsselt ab, eigene Mails gehen PGP-signiert hinaus.",
+                  "search queries to a search service with an account (such as Exa, which sees them), pages it reads through Crawl4AI and a VPN. The Proton Bridge fetches mail encrypted; its own mail goes out signed with PGP."))),
         ("Messenger", "Signal",
-         T("Dem Agenten vom Handy schreiben wie einem Kontakt, auch von unterwegs. Ich empfehle und bevorzuge Signal, weil die Nachrichten dort Ende-zu-Ende-verschlüsselt sind. Telegram und Discord habe ich ebenfalls erfolgreich getestet.",
-           "Write to the agent from your phone like to a contact, also when away from home. I recommend and prefer Signal, because messages there are end-to-end encrypted. I have also tested Telegram and Discord successfully."),
-         T("läuft über den Agenten · <b>Ende-zu-Ende-verschlüsselt</b> nur bei Signal", "runs through the agent · <b>end-to-end encrypted</b> only with Signal")),
+         T("Dem Agenten vom Handy schreiben wie einem Kontakt, auch unterwegs. Telegram und Discord gehen ebenfalls.",
+           "Write to the agent from your phone like to a contact, also when away. Telegram and Discord work as well."),
+         T("läuft über den Agenten · <b>Ende-zu-Ende-verschlüsselt</b> nur bei Signal", "runs through the agent · <b>end-to-end encrypted</b> only with Signal"),
+         (RAUS, T("die Nachrichten; bei Telegram und Discord kann der Dienst mitlesen.", "the messages; with Telegram and Discord the service can read along."))),
         (T("Bilder", "Images"), "ComfyUI",
-         T("„Mach ein Bild von …“ im Chat oder im Messenger: Die Weiche entlädt das Sprachmodell und lädt ein Bildmodell auf dieselbe Karte. Beides zugleich passt nicht in 24 GB.",
-           "\"Make a picture of …\" in the chat or the messenger: the switch unloads the language model and loads a picture model onto the same card. Both at once do not fit into 24 GB."),
-         T("<b>8–66 s</b> je Bild · Wechsel vom Sprachmodell 21–27 s", "<b>8–66 s</b> per image · swapping from the language model 21–27 s")),
+         T("„Mach ein Bild von …“ im Chat oder im Messenger: Die Weiche tauscht das Sprachmodell gegen ein Bildmodell auf derselben Karte; beides zugleich passt nicht in 24 GB.",
+           "\"Make a picture of …\" in the chat or the messenger: the switch swaps the language model for a picture model on the same card; both at once do not fit into 24 GB."),
+         T("<b>8–66 s</b> je Bild · Wechsel vom Sprachmodell 21–27 s", "<b>8–66 s</b> per image · swapping from the language model 21–27 s"),
+         (IM, T("nichts geht hinaus.", "nothing goes out."))),
         (T("Programmieren", "Coding"), "OpenCode 2",
-         T("Ein Programmier-Agent, der Dateien liest, ändert und Befehle ausführt. Er läuft als Dienst im Heimnetz, mit Passwort, und wird im Browser oder aus dem Terminal jedes Rechners bedient; eine Sitzung läuft weiter, wenn der Laptop zugeklappt wird. Er spricht dieselbe Adresse an wie der Chat, das Modell wählt man in der Sitzung. Mit den lokalen Modellen bleibt der Code im Haus.",
-           "A coding agent that reads and changes files and runs commands. It runs as a service in the home network, with a password, and is used from the browser or from the terminal of any computer; a session keeps running when the laptop is closed. It talks to the same address as the chat, and you pick the model in the session. With the local models the code stays at home."),
-         T("teilt sich die Karte mit Chat und Agent: <b>eine Anfrage nach der anderen</b>", "shares the card with chat and agent: <b>one request at a time</b>")),
+         T("Ein Programmier-Agent, der Dateien liest, ändert und Befehle ausführt; ein Dienst im Heimnetz, bedient im Browser oder Terminal. Die Sitzung läuft weiter, wenn der Laptop zugeklappt wird.",
+           "A coding agent that reads and changes files and runs commands; a service in the home network, used from the browser or the terminal. The session keeps running when the laptop is closed."),
+         T("teilt sich die Karte mit Chat und Agent: <b>eine Anfrage nach der anderen</b>", "shares the card with chat and agent: <b>one request at a time</b>"),
+         (IM, T("der Code bleibt auf den eigenen Geräten.", "the code stays on your own machines."))),
         (T("Abläufe", "Workflows"), "n8n",
-         T("Feste Abläufe nach Zeitplan oder per Webhook: abfragen, aussortieren, zusammenfassen, weiterleiten. Wo ein Schritt Sprache braucht, fragt n8n dasselbe Flash-Next 125B über llama-swap. Hermes Agent findet, startet und baut die Abläufe über MCP; jeder Lauf ist nachvollziehbar.",
-           "Fixed workflows on a schedule or by webhook: query, sort out, summarise, forward. Where a step needs language, n8n asks the same Flash-Next 125B through llama-swap. Hermes Agent finds, starts and builds the workflows through MCP; every run can be traced."),
-         T("<b>Flash-Next 125B</b> über llama-swap · vom Agenten über MCP gestartet", "<b>Flash-Next 125B</b> through llama-swap · started by the agent through MCP")),
+         T("Feste Abläufe nach Zeitplan oder per Webhook: abfragen, aussortieren, zusammenfassen, weiterleiten. Braucht ein Schritt Sprache, fragt n8n dasselbe Modell; der Agent startet und baut Abläufe über MCP.",
+           "Fixed workflows on a schedule or by webhook: query, sort out, summarise, forward. Where a step needs language, n8n asks the same model; the agent starts and builds workflows through MCP."),
+         T("<b>Flash-Next 125B</b> über llama-swap · vom Agenten über MCP gestartet", "<b>Flash-Next 125B</b> through llama-swap · started by the agent through MCP"),
+         (RAUS, T("nur die Abfragen, die ein Ablauf vorsieht.", "only the queries a workflow is built to make."))),
         (T("Eigene Programme", "Your own programs"), T("API im OpenAI-Format", "API in the OpenAI format"),
-         T("Jedes Programm, das einen Cloud-Dienst im OpenAI-Format ansprechen kann, lässt sich auf die Adresse im Heimnetz umstellen: Skripte, Editor-Erweiterungen, Automationen. Ein Konto bei einem Anbieter ist nicht nötig.",
-           "Any program that can talk to a cloud service in the OpenAI format can be pointed at the address in the home network instead: scripts, editor extensions, automations. No account with a provider is needed."),
-         T("<b>rund 75 bis 80 Token/s</b> · eine Adresse, das Modell wählt der Aufruf", "<b>about 75 to 80 tokens/s</b> · one address, the call picks the model")),
+         T("Jedes Programm, das einen Cloud-Dienst im OpenAI-Format ansprechen kann, lässt sich auf die Adresse im Heimnetz umstellen: Skripte, Editor-Erweiterungen, Automationen.",
+           "Any program that can talk to a cloud service in the OpenAI format can be pointed at the address in the home network instead: scripts, editor extensions, automations."),
+         T("<b>rund 75 bis 80 Token/s</b> · eine Adresse, das Modell wählt der Aufruf", "<b>about 75 to 80 tokens/s</b> · one address, the call picks the model"),
+         (IM, T("kein Konto bei einem Anbieter nötig.", "no account with a provider needed."))),
     ]
-    anwendungen = '<div class="anwendungen">' + "".join(f'<div class="anwendung"><span class="dach">{e(a)}</span><h3>{e(b)}</h3><p>{c}</p><div class="mess">{m}</div></div>' for a, b, c, m in karten) + "</div>"
+    anwendungen = '<div class="anwendungen">' + "".join(f'<div class="anwendung"><span class="dach">{e(a)}</span><h3>{e(b)}</h3><p>{c}</p><div class="mess">{m}</div>'
+                                                       f'<div class="raus{" im" if r_[0] == IM else ""}"><span class="rk">{r_[0]}</span> {r_[1]}</div></div>' for a, b, c, m, r_ in karten) + "</div>"
     ueberblick = haus(anwendungen)
-    P(T("Das Haus verlassen nur diese Dinge. Alles andere, auch jedes hochgeladene Dokument, bleibt auf den eigenen Geräten.",
-        "Only these things leave your network. Everything else, including every uploaded document, stays on your own machines."))
-    A(tabelle([T("Was hinausgeht", "What goes out"), T("Auf welchem Weg, und wer es sieht", "By which route, and who sees it")], [
-        [T("Suchanfragen aus dem Chat", "Search queries from the chat"),
-         T("Eigenes SearXNG, das die Suchmaschinen über ein VPN fragt. Sie sehen die Adresse des VPN-Anbieters, nicht den eigenen Anschluss.",
-           "A SearXNG of its own, which asks the search engines through a VPN. They see the VPN provider's address, not your own line.")],
-        [T("Suchanfragen des Agenten", "Search queries from the agent"),
-         T("Suchdienst mit Konto, etwa Exa, weil der einem Agenten viel bessere Treffer liefert. Der Dienst sieht die Anfragen, ein VPN verbirgt dort nichts.",
-           "A search service with an account, such as Exa, because it gives an agent much better results. The service sees the queries, and a VPN hides nothing there.")],
-        [T("Seiten, die der Agent liest", "Pages the agent reads"),
-         T("Webleser Crawl4AI, ebenfalls über ein VPN. Nur wenn das scheitert, springt in Grenzen ein Clouddienst ein, der die Adresse dann sieht.",
-           "The web reader Crawl4AI, through a VPN as well. Only if that fails does a cloud service step in, within limits, and then it sees the address.")],
-        [T("Post", "Mail"),
-         T("Die Proton Bridge holt Proton Mail verschlüsselt ab und entschlüsselt sie erst im Haus, gelesen wird mit dem lokalen Modell. Eigene Mails verschickt der Agent aus einem eigenen Postfach, mit PGP signiert, an mich zusätzlich verschlüsselt.",
-           "The Proton Bridge fetches Proton Mail encrypted and decrypts it only at home, where the local model reads it. The agent sends its own mail from its own mailbox, signed with PGP, to me also encrypted.")],
-        [T("Nachrichten", "Messages"),
-         T("Über den Messenger-Dienst. Signal ist Ende-zu-Ende-verschlüsselt, bei Telegram und Discord kann der Dienst mitlesen.",
-           "Through the messenger service. Signal is end-to-end encrypted; with Telegram and Discord the service can read along.")],
-        [T("Abläufe in n8n", "n8n workflows"),
-         T("Die gezielten Abfragen, die ein Ablauf vorsieht.", "The targeted queries a workflow is built to make.")],
-    ], text=(1,)))
     A(f"<h3>{T('Wie 125 Milliarden Parameter auf 24 GB passen', 'How 125 billion parameters fit on 24 GB')}</h3>")
     P(T(f"Qwen3.8-Flash-Next ist ein Mixture-of-Experts-Modell: Je Token rechnen nur wenige Experten. Strata hält die häufig gebrauchten auf der Karte und den Rest im RAM der iDX. Mit geladener, ruhender unzensierter Fassung belegt die Engine <b>{z(mem['strata_rss_gib'], sp, 1)} der {z(mem['ram_total_gib'], sp, 1)} GiB RAM</b>: die Experten-Gewichte, die nicht auf die Karte passen, und den Gesprächs-Cache. Auf der Karte nimmt der Experten-Cache {z(mem['expert_cache_gib'], sp, 1)} von {z(mem['vram_total_gib'], sp, 0)} GiB, der MTP-Entwurf {z(mem['mtp_gib'], sp, 1)} GiB, alles Übrige {z(mem['vram_used_gib'] - mem['expert_cache_gib'] - mem['mtp_gib'], sp, 1)} GiB; frei bleiben {z(mem['vram_total_gib'] - mem['vram_used_gib'], sp, 1)} GiB. Im RAM bleiben {z(mem['ram_available_gib'], sp, 1)} GiB verfügbar (gemessen am {D.XTX_TAG['de']} auf {D.XTX_NAME}; mehr dazu in <a href=\"#nas\">Kapitel 05</a>).",
         f"Qwen3.8-Flash-Next is a Mixture-of-Experts model: only a few experts run per token. Strata keeps the frequently used ones on the card and the rest in the iDX's RAM. With the uncensored version loaded and idle, the engine takes <b>{z(mem['strata_rss_gib'], sp, 1)} of the {z(mem['ram_total_gib'], sp, 1)} GiB of RAM</b>: the expert weights that do not fit on the card, and the conversation cache. On the card the expert cache takes {z(mem['expert_cache_gib'], sp, 1)} of {z(mem['vram_total_gib'], sp, 0)} GiB, the MTP draft {z(mem['mtp_gib'], sp, 1)} GiB, everything else {z(mem['vram_used_gib'] - mem['expert_cache_gib'] - mem['mtp_gib'], sp, 1)} GiB; {z(mem['vram_total_gib'] - mem['vram_used_gib'], sp, 1)} GiB stay free. {z(mem['ram_available_gib'], sp, 1)} GiB of RAM stay available (measured on {D.XTX_TAG['en']} on {D.XTX_NAME}; more in <a href=\"#nas\">chapter 05</a>)."))
