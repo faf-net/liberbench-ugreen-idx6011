@@ -27,23 +27,44 @@ Strata-Code**, nur Bauweg, Startkonfigurationen, UGOS-Anpassungen, Hilfsskripte 
 | `faber` | das Original als IQ3_XXS | erste Messung und Rückfall |
 | `velox` | das Original in der kleineren, schnelleren Quantisierung IQ2_XS | nur noch zum Vergleich |
 
-## Liberbench in einer Minute
+## Was ist Liberbench?
 
-Fünf Ziele, jedes an Messungen geprüft, und drei Grenzen. Dieselbe Übersicht steht bebildert auf [faf.net/lokale-ki](https://faf.net/lokale-ki/#ueberblick).
+**Klug, unzensiert und privat: ein großes Sprachmodell im eigenen Haus, ohne Cloud.**
 
-| Ziel | Stand | Status | ausführlich |
-|---|---|---|---|
-| 1 · Ein großes Sprachmodell zu Hause | 125 Mrd. Parameter auf einer 24-GB-Karte im NAS; Chat, Agent, Bilder; Modell und Dokumente bleiben im Haus | erreicht | [Die Kombination](#die-kombination), [wohin der Speicher geht](#wie-lange-ein-langer-prompt-dauert-und-wohin-der-speicher-geht) |
-| 2 · Jede Strata-Version geprüft, alles offen | 22 Versionen gemessen; seit 03.12.2026 prüft eine Kette jede neue am Erscheinungstag und stellt nur bei Grün um | läuft | [Strata-Versionen auf dieser Karte](#strata-versionen-auf-dieser-karte) |
-| 3 · Gutes Deutsch, lange Texte, keine Verweigerung | Deutsch 56 von 60 blind benotet (Qwen4 38 bis 44); 256K Kontext, die versteckte Zahl bis 250K 7 von 7 gefunden; 96 bis 98 von 102 Aufgaben in je sechs Läufen; im Alltag die unzensierte Fassung | erreicht | [Sechs Alternativen](#sechs-alternativen-die-es-nicht-geworden-sind), [Tempo über die Kontexttiefe](#tempo-über-die-kontexttiefe-1k-bis-248k), [Wie genau sind die Zahlen?](#wie-genau-sind-die-zahlen) |
-| 4 · Antwortet sofort | erstes Wort im Gespräch nach rund 0,3 s; Schreiben bis 86 Token/s | erreicht | [Auf einen Blick](#auf-einen-blick), [Kaltstart](#kaltstart), [Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig) |
-| 5 · Das NAS bleibt ein NAS | Download mit 1.174 statt 1.175 MB/s, während das Modell schreibt | erreicht | [NAS-Betrieb, während das Modell schreibt](#nas-betrieb-während-das-modell-schreibt) |
+Ein Sprachmodell mit 125 Milliarden Parametern läuft auf einer außen angeschlossenen Grafikkarte am NAS; Modell und Dokumente bleiben im Haus. Erst diese Größe trägt die fünf Säulen 1 bis 5, Ziel 6 hält sie mit jeder neuen Version. Dieselbe Übersicht steht bebildert auf [faf.net/lokale-ki](https://faf.net/lokale-ki/#ueberblick).
 
-**Grenzen:**
+<!-- zahlen:ziele -->
+| | Ziel | gemessen | kurz erklärt | ausführlich |
+|---|---|---|---|---|
+| 1 | **Klug** | **96–98** von 102 Aufgaben bestanden, in je 6 Läufen, beide Fassungen | eigener Aufgabensatz aus Code, Logik, Fakten und Anweisungen | [Wie genau sind die Zahlen?](#wie-genau-sind-die-zahlen) |
+| 2 | **Schnell** | **0,3 s** bis zum ersten Wort, danach bis 86 Token/s | eine Seite Text in 1,6 s, zehn Seiten in 5–6 s | [Auf einen Blick](#auf-einen-blick), [Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig) |
+| 3 | **Großer Kontext** | **256K** Token; die versteckte Zahl bis 250K 7 von 7 Mal gefunden | ein Buch mit über 300 Seiten passt auf einmal hinein | [Tempo über die Kontexttiefe](#tempo-über-die-kontexttiefe-1k-bis-248k) |
+| 4 | **Gutes Deutsch** | **56** von 60 Punkten, blind benotet | Qwen4 kam im selben Test nur auf 38 bis 44 und schied deshalb aus | [Sechs Alternativen](#sechs-alternativen-die-es-nicht-geworden-sind) |
+| 5 | **Unzensiert** | **15** von 15 heiklen Fragen beantwortet (das Original: 11, dazu 3-mal ausgewichen, 1 abgelehnt) | dieselben Gewichte ohne die eingebauten Ablehnungen; im Alltag läuft diese Fassung | [docs/steuervektor.de.md](docs/steuervektor.de.md) |
+| 6 | **Stetig geprüft und gemessen, mit unserem Bau verbessert** | **22** Strata-Versionen, jede am Erscheinungstag; strata-xtx liest kurze Texte 1,9-mal so schnell ein wie das Original, mittlere +26 %, lange +33 % | in Betrieb geht nur, was alle Prüfungen besteht | [Strata-Versionen auf dieser Karte](#strata-versionen-auf-dieser-karte), [strata-xtx gegen das Standard-Release](#strata-xtx-gegen-das-standard-release) |
+
+**Das NAS bleibt ein NAS:** Während das Modell schreibt, kommen Dateien mit 1.174 statt 1.175 MB/s vom NAS, und ein 4K-Video wird nebenbei mit mindestens 5-facher Echtzeit umgewandelt ([NAS-Betrieb, während das Modell schreibt](#nas-betrieb-während-das-modell-schreibt)).
+<!-- /zahlen:ziele -->
+
+**Drei Grenzen:**
 
 - **Arbeitsspeicher knapp:** 3,5 bis 6,5 GiB frei mit geladenem Modell ([wohin der Speicher geht](#wie-lange-ein-langer-prompt-dauert-und-wohin-der-speicher-geht)).
 - **Warten bei sehr langen Prompts und zu zweit:** 250.000 Token brauchen 79 s bis zum ersten Wort, eine zweite Person wartet im Median 5,5 bis 7,1 s, höchstens 8 s ([Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig)).
 - **Dock-Abriss:** Bei geladenem Modell startet das NAS neu; entschärft, nicht gelöst ([das größte offene Risiko](#das-größte-offene-risiko-ein-dock-abriss-startet-das-nas-neu)).
+
+### 1 bis 6 stellen sicher, dass 7 möglich wird
+
+**7 · Im Alltag: Chat, Agent und Bilder, fast nichts verlässt das Haus.** Das ist der Zweck von allem darüber: Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus.
+
+![Chat, Agent und Bilder auf einer Karte, und fast nichts verlässt das Haus](bilder/aufbau-de.png)
+
+- **Chat im Browser:** Open WebUI, mit Konten, Verlauf, Dateien und Websuche über ein eigenes SearXNG.
+- **Agent:** Hermes Agent, im Browser oder über den Messenger, mit Werkzeugen, Zeitplänen und Gedächtnis (Hindsight).
+- **Messenger:** Signal, Ende-zu-Ende-verschlüsselt; Telegram und Discord gehen auch.
+- **Bilder:** ComfyUI auf derselben Karte, die Weiche llama-swap tauscht die Modelle.
+- **Programmieren:** OpenCode 2 als Dienst im Heimnetz.
+- **Abläufe:** n8n nach Zeitplan oder per Webhook, mit demselben Sprachmodell.
+- **Eigene Programme:** eine API im OpenAI-Format im Heimnetz, ohne Konto bei einem Anbieter.
 
 ## Strata-Versionen auf dieser Karte
 

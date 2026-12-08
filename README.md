@@ -26,23 +26,44 @@ In this report "own build" always means strata-xtx and "release" the unchanged S
 | `faber` | the original as IQ3_XXS | first measurement and fallback |
 | `velox` | the original in the smaller, faster IQ2_XS quantization | now only for comparison |
 
-## Liberbench in one minute
+## What is Liberbench?
 
-Five goals, each checked against measurements, and three limits. The same overview, with pictures, is on [faf.net/local-ai](https://faf.net/local-ai/#ueberblick).
+**Smart, uncensored and private: a large language model in your own home, no cloud.**
 
-| Goal | Status quo | Status | in detail |
-|---|---|---|---|
-| 1 · A large language model at home | 125 billion parameters on a 24 GB card in the NAS; chat, agent, images; model and documents stay at home | achieved | [The combination](#the-combination), [where the memory goes](#how-long-a-long-prompt-takes-and-where-the-memory-goes) |
-| 2 · Every Strata release tested, everything open | 22 releases measured; since 3 Dec 2026 a chain tests every new one on release day and switches over only if everything is green | running | [Strata releases on this card](#strata-releases-on-this-card) |
-| 3 · Good German, long texts, no refusals | German 56 of 60, graded blind (Qwen4 38 to 44); 256K context, the hidden number found 7 of 7 times up to 250K; 96 to 98 of 102 tasks in six runs each; the uncensored version in daily use | achieved | [Six alternatives](#six-alternatives-that-did-not-make-it), [Throughput vs context depth](#throughput-vs-context-depth-1k-to-248k), [How exact are the numbers?](#how-exact-are-the-numbers) |
-| 4 · Answers right away | first word in a conversation after about 0.3 s; writing up to 86 tokens/s | achieved | [At a glance](#at-a-glance), [Cold start](#cold-start), [Two people at the same time](#two-people-at-the-same-time) |
-| 5 · The NAS stays a NAS | download at 1,174 instead of 1,175 MB/s while the model writes | achieved | [The NAS at work while the model writes](#the-nas-at-work-while-the-model-writes) |
+A language model with 125 billion parameters runs on a graphics card attached to the NAS from outside; model and documents stay at home. Only this size carries the five pillars 1 to 5, and goal 6 keeps them up with every new release. The same overview, with pictures, is on [faf.net/local-ai](https://faf.net/local-ai/#ueberblick).
 
-**Limits:**
+<!-- zahlen:ziele -->
+| | Goal | measured | in short | in detail |
+|---|---|---|---|---|
+| 1 | **Smart** | **96–98** of 102 tasks passed, in 6 runs each, both versions | my own task set of code, logic, facts and instructions | [How exact are the numbers?](#how-exact-are-the-numbers) |
+| 2 | **Fast** | **0.3 s** to the first word, then up to 86 tokens/s | one page of text in 1.6 s, ten pages in 5–6 s | [At a glance](#at-a-glance), [Two people at the same time](#two-people-at-the-same-time) |
+| 3 | **Large context** | **256K** tokens; the hidden number found 7 of 7 times up to 250K | a book of more than 300 pages fits in at once | [Throughput vs context depth](#throughput-vs-context-depth-1k-to-248k) |
+| 4 | **Good German** | **56** of 60 points, graded blind | Qwen4 reached only 38 to 44 in the same test and was ruled out for that reason | [Six alternatives](#six-alternatives-that-did-not-make-it) |
+| 5 | **Uncensored** | **15** of 15 sensitive questions answered (the original: 11, plus 3 evasions, 1 refusal) | the same weights without the built-in refusals; this is the version in daily use | [docs/steuervektor.md](docs/steuervektor.md) |
+| 6 | **Continuously tested and measured, improved by our own build** | **22** Strata releases, each on its release day; strata-xtx reads short texts 1.9 times as fast as the original, medium ones +26 %, long ones +33 % | only what passes every test goes into use | [Strata releases on this card](#strata-releases-on-this-card), [strata-xtx against the standard release](#strata-xtx-against-the-standard-release) |
+
+**The NAS stays a NAS:** while the model writes, files come off the NAS at 1,174 instead of 1,175 MB/s, and a 4K video is converted alongside at least 5 times faster than real time ([The NAS at work while the model writes](#the-nas-at-work-while-the-model-writes)).
+<!-- /zahlen:ziele -->
+
+**Three limits:**
 
 - **Memory is tight:** 3.5 to 6.5 GiB free with the model loaded ([where the memory goes](#how-long-a-long-prompt-takes-and-where-the-memory-goes)).
 - **Waiting with very long prompts and for a second person:** 250,000 tokens take 79 s to the first word, a second person waits 5.5 to 7.1 s in the median, 8 s at most ([Two people at the same time](#two-people-at-the-same-time)).
 - **Dock dropout:** with a model loaded the NAS reboots; mitigated, not solved ([Dock and link](#dock-and-link-what-you-need-to-know), followed by the biggest open risk).
+
+### 1 to 6 make sure that 7 becomes possible
+
+**7 · Day to day: chat, agent and images, almost nothing leaves the house.** This is what everything above is for: laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house.
+
+![Chat, agent and images on one card, and almost nothing leaves the house](bilder/aufbau-en.png)
+
+- **Chat in the browser:** Open WebUI, with accounts, history, files and web search through an own SearXNG.
+- **Agent:** Hermes Agent, in the browser or through a messenger, with tools, schedules and memory (Hindsight).
+- **Messenger:** Signal, end-to-end encrypted; Telegram and Discord work too.
+- **Images:** ComfyUI on the same card; the switch llama-swap swaps the models.
+- **Coding:** OpenCode 2 as a service in the home network.
+- **Workflows:** n8n on a schedule or by webhook, with the same language model.
+- **Your own programs:** an API in the OpenAI format in the home network, no account with a provider.
 
 ## Strata releases on this card
 

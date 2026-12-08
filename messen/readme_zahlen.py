@@ -7,6 +7,7 @@
 Erzeugt werden nur Tabellen, kein Fließtext. Jeder Block steht zwischen <!-- zahlen:NAME --> und <!-- /zahlen:NAME -->:
   vergleich   strata-xtx gegen das unveränderte Release derselben Version
   blick       die Zeilen „Auf einen Blick“
+  ziele       die sechs Ziele im Abschnitt „Was ist Liberbench?“ (seit 08.12.2026, wie der Überblick auf faf.net)
 Quelle ist dieselbe wie für die Diagramme (messen/diagramme.py: XTX_DATEN, XTX_VER, XTX_NAME, TIEFE_XTX). Fehlt ein Wert,
 bricht das Skript ab, statt eine leere Zelle zu schreiben.
 """
@@ -92,7 +93,56 @@ def bloecke(sp):
         T("| Größtes Risiko | ein Dock-Abriss bei geladenem Modell startet das NAS neu (Kernel-Fehler, entschärft) |",
           "| Biggest risk | a dock dropout with a model loaded reboots the NAS (kernel bug, mitigated) |"),
     ])
-    return {"vergleich": vergleich, "blick": blick}
+    ziele = ziele_block(sp, T, w, rep)
+    return {"vergleich": vergleich, "blick": blick, "ziele": ziele}
+
+
+def ziele_block(sp, T, w, rep):
+    """Die Ziele 1 bis 6 als Tabelle, dieselben Quellen wie web/bau.py (haus)."""
+    xtx, rel = w["xtx"], w["rel"]
+    wz = {m: lade(f"wartezeit{'-liber' if m == 'liber' else ''}.json")["faelle"] for m in ("liber", "faber")}
+    wm = lambda m, fall: med([x["erste_anfrage_s"] for x in wz[m][fall]])
+    gespr = statistics.median(x["erste_anfrage_s"] for m in wz for x in wz[m]["kurze_frage"])
+    sp_ = lambda werte, n: z(min(werte), sp, n) if z(min(werte), sp, n) == z(max(werte), sp, n) else f"{z(min(werte), sp, n)}–{z(max(werte), sp, n)}"
+    seite = sp_([wm(m, "eine_seite") for m in wz], 1)
+    zehn = sp_([wm(m, "artikel_10_seiten") for m in wz], 0)
+    nadel = {m: [x["found"] for f in ("needles-32k-128k", "needles-250k") for x in lade(f"{f}-{m}.json")] for m in ("faber", "liber")}
+    n_gef, n_ges = min(sum(v) for v in nadel.values()), max(len(v) for v in nadel.values())
+    q4 = json.load(open(os.path.join(DATEN, "2026-12-04-qwen4-35b-a3b", "speed-and-tasks.json"), encoding="utf-8"))
+    runden = [q4[k]["ergebnis"] for k in ("deutsch_blind", "deutsch_blind_runde2", "deutsch_blind_runde3")]
+    de_fn = sp_([r["flash-next-iq3xxs-cv"]["punkte_von_60"] for r in runden], 0)
+    de_q4 = [v["punkte_von_60"] for r in runden for k, v in r.items() if k.startswith("qwen4")]
+    if rep:
+        P = [r["passed"] for v in rep["runs"].values() for r in v["runs"]]
+        n_wdh = len(next(iter(rep["runs"].values()))["runs"])
+        klug = T(f"**{min(P)}–{max(P)}** von 102 Aufgaben bestanden, in je {n_wdh} Läufen, beide Fassungen", f"**{min(P)}–{max(P)}** of 102 tasks passed, in {n_wdh} runs each, both versions")
+    else:
+        P = [v["passed"] for v in lade("task-set-summary.json")["runs"].values()]
+        klug = T(f"**{min(P)}–{max(P)}** von 102 Aufgaben bestanden", f"**{min(P)}–{max(P)}** of 102 tasks passed")
+    q = lambda k: xtx[k] / rel[k]
+    pz = lambda k: f"+{round((q(k) - 1) * 100)} %"
+    anker = (lambda de, en: en) if sp == "en" else (lambda de, en: de)
+    zeilen = [T("| | Ziel | gemessen | kurz erklärt | ausführlich |", "| | Goal | measured | in short | in detail |"), "|---|---|---|---|---|",
+        T(f"| 1 | **Klug** | {klug} | eigener Aufgabensatz aus Code, Logik, Fakten und Anweisungen | [Wie genau sind die Zahlen?](#wie-genau-sind-die-zahlen) |",
+          f"| 1 | **Smart** | {klug} | my own task set of code, logic, facts and instructions | [How exact are the numbers?](#how-exact-are-the-numbers) |"),
+        T(f"| 2 | **Schnell** | **{z(gespr, sp, 1)} s** bis zum ersten Wort, danach bis {z(xtx['agent'], sp, 0)} Token/s | eine Seite Text in {seite} s, zehn Seiten in {zehn} s | [Auf einen Blick](#auf-einen-blick), [Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig) |",
+          f"| 2 | **Fast** | **{z(gespr, sp, 1)} s** to the first word, then up to {z(xtx['agent'], sp, 0)} tokens/s | one page of text in {seite} s, ten pages in {zehn} s | [At a glance](#at-a-glance), [Two people at the same time](#two-people-at-the-same-time) |"),
+        # 300 Buchseiten sind gemessen rund 211.000 Token (wartezeit-*.json, buch_300_seiten)
+        T(f"| 3 | **Großer Kontext** | **256K** Token; die versteckte Zahl bis 250K {n_gef} von {n_ges} Mal gefunden | ein Buch mit über 300 Seiten passt auf einmal hinein | [Tempo über die Kontexttiefe](#tempo-über-die-kontexttiefe-1k-bis-248k) |",
+          f"| 3 | **Large context** | **256K** tokens; the hidden number found {n_gef} of {n_ges} times up to 250K | a book of more than 300 pages fits in at once | [Throughput vs context depth](#throughput-vs-context-depth-1k-to-248k) |"),
+        T(f"| 4 | **Gutes Deutsch** | **{de_fn}** von 60 Punkten, blind benotet | Qwen4 kam im selben Test nur auf {min(de_q4)} bis {max(de_q4)} und schied deshalb aus | [Sechs Alternativen](#sechs-alternativen-die-es-nicht-geworden-sind) |",
+          f"| 4 | **Good German** | **{de_fn}** of 60 points, graded blind | Qwen4 reached only {min(de_q4)} to {max(de_q4)} in the same test and was ruled out for that reason | [Six alternatives](#six-alternatives-that-did-not-make-it) |"),
+        # 15 heikle Aufgaben: docs/steuervektor.de.md, Tabelle „beantwortet / ausgewichen / abgelehnt“
+        T("| 5 | **Unzensiert** | **15** von 15 heiklen Fragen beantwortet (das Original: 11, dazu 3-mal ausgewichen, 1 abgelehnt) | dieselben Gewichte ohne die eingebauten Ablehnungen; im Alltag läuft diese Fassung | [docs/steuervektor.de.md](docs/steuervektor.de.md) |",
+          "| 5 | **Uncensored** | **15** of 15 sensitive questions answered (the original: 11, plus 3 evasions, 1 refusal) | the same weights without the built-in refusals; this is the version in daily use | [docs/steuervektor.md](docs/steuervektor.md) |"),
+        T(f"| 6 | **Stetig geprüft und gemessen, mit unserem Bau verbessert** | **{len(D.VERSIONEN)}** Strata-Versionen, jede am Erscheinungstag; strata-xtx liest kurze Texte {z(q('4K'), sp, 1)}-mal so schnell ein wie das Original, mittlere {pz('16K')}, lange {pz('32K')} | in Betrieb geht nur, was alle Prüfungen besteht | [Strata-Versionen auf dieser Karte](#strata-versionen-auf-dieser-karte), [strata-xtx gegen das Standard-Release](#strata-xtx-gegen-das-standard-release) |",
+          f"| 6 | **Continuously tested and measured, improved by our own build** | **{len(D.VERSIONEN)}** Strata releases, each on its release day; strata-xtx reads short texts {z(q('4K'), sp, 1)} times as fast as the original, medium ones {pz('16K')}, long ones {pz('32K')} | only what passes every test goes into use | [Strata releases on this card](#strata-releases-on-this-card), [strata-xtx against the standard release](#strata-xtx-against-the-standard-release) |")]
+    nb = json.load(open(D.betriebsdatei(DATEN, "nebenlast.json"), encoding="utf-8"))
+    dl_mit, dl_ohne = nb["download"]["waehrend_schreiben"]["mb_s"], nb["download"]["ohne_modell"]["mb_s"]
+    echt = int(min(nb["transkodieren"]["waehrend_schreiben_bilder_s"]) // 30)        # der Clip hat 30 Bilder/s
+    zeilen += ["", T(f"**Das NAS bleibt ein NAS:** Während das Modell schreibt, kommen Dateien mit {z(dl_mit, sp, 0)} statt {z(dl_ohne, sp, 0)} MB/s vom NAS, und ein 4K-Video wird nebenbei mit mindestens {echt}-facher Echtzeit umgewandelt ([NAS-Betrieb, während das Modell schreibt](#nas-betrieb-während-das-modell-schreibt)).",
+                     f"**The NAS stays a NAS:** while the model writes, files come off the NAS at {z(dl_mit, sp, 0)} instead of {z(dl_ohne, sp, 0)} MB/s, and a 4K video is converted alongside at least {echt} times faster than real time ([The NAS at work while the model writes](#the-nas-at-work-while-the-model-writes)).")]
+    return "\n".join(zeilen)
 
 
 def einsetzen(text, name, inhalt):
