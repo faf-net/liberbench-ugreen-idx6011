@@ -126,15 +126,9 @@ h3{margin:32px 0 12px}
 [id]{scroll-margin-top:72px}
 @media (max-width:760px){[id]{scroll-margin-top:96px}}
 .auftakt .kacheln{grid-template-columns:minmax(0,360px)}
-.zielkopf .pille{margin-right:0;white-space:nowrap}
 .messwert{font:700 22px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--fett);letter-spacing:-.01em;white-space:nowrap}
 .messwert small{font-size:13px;font-weight:400;color:var(--gedaempft);letter-spacing:0;margin-left:4px}
 /* Kopfzeile jedes Ziel-Kapitels: dieselben Kennzahlen wie die Karte */
-.zielkopf{border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:10px 0;margin:0 0 20px}
-.zielkopf .zeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.zielkopf .ziel-was{font:500 11px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gedaempft)}
-.zielkopf .hoch{margin-left:auto;font:13px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace}
-.zielkopf p{font-size:15px;line-height:1.55;color:var(--gedaempft);margin:8px 0 0}
 .gemessen{font:13px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--gedaempft);border-top:1px dashed var(--linie);padding-top:10px;margin-top:24px}
 .gemessen .was{color:var(--fett);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11px;margin-right:6px}
 /* Anhang: kein Ziel,optisch abgesetzt */
@@ -143,7 +137,6 @@ h3{margin:32px 0 12px}
 section.anhang .nr{color:var(--gedaempft)}
 section.anhang h2{font-size:clamp(24px,3vw,32px)}
 @media (max-width:760px){
- .zielkopf .hoch{margin-left:0}
 }
 
 /* ===== Überblick „Was ist Liberbench?“ als Haus (08.12.2026): Leitsatz,fünf Säulen,Prüfung,Alltag ===== */
