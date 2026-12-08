@@ -642,7 +642,7 @@ def seite(sp):
         + f' <a href="{anker("dock-und-anbindung-was-man-wissen-muss", "dock-and-link-what-you-need-to-know")}">Dock and link, the biggest open risk</a> · <a href="{doc("dock")}">Disturbances at the dock</a>'))
     zu()
 
-    A(f'<div class="anhang-kopf" id="technik"><span class="dach">{T("Anhang", "Appendix")}</span><p>{T("Technik und Nachbauen: kein Ziel, sondern wie es gemacht ist.", "Technology and rebuilding: not a goal, but how it is done.")}</p></div>')
+    A(f'<div class="anhang-kopf" id="technik"><span class="dach">{T("Anhang", "Appendix")}</span><p>{T("Technik: kein Ziel, sondern wie es gemacht ist.", "Technology: not a goal, but how it is done.")}</p></div>')
     kapitel("A1", "eigenbau", T("strata-xtx: Strata für eine RX 7900 XTX", "strata-xtx: Strata for an RX 7900 XTX"),
             T(f"Hier läuft kein Strata-Release, sondern ein eigener Bau mit einer kleinen Änderung: Er schaltet auf dieser Karte von selbst ein, was das Einlesen langer Prompts beschleunigt. Seit Strata 0.2.21 holt das Release auf, der Eigenbau liest weiter 1,3- bis 2,0-mal so schnell. In Betrieb ist {D.XTX_NAME}.",
               f"No Strata release runs here but a build of my own with one small change: on this card it turns on by itself what speeds up the reading of long prompts. Since Strata 0.2.21 the release has been catching up; my own build still reads 1.3 to 2.0 times as fast. In use is {D.XTX_NAME}."))
@@ -719,40 +719,6 @@ def seite(sp):
     P(T("<b>Das Gedächtnis antwortet in 2,6 statt 40 Sekunden.</b> Der Agent merkt sich Dinge in einem eigenen Gedächtnis (Hindsight). Bei jeder Abfrage ordnet ein Sortiermodell die Kandidaten, und das brauchte fast die ganze Zeit. Es läuft jetzt als eigener Dienst auf der eingebauten Intel-Grafik der iDX, die neben Video und Fotos noch Luft hat; die Karte im Dock bleibt für das Sprachmodell frei. Arbeitsspeicher wird dabei keiner frei, und fällt der Dienst aus, antwortet das Gedächtnis nicht.",
         "<b>The memory answers in 2.6 instead of 40 seconds.</b> The agent keeps things in a memory of its own (Hindsight). For every query a reranker orders the candidates, and that took almost all of the time. It now runs as a separate service on the iDX's built-in Intel graphics, which still have room besides video and photos; the card in the dock stays free for the language model. No memory is freed by this, and if the service is down the memory does not answer.")
       + f' <a href="{doc("gedaechtnis")}">{T("Messung, Fallen und Compose-Ausschnitt", "Measurement, traps and Compose excerpt")}</a>')
-    zu()
-
-    kapitel("A3", "nachbauen", T("Nachbauen in sechs Schritten", "Rebuild it in six steps"),
-            T("Der Grundaufbau braucht nur das NAS, das Dock und die Karte und läuft ganz im Heimnetz. Wer nur den Chat will, hört nach Schritt 3 auf.",
-              "The basic setup needs only the NAS, the dock and the card, and runs entirely in the home network. If you only want the chat, stop after step 3."))
-    # anker() steht jetzt oben (auch für Kapitel 06)
-    _anker_alt = (lambda de_, en_: f"{GH}{'#' + en_ if en else '/blob/main/README.de.md#' + de_}")
-    stack = f"{GH}/tree/main/konfig/stack"
-    schritte = [
-        (T("Karte einrichten", "Set up the card"), T("UGOS Pro ab 1.21 bringt die Firmware für die Karte mit. In der Systemsteuerung unter „Dedizierte Grafikkarte“ den Modus „NAS“ lassen. Erst das Dock einschalten, dann das NAS: OCuLink wird nur beim Start erkannt.",
-                                                    "UGOS Pro from 1.21 ships the firmware for the card. In the control panel under \"Dedicated graphics card\" leave the mode at \"NAS\". Switch the dock on first, then the NAS: OCuLink is only detected at boot."),
-         anker("was-ich-an-ugos-ändern-musste", "what-i-had-to-change-on-ugos"), T("Stolpersteine unter UGOS", "Pitfalls on UGOS")),
-        (T("Modellserver starten", "Start the model server"), T("Strata lädt das 125B-Modell, llama-swap stellt es als eine Adresse im Heimnetz bereit und entlädt es nach 30 Minuten Leerlauf. Das Entladen ist kein Stromsparen, sondern ein Schutz: Fällt die Karte bei geladenem Modell vom Bus, startet das NAS wegen eines Kernel-Fehlers neu.",
-                                                        "Strata loads the 125B model, llama-swap offers it under one address in the home network and unloads it after 30 minutes idle. Unloading is not about saving power, it is a protection: if the card drops off the bus with a model loaded, a kernel bug restarts the NAS."),
-         anker("starten", "run"), T("Laufkonfigurationen", "Launch configs")),
-        (T("Chat dazu", "Add the chat"), T("Open WebUI im Container, mit einem Konto je Person. Es spricht die Adresse von llama-swap an, mehr ist nicht einzustellen.",
-                                           "Open WebUI in a container, with one account per person. It talks to llama-swap's address, nothing else needs setting."),
-         stack, T("Compose-Datei", "Compose file")),
-        (T("Websuche dazu", "Add web search"), T("SearXNG im selben Stapel. Der Chat sucht darüber im Netz, ohne dass ein Suchkonto oder ein Schlüssel nötig ist. Bei mir fragt SearXNG die Suchmaschinen über ein VPN ab.",
-                                                 "SearXNG in the same stack. The chat searches the web through it, with no search account and no key. In my setup SearXNG queries the search engines through a VPN."),
-         stack, T("Compose-Datei", "Compose file")),
-        (T("Agent dazu", "Add the agent"), T("Hermes Agent mit dem lokalen Modell: Kontext auf 256K stellen, ein Token-Budget für das Nachdenken setzen und die Regeln gegen das Erfinden aus <a href=\"#agent\">Anhang A2</a> in den Systemprompt nehmen.",
-                                             "Hermes Agent with the local model: set the context to 256K, give the reasoning a token budget and put the rules against making things up from <a href=\"#agent\">appendix A2</a> into the system prompt."),
-         doc("agent"), T("Regeln und Prüfer", "Rules and checker")),
-        (T("OpenCode 2 dazu", "Add OpenCode 2"), T("OpenCode 2 als Dienst im Heimnetz (<code>opencode serve</code> mit Passwort) oder auf dem eigenen Rechner, mit llama-swap als Anbieter im OpenAI-Format. Für die Sitzungstitel dasselbe Modell eintragen wie für die Arbeit, sonst lädt die Weiche für jeden Titel um.",
-                                               "OpenCode 2 as a service in the home network (<code>opencode serve</code> with a password) or on your own computer, with llama-swap as a provider in the OpenAI format. Set the same model for session titles as for the work, otherwise the switch reloads for every title."),
-         f"{GH}/tree/main/konfig/opencode", T("Beispielkonfiguration", "Example config")),
-    ]
-    A('<ol class="schritte">' + "".join(f'<li><h3>{e(t_)}</h3><p>{b_}</p><a href="{u}">{e(l_)}</a></li>' for t_, b_, u, l_ in schritte) + "</ol>")
-    P(T("<b>Der Engpass ist der Arbeitsspeicher</b> (<a href=\"#nas\">Kapitel 05</a>, <a href=\"#grenze-ram\">Grenzen</a>). Wer mehr Luft braucht, nimmt ein Modell, das ganz auf die Karte passt.",
-        "<b>The bottleneck is memory</b> (<a href=\"#nas\">chapter 05</a>, <a href=\"#grenze-ram\">limits</a>). If you need more room, pick a model that fits entirely on the card."))
-    P(T("Von unterwegs erreicht man den Aufbau am einfachsten über das VPN des eigenen Routers; ich nutze dafür einen eigenen Zugang mit Anmeldung auf einem kleinen Mietserver. Offen ins Netz gestellt wird nichts, jeder Zugang verlangt eine Anmeldung.",
-        "From outside, the simplest way in is the VPN of your own router; I use my own gateway with login on a small rented server. Nothing is openly exposed to the internet; every way in asks for a login.")
-      + f' <a href="{doc("comfyui")}">{T("Bilder mit ComfyUI", "Images with ComfyUI")}</a> · <a href="{GH}/tree/main/messen">{T("Messskripte und Rohdaten", "Benchmark scripts and raw data")}</a> · <a href="{anker("bauen", "build")}">{T("Strata selbst bauen", "Building Strata yourself")}</a> · <a href="{doc("dock")}">{T("Störungen am Dock", "Disturbances at the dock")}</a>')
     zu()
 
     rumpf = "\n".join(teile)

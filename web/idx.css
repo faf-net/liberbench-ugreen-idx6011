@@ -67,11 +67,6 @@ footer{margin-top:64px;padding-top:24px;padding-bottom:48px;border-top:1px solid
 footer p{max-width:none;margin-bottom:8px}
 @media (max-width:640px){.auftakt{padding-top:40px}section{padding-top:40px}.vorspann{font-size:17px}}
 @media print{.kopf nav,.cursor{display:none}.band,.pille{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.schritte{list-style:none;counter-reset:schritt;display:grid;grid-template-columns:repeat(auto-fit,minmax(296px,1fr));gap:12px;margin:8px 0 24px}
-.schritte li{counter-increment:schritt;background:var(--panel);border:1px solid var(--linie);border-radius:6px;padding:20px;position:relative}
-.schritte li::before{content:counter(schritt);font:700 34px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--bernstein);display:block;margin-bottom:12px}
-.schritte p{font-size:15px;line-height:1.55;margin:8px 0 12px}
-.schritte a{font-size:14px}
 
 .szene,.rahmen{position:relative;border:1px solid var(--linie);border-radius:6px;margin:32px 0 24px;background:#0d0c0b}
 .rahmen{background:var(--panel)}
@@ -109,7 +104,7 @@ footer p{max-width:none}
 p,.vorspann{max-width:none}
 
 h3{margin:32px 0 12px}
-.anwendung h3,.schritte h3{margin:0 0 4px}
+.anwendung h3{margin:0 0 4px}
 .regeln{white-space:pre-wrap}
 
 .kriterien{background:var(--dezent-bernstein);border-left:3px solid var(--bernstein);border-radius:0 6px 6px 0;padding:14px 18px;margin:16px 0}
