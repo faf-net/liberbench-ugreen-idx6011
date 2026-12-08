@@ -214,3 +214,13 @@ a.hs-teil:hover .hs-titel{text-decoration:underline;text-decoration-color:var(--
 .anwendung .raus.im .rk{color:var(--status-salbei)}
 /* Kapitelköpfe: dieselbe Ziffer wie im Überblick (09.12.2026) */
 h2 .kz{font-style:italic;color:var(--bernstein);margin-right:.28em}
+/* Einheitliche Kapitelköpfe (09.12.2026): mehr Luft, klare Trennung, gleiche Form für alle Kapitel */
+main>section:not(.auftakt):not(.hs){margin-top:88px;padding-top:0}
+.kapitelkopf{margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid var(--linie);position:relative}
+.kapitelkopf::after{content:"";position:absolute;left:0;bottom:-2px;width:72px;height:3px;background:var(--bernstein)}
+.kapitelkopf .km{display:block;font:500 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--gedaempft);margin-bottom:6px}
+.kapitelkopf h2{font-size:clamp(32px,4.2vw,48px);line-height:1.08;margin:0;display:flex;align-items:baseline;gap:.3em}
+.kapitelkopf h2 .kz{margin-right:0}
+.kapitelkopf+.vorspann{margin-top:0}
+main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;border-left:3px solid var(--bernstein);line-height:1.25}
+@media (max-width:640px){main>section:not(.auftakt):not(.hs){margin-top:64px}main>section:not(.auftakt):not(.hs) h3{margin-top:32px}}

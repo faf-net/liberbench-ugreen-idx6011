@@ -6,7 +6,7 @@
 > **Die kurze, bebilderte Fassung dieses Berichts: [faf.net/lokale-ki](https://faf.net/lokale-ki/)**
 > Eine Seite mit dem Aufbau, den Diagrammen und den wichtigsten Zahlen. Dieses README ist die ausführliche Fassung mit allen Messungen und Dateien.
 
-**Liberbench** heißt dieses Projekt: `liber`, die unzensierte Fassung im täglichen Einsatz, muss jede Messung bestehen, und der Name verneigt sich vor der Workbench des Amiga. Dazu gehören der eigene Strata-Bau [strata-xtx](https://github.com/faf-net/strata-xtx), die Prüfkette für jedes neue Strata-Release und die veröffentlichten Messungen.
+**Liberbench** heißt dieses Projekt: `liber`, die unzensierte Fassung im täglichen Einsatz, muss jede Messung bestehen. Dazu gehören der eigene Strata-Bau [strata-xtx](https://github.com/faf-net/strata-xtx), die Prüfkette für jedes neue Strata-Release und die veröffentlichten Messungen.
 
 Ein Erfahrungsbericht mit den Dateien, die dafür nötig sind: Wie ich **Qwen3.8-Flash-Next (125B, Mixture of
 Experts)** mit **rund 65 bis 85 Token/s und 256k Kontext** auf einem UGREEN iDX6011 Pro betreibe. Die Radeon RX 7900 XTX
