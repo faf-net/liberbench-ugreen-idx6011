@@ -54,7 +54,7 @@ None in production after the switch-over. Cause still unknown.
 
 ## How firm is one point of the task set
 
-The same evening I ran the task set five times in a row on `0.2.29-xtx3`, each run with a freshly loaded engine, temperature 0, thinking on, at most 8,000 tokens (without the 250K prompts). Plain scored 96 to 98, steered 96 to 97 of 102; between two runs up to three tasks flipped, and only about half of the answers were word for word the same. A difference of one or two points between builds is therefore not a finding. The raw runs are not part of this folder.
+The same evening I ran the task set five times in a row on `0.2.29-xtx3`, each run with a freshly loaded engine, temperature 0, thinking on, at most 8,000 tokens (without the 250K prompts). Plain scored 97 to 98, steered 96 to 98 of 102 (after the correction of task `si-1` on 8 Dec, see `docs/releases.md`); between two runs up to three tasks flipped, and only about half of the answers were word for word the same. A difference of one or two points between builds is therefore not a finding. The raw runs are not part of this folder.
 
 ## Operating measurements after the switch-over
 
