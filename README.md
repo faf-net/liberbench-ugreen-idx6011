@@ -181,6 +181,12 @@ With the uncensored version in daily use (`liber`, with image input) loaded and 
 
 Two bigger quants and four other models or versions ran on the same card from 20 Nov to 5 Dec 2026. None replaces the 125B model as IQ3_XXS, which passes 95 to 98 of 102 tasks. In the quant comparison of 20/21 Nov (Strata 0.2.17) it wrote at about 61 tokens/s; on Strata 0.2.25 long answers come at about 73. Setup, numbers and raw data are in the README of each data folder.
 
+> [!IMPORTANT]
+> **What every alternative is measured against:** a model only qualifies here if its **German is excellent**, it holds **256K of context** and it runs as an **uncensored version**. Speed alone is not enough.
+
+> [!WARNING]
+> **Qwen4-35B-A3B is clearly worse in German than Flash-Next 125B (Qwen3.8).** In a blind comparison of twelve German tasks Flash-Next scored **56 of 60** points, Qwen4 only **38 to 44**, also in the larger quantizations Q4_K_M (43) and Q8_0 (44). Typical were English and wrongly formed words. Qwen4 decodes faster at 84 to 94 tokens/s and passes a similar number of tasks, but fails the first criterion. [Measurement and method](messen/daten/2026-12-04-qwen4-35b-a3b/README.md)
+
 | Candidate | Writing | Why not | Details |
 |---|---:|---|---|
 | Quant UD-IQ4_XS (93.7 GB), part of the experts from the NVMe | 44–46 tokens/s | passes one task fewer (within the run-to-run spread) and leaves only 2.3 GiB of RAM available | [NVMe streaming](messen/daten/2026-11-21-nvme-streaming/README.md) |

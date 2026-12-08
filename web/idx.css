@@ -110,3 +110,17 @@ p,.vorspann{max-width:none}
 h3{margin:32px 0 12px}
 .anwendung h3,.schritte h3{margin:0 0 4px}
 .regeln{white-space:pre-wrap}
+
+.kriterien{background:var(--dezent-bernstein);border-left:3px solid var(--bernstein);border-radius:0 6px 6px 0;padding:14px 18px;margin:16px 0}
+.deutsch-warnung{background:var(--dezent-rose);border-left:3px solid var(--rose);border-radius:0 6px 6px 0;padding:16px 20px;margin:16px 0 24px}
+.deutsch-warnung .titel{font-weight:700;color:var(--fett);margin-bottom:10px}
+.deutsch-warnung .dz{display:grid;grid-template-columns:minmax(140px,260px) 1fr 3ch 11ch;gap:6px 12px;align-items:center;font:13px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;margin:4px 0}
+.deutsch-warnung .spur{height:12px;background:var(--rille);border-radius:3px;overflow:hidden}
+.deutsch-warnung .spur i{display:block;height:100%}
+.deutsch-warnung .gut .spur i{background:var(--salbei)}
+.deutsch-warnung .schlecht .spur i{background:var(--rose)}
+.deutsch-warnung .wert{text-align:right;color:var(--fett);font-weight:700}
+.deutsch-warnung .gut .wort{color:var(--status-salbei)}
+.deutsch-warnung .schlecht .wort{color:var(--status-rose)}
+.deutsch-warnung p:last-child{margin-top:10px;font-size:14px}
+@media (max-width:640px){.deutsch-warnung .dz{grid-template-columns:1fr 3ch 10ch}.deutsch-warnung .dz .name{grid-column:1/-1}}

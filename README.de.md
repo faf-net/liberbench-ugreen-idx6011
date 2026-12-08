@@ -182,6 +182,12 @@ Mit geladener, ruhender unzensierter Fassung im täglichen Einsatz (`liber`, mit
 
 Zwei größere Quants und vier andere Modelle oder Fassungen liefen vom 20.11. bis 05.12.2026 auf derselben Karte. Keine ersetzt das 125B-Modell als IQ3_XXS, das 95 bis 98 von 102 Aufgaben besteht. Im Vergleich der Quants am 20./21.11. (Strata 0.2.17) schrieb es rund 61 Token/s, auf Strata 0.2.25 sind es bei langen Antworten rund 73. Aufbau, Zahlen und Rohdaten stehen im README des jeweiligen Datenordners.
 
+> [!IMPORTANT]
+> **Woran sich jede Alternative messen lassen muss:** Ein Modell kommt hier nur in Frage, wenn es **hervorragend Deutsch** kann, **256K Kontext** hält und als **unzensierte Fassung** läuft. Tempo allein reicht nicht.
+
+> [!WARNING]
+> **Qwen4-35B-A3B ist im Deutschen deutlich schlechter als Flash-Next 125B (Qwen3.8).** Im blinden Vergleich von zwölf Deutsch-Aufgaben bekam Flash-Next **56 von 60** Punkten, Qwen4 nur **38 bis 44**, auch in den größeren Quantisierungen Q4_K_M (43) und Q8_0 (44). Typisch waren englische und falsch gebildete Wörter. Qwen4 schreibt mit 84 bis 94 Token/s schneller und besteht ähnlich viele Aufgaben, scheitert aber am ersten Kriterium. [Messung und Vorgehen](messen/daten/2026-12-04-qwen4-35b-a3b/README.de.md)
+
 | Kandidat | Schreiben | Woran es scheitert | Einzelheiten |
 |---|---:|---|---|
 | Quant UD-IQ4_XS (93,7 GB), Experten teils von der NVMe | 44–46 Token/s | besteht eine Aufgabe weniger (im Rahmen der Streuung) und lässt nur 2,3 GiB RAM frei | [NVMe-Streaming](messen/daten/2026-11-21-nvme-streaming/README.de.md) |
