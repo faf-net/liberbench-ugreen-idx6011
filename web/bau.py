@@ -175,12 +175,20 @@ def seite(sp):
     schreib_sp = (math.floor(round(min(schreib), 1) + 0.5), math.floor(round(max(schreib), 1) + 0.5))   # wie die Tabelle im README: erst auf eine Stelle
     frei = sorted(json.load(open(os.path.join(DATEN, D.XTX_DATEN, f"memory-{m_}.json"), encoding="utf-8"))["ram_available_gib"] for m_ in ("faber", "liber"))
     XV = D.XTX_VER
+    wdh_pfad = os.path.join(DATEN, D.XTX_DATEN, "task-set-repeats.json")
+    wdh = json.load(open(wdh_pfad, encoding="utf-8")) if os.path.exists(wdh_pfad) else None
+    if wdh:
+        wp = [r_["passed"] for v_ in wdh["runs"].values() for r_ in v_["runs"]]
+        spanne, n_wdh = f"{min(wp)}–{max(wp)}", len(next(iter(wdh["runs"].values()))["runs"])
+        tok_w = [r_["completion_tokens"] for v_ in wdh["runs"].values() for r_ in v_["runs"]]
+        lim_w = [r_["at_length_limit"] for v_ in wdh["runs"].values() for r_ in v_["runs"]]
+    n_versionen = len(D.VERSIONEN)
     xtx_repo = "https://github.com/faf-net/strata-xtx"
     zahlen = [
-        (T("bis 86", "up to 86"), T("Token je Sekunde", "tokens per second"), T(f"Schreiben: {z(bx['agent'], sp, 1)} im Agentenlauf, {z(bx['chat'], sp, 1)} im Chat, {z(s['tps'], sp, 1)} bei langen Antworten", f"writing: {z(bx['agent'], sp, 1)} in the agent run, {z(bx['chat'], sp, 1)} in chat, {z(s['tps'], sp, 1)} with long answers"), True),   # 22.11.2026: mit 0.2.19-xtx3 „rund 80“ (Frank)
+        (str(n_versionen), T("Strata-Versionen gemessen", "Strata releases measured"), T("jede seit 0.2.0-beta, seit Dezember automatisch am Tag des Release", "every one since 0.2.0-beta, since December automatically on release day"), True),
+        (T("bis 86", "up to 86"), T("Token je Sekunde", "tokens per second"), T(f"Schreiben: {z(bx['agent'], sp, 1)} im Agentenlauf, {z(bx['chat'], sp, 1)} im Chat, {z(s['tps'], sp, 1)} bei langen Antworten", f"writing: {z(bx['agent'], sp, 1)} in the agent run, {z(bx['chat'], sp, 1)} in chat, {z(s['tps'], sp, 1)} with long answers"), False),   # 22.11.2026: mit 0.2.19-xtx3 „rund 80“ (Frank)
         ("256K", T("Token Kontext", "tokens of context"), T("versteckte Zahl bis 250K in 7 von 7 Fällen gefunden", "hidden number found 7 of 7 times up to 250K"), False),
         (z(s["wh_je_1000_token_gesamt"], sp), T("Wh je 1.000 Token", "Wh per 1,000 tokens"), T("NAS und Dock, am Original", "NAS and dock, original"), False),
-        (z(statistics.median(kalt), sp, 0) + " s", T("Kaltstart", "cold start"), T("leere Karte bis erstes Wort", "empty card to first word"), False),
         (f"{faktor}×", T("schneller als ab Werk", "faster than as shipped"), T("UGREENs eigenes Modell auf der Karte", "UGREEN's own model on the card"), False),
         (z(bx["32K"] / br["32K"], sp, 1) + "×", T("schneller einlesen", "faster prompt reading"), T(f"mein Eigenbau strata-xtx: {z(bx['32K'], sp, 0)} statt {z(br['32K'], sp, 0)} Token/s bei 32K", f"my own build strata-xtx: {z(bx['32K'], sp, 0)} instead of {z(br['32K'], sp, 0)} tokens/s at 32K"), True),
     ]
@@ -274,7 +282,34 @@ def seite(sp):
     ], text=(1,)))
     zu()
 
-    kapitel(2, "nas", T("Das NAS bleibt ein NAS", "The NAS stays a NAS"),
+    kapitel(2, "versionen", T("Jede Strata-Version getestet", "Every Strata release tested"),
+            T(f"{n_versionen} Strata-Versionen seit 0.2.0-beta, alle auf derselben Karte gemessen. Seit dem 03.12.2026 läuft jede neue Version am Tag ihres Erscheinens durch meine Prüfkette, ohne dass ich eingreife, und geht nur bei Grün in Betrieb.",
+              f"{n_versionen} Strata releases since 0.2.0-beta, all measured on the same card. Since 3 Dec 2026 every new release goes through my test chain on the day it comes out, without me stepping in, and goes into use only if everything is green."))
+    A("<ol>" + "".join(f"<li><b>{e(a_)}</b>: {e(b_)}</li>" for a_, b_ in [
+        (T("Pakete", "Packages"), T("Prüfsummen der Release-Pakete", "checksums of the release packages")),
+        (T("Bau", "Build"), T("mein Patch auf dem neuen Quelltext, daraus der Eigenbau strata-xtx", "my patch on the new source, giving the own build strata-xtx")),
+        (T("Gegen den Betrieb", "Against the build in use"), T("Einlesen 4K bis 128K, Schreiben, Bildeingang, Werkzeugaufruf, Steuervektor, beide Fassungen", "reading 4K to 128K, decode, image input, tool call, control vector, both versions")),
+        (T("Aufgabensatz", "Task set"), T("102 Aufgaben aus Code, Fakten, Logik, Anweisungen, Werkzeugen und Sicherheit, beide Fassungen, dazu ein Prompt mit 248.000 Token", "102 tasks of code, facts, logic, instructions, tools and safety, both versions, plus a prompt of 248,000 tokens")),
+        (T("Selbstrettung", "Self-rescue"), T("ein erzwungener Fehler der Engine, der Server muss sich selbst fangen", "a forced engine fault; the server has to catch itself")),
+        (T("Dauerlast", "Continuous load"), T("90 Minuten gemischte Anfragen mit versteckten Zahlen", "90 minutes of mixed requests with hidden numbers")),
+        (T("Vergleichsblock", "Comparison block"), T("vorige und neue Version und der Eigenbau, je fünfmal frisch geladen", "previous and new release and my build, each loaded fresh five times")),
+        (T("Umstellung", "Switch-over"), T("nur bei Grün, danach Abnahme und volle Nachmessung", "only if green, then acceptance test and full re-measurement"))]) + "</ol>")
+    A(bild(D.versionen, sp))
+    P(T("Jede Strata-Version seit 0.2.0-beta ist hier gegen ihre Vorgängerin gemessen, mit identischer Konfiguration; nur 0.2.26 und 0.2.27 haben keinen eigenen Lauf mit strata_bench, weil sie für dieses Modell die Engine von 0.2.25 behalten. Mit abgestimmter Konfiguration wurde bis 0.2.29 keine langsamer; im Paarvergleich der Releases schreibt das Modell seit 0.2.15 mit 65 bis 75 Token je Sekunde. Zwei Versionen lesen deutlich schneller: <b>0.2.14</b> um rund 15 % bei 16K und 32K, <b>0.2.21</b> um 32 % bei 16K und 50 % bei 32K, weil es den RAM-Wächter lockert, hinter dem 0.2.19 seine größeren Prompt-Stücke zurückhielt. 250.000 Token liest das Release seitdem in 102 bis 104 statt 175 Sekunden.",
+        "Every Strata release since 0.2.0-beta was measured here against the one before it, with the identical configuration; only 0.2.26 and 0.2.27 have no strata_bench run of their own, because they keep the engine of 0.2.25 for this model. With a matched configuration none got slower up to 0.2.29; in the paired comparison of the releases the model has written at 65 to 75 tokens per second since 0.2.15. Two releases read clearly faster: <b>0.2.14</b> by about 15 % at 16K and 32K, <b>0.2.21</b> by 32 % at 16K and 50 % at 32K, because it loosens the RAM guard behind which 0.2.19 held back its bigger prompt chunks. Since then the release reads 250,000 tokens in 102 to 104 instead of 175 seconds."))
+    P(T("Die Rauten im Diagramm zeigen meinen Eigenbau, der seit dem 18.11.2026 statt des Release läuft, jeweils in denselben Läufen im Wechsel mit dem Release gemessen. Die hohle rote Raute zeigt, wo mein Patch ohne Anpassung auf 0.2.19 gelandet wäre. <b>0.2.22</b> gibt Anfragen ohne Sampling-Angabe wieder das Sampling der Modellkarte; meine Laufkonfigurationen setzen deshalb Temperatur 0, damit der Agent so antwortet wie vorher.",
+        "The diamonds in the chart show my own build, which has run here instead of the release since 18 Nov 2026, each measured in the same runs alternating with the release. The open red diamond shows where my patch would have landed on 0.2.19 without adjustment. <b>0.2.22</b> gives requests without sampling parameters the sampling of the model card again; my run configs therefore set temperature 0, so the agent answers as before."))
+    A(f"<h3 id=\"genauigkeit\">{T('Wie genau sind die Zahlen?', 'How exact are the numbers?')}</h3>")
+    if wdh:
+        P(T(f"Das Diagramm zeigt Tempo, nicht Qualität, und zwischen zwei Tagen schwanken die Werte stärker als zwischen zwei Versionen. Für die Qualität gilt: Strata antwortet auch bei Temperatur 0 nicht Wort für Wort gleich. Je {n_wdh} Läufe des Aufgabensatzes auf demselben Bau ergaben <b>{spanne} von 102</b>, bei beiden Fassungen, und zwischen zwei Läufen kippen bis zu drei Aufgaben. Ein bis zwei Punkte Unterschied zwischen Versionen sind also kein Befund. Eine neue Version fällt nur durch, wenn sie mehr als einen Punkt darunter liegt und dabei eine sonst stabile Aufgabe kippt. Mitgezählt werden auch die Tokens je Lauf ({z(min(tok_w) / 1000, sp, 0)}.000 bis {z(max(tok_w) / 1000, sp, 0)}.000) und Antworten, die an der Grenze von 8.000 Token enden ({min(lim_w)} bis {max(lim_w)} je Lauf).",
+            f"The chart shows speed, not quality, and values move more between two days than between two releases. For quality: Strata does not answer word for word the same, even at temperature 0. {n_wdh} runs each of the task set on the same build gave <b>{spanne} of 102</b>, for both versions, and up to three tasks flip between two runs. A difference of one or two points between releases is therefore not a finding. A new release fails only if it scores more than one point below that and a task that is otherwise stable flips. Also counted are the tokens per run ({z(min(tok_w) / 1000, sp, 0)},000 to {z(max(tok_w) / 1000, sp, 0)},000) and answers that end at the 8,000-token limit ({min(lim_w)} to {max(lim_w)} per run)."))
+    # Der Absatz zur jüngsten Version: je Release neu schreiben (nur dieser), die Chronik steht in docs/releases
+    P(T(f"<b>0.2.29</b> bringt wie 0.2.26 bis 0.2.28 keine neue Engine für dieses Modell; Release und Eigenbau messen entsprechend wie auf 0.2.25. Meine Release-Kette hat den Eigenbau am 08.12.2026 geprüft und ohne Eingriff umgestellt. In Betrieb ist {D.XTX_NAME}.",
+        f"<b>0.2.29</b>, like 0.2.26 to 0.2.28, brings no new engine for this model; release and own build measure as they did on 0.2.25. My release chain checked my build on 8 Dec 2026 and switched over without me stepping in. In use is {D.XTX_NAME}.")
+      + f' <a href="{doc("releases")}">{T("Jede Version im Einzelnen", "Every release in detail")}</a>')
+    zu()
+
+    kapitel(3, "nas", T("Das NAS bleibt ein NAS", "The NAS stays a NAS"),
             T("Auch bei geladenem Modell läuft alles weiter, wofür die iDX gekauft wurde: Fotos, Video und Dateifreigaben. Die Karte im Dock nimmt ihnen nichts weg, weil sie eine eigene Grafikeinheit haben.",
               "Even with the model loaded, everything the iDX was bought for keeps running: photos, video and file shares. The card in the dock takes nothing away from them, because they have a graphics unit of their own."))
     A(bild(D.parallel, sp))
@@ -287,7 +322,7 @@ def seite(sp):
         f"The price is memory: with the 125B model loaded, {z(r1(frei[0]), sp, 1)} to {z(r1(frei[1]), sp, 1)} GiB of the 62 GiB stay available, depending on the version. That is enough for chat, search and agent, but not for a second large service."))
     zu()
 
-    kapitel(3, "dock", T("Lohnt sich die Karte im Dock?", "Is the card in the dock worth it?"),
+    kapitel(4, "dock", T("Lohnt sich die Karte im Dock?", "Is the card in the dock worth it?"),
             T("UGREEN liefert die iDX mit einer KI-Konsole aus, die ein eigenes Modell auf die eingebaute Arc-iGPU lädt. Dieselbe Datei, drei Wege:",
               "UGREEN ships the iDX with an AI console that loads its own model onto the built-in Arc iGPU. The same file, three paths:"))
     A(bild(D.werksmodell, sp)); A(t_werk)
@@ -301,13 +336,13 @@ def seite(sp):
             "The small model writes almost twice as fast but thinks much longer: 2.7 times as many tokens for the same tasks, and in nine tasks the reasoning budget was used up before an answer came. In return it leaves the RAM of the NAS free. If you mainly want a NAS and chat now and then, the small model on the card serves you well; for an agent and long texts the big one pays off."))
     zu()
 
-    kapitel(4, "modell", T("Ein 125B-Modell auf 24 GB", "A 125B model on 24 GB"),
+    kapitel(5, "modell", T("Ein 125B-Modell auf 24 GB", "A 125B model on 24 GB"),
             T("Qwen3.8-Flash-Next ist ein Mixture-of-Experts-Modell: Je Token rechnen nur wenige Experten. Strata hält die häufig gebrauchten im VRAM und den Rest im schnellen RAM der iDX. Es läuft in drei Fassungen: unzensiert im täglichen Einsatz, das Original für die erste Messung und als Rückfall, eine kleinere Quantisierung nur zum Vergleich.",
               "Qwen3.8-Flash-Next is a Mixture-of-Experts model: only a few experts run per token. Strata keeps the frequently used ones in VRAM and the rest in the iDX's fast RAM. It runs in three versions: uncensored in daily use, the original for the first measurement and as the fallback, and a smaller quantization only for comparison."))
     A(f'<div class="rahmen"><span class="schild">{T("VERDRAHTUNG", "WIRING")}</span><pre class="plan">{verdrahtung(sp)}</pre></div>')
     A(bild(D.tiefe, sp))
-    P(T(f"Das Schreibtempo bleibt von 1K bis 248K Token Kontext bei {schreib_sp[0]} bis {schreib_sp[1]} Token je Sekunde. Ab 16K liest mein Eigenbau {z(ab16[0], sp, 0)} bis {z(ab16[1], sp, 0)} Token je Sekunde, das unveränderte Release bei 16K und 32K {z(br['16K'], sp, 0)} und {z(br['32K'], sp, 0)}, über eine PCIe-Anbindung mit nur vier Lanes (<a href=\"#eigenbau\">Kapitel 5</a>).",
-        f"Decode speed stays at {schreib_sp[0]} to {schreib_sp[1]} tokens per second between 1K and 248K tokens of context. From 16K on my own build reads {z(ab16[0], sp, 0)} to {z(ab16[1], sp, 0)} tokens per second, the unchanged release {z(br['16K'], sp, 0)} and {z(br['32K'], sp, 0)} at 16K and 32K, over a PCIe link with only four lanes (<a href=\"#eigenbau\">chapter 5</a>)."))
+    P(T(f"Das Schreibtempo bleibt von 1K bis 248K Token Kontext bei {schreib_sp[0]} bis {schreib_sp[1]} Token je Sekunde. Ab 16K liest mein Eigenbau {z(ab16[0], sp, 0)} bis {z(ab16[1], sp, 0)} Token je Sekunde, das unveränderte Release bei 16K und 32K {z(br['16K'], sp, 0)} und {z(br['32K'], sp, 0)}, über eine PCIe-Anbindung mit nur vier Lanes (<a href=\"#eigenbau\">Kapitel 6</a>).",
+        f"Decode speed stays at {schreib_sp[0]} to {schreib_sp[1]} tokens per second between 1K and 248K tokens of context. From 16K on my own build reads {z(ab16[0], sp, 0)} to {z(ab16[1], sp, 0)} tokens per second, the unchanged release {z(br['16K'], sp, 0)} and {z(br['32K'], sp, 0)} at 16K and 32K, over a PCIe link with only four lanes (<a href=\"#eigenbau\">chapter 6</a>)."))
     P(T(f"Das Schreibtempo hängt vom Text ab: Der Entwurfskopf (MTP) schlägt mehrere Token auf einmal vor und trifft bei vorhersehbarem Text öfter. In Stratas eigenem Benchmark sind es deshalb {z(bx['agent'], sp, 0)} Token je Sekunde im Agenten- und {z(bx['chat'], sp, 0)} im Chat-Teil, bei langen Antworten {z(s['tps'], sp, 0)} (unzensierte Fassung {z(liber_tps, sp, 0)}).",
         f"Decode speed depends on the text: the draft head (MTP) proposes several tokens at once and is right more often on predictable text. That is why Strata's own benchmark gives {z(bx['agent'], sp, 0)} tokens per second in its agent part and {z(bx['chat'], sp, 0)} in its chat part, while long answers come at {z(s['tps'], sp, 0)} ({z(liber_tps, sp, 0)} with the uncensored version)."))
     A(bild(D.betrieb, sp))
@@ -356,7 +391,7 @@ def seite(sp):
            f" For shared use, pick one model for everyone: if two people alternate between two models, the card reloads every time ({z(zwei['wechsel']['warten_median_s'], sp, 0)} s).") if zwei and "wechsel" in zwei else ""))
     zu()
 
-    kapitel(5, "eigenbau", T("strata-xtx: Strata für eine RX 7900 XTX", "strata-xtx: Strata for an RX 7900 XTX"),
+    kapitel(6, "eigenbau", T("strata-xtx: Strata für eine RX 7900 XTX", "strata-xtx: Strata for an RX 7900 XTX"),
             T(f"Hier läuft kein Strata-Release, sondern ein eigener Bau mit einer kleinen Änderung: Er schaltet auf dieser Karte von selbst ein, was das Einlesen langer Prompts beschleunigt. Seit Strata 0.2.21 holt das Release auf, der Eigenbau liest weiter 1,3- bis 2,0-mal so schnell. In Betrieb ist {D.XTX_NAME}.",
               f"No Strata release runs here but a build of my own with one small change: on this card it turns on by itself what speeds up the reading of long prompts. Since Strata 0.2.21 the release has been catching up; my own build still reads 1.3 to 2.0 times as fast. In use is {D.XTX_NAME}."))
     A('<span id="schalter"></span>')
@@ -370,7 +405,7 @@ def seite(sp):
     vorteile = [(z(bx["32K"] / br["32K"], sp, 1) + "×", T("so schnell einlesen", "as fast at reading"), T(f"{z(bx['32K'], sp, 0)} statt {z(br['32K'], sp, 0)} Token/s bei 32K", f"{z(bx['32K'], sp, 0)} instead of {z(br['32K'], sp, 0)} tokens/s at 32K"), True),
                 (f"{z(dn['250K'][1], sp, 0)} s", T("für 250.000 Token", "for 250,000 tokens"), T(f"das Release braucht {z(dn['250K'][0], sp, 0)} s{nadel_hinweis}", f"the release takes {z(dn['250K'][0], sp, 0)} s{nadel_hinweis}"), True),
                 (z(bwx["agent"], sp), T("Token/s im Agentenlauf", "tokens/s in the agent run"), T(f"das Release schreibt {z(bwr['agent'], sp)}", f"the release writes {z(bwr['agent'], sp)}"), False),
-                (f"{a_pl} · {a_st}", T("von 102 Aufgaben", "of 102 tasks"), T(f"Original · unzensierte Fassung auf {XV}; über alle Fassungen 95–98 und 96–98", f"original · uncensored version on {XV}; across all builds 95–98 and 96–98"), False)]
+                (f"{a_pl} · {a_st}", T("von 102 Aufgaben", "of 102 tasks"), (T(f"Original · unzensierte Fassung auf {XV}; je {n_wdh} Läufe desselben Baus: {spanne}", f"original · uncensored version on {XV}; {spanne} in {n_wdh} runs each of the same build") if wdh else T(f"Original · unzensierte Fassung auf {XV}", f"original · uncensored version on {XV}")), False)]
     A('<div class="kacheln">' + "".join(f'<div class="kachel{" haupt" if h_ else ""}"><div class="wert">{w_}</div><div class="was">{e(a_)}</div><div class="neben">{e(b_)}</div></div>' for w_, a_, b_, h_ in vorteile) + "</div>")
     A(bild(D.eigenbau, sp))
     P(T(f"<b>Stahlblau ist das unveränderte Release, Bernstein mein Eigenbau</b>, beide auf Strata {XV}, im Wechsel gemessen mit Stratas eigenem Benchmark, Karte in der leisen Einstellung. Die Variante mit Steuervektor, mit der mein Agent arbeitet, liest so schnell wie das Original (bei 248K {z(lese['liber'][5], sp, 0)} gegen {z(lese['faber'][5], sp, 0)} Token je Sekunde). Beim Schreiben ist der Eigenbau {z((bwx['chat'] / bwr['chat'] - 1) * 100, sp, 0)} % (Chat) und {z((bwx['agent'] / bwr['agent'] - 1) * 100, sp, 0)} % (Agent) schneller.",
@@ -390,17 +425,6 @@ def seite(sp):
       + f' <a href="{doc("schalter")}">{T("Die Messnacht mit den 28 Schaltern im Einzelnen", "The night of measurements with the 28 switches in detail")}</a> · <a href="{xtx_repo}">{T("Patch und Bauanleitung", "Patch and build instructions")}</a>')
     zu()
 
-    kapitel(6, "versionen", T("Hält es über Versionen?", "Does it hold across releases?"))
-    A(bild(D.versionen, sp))
-    P(T("Jede Strata-Version seit 0.2.0-beta ist hier gegen ihre Vorgängerin gemessen, mit identischer Konfiguration; nur 0.2.26 und 0.2.27 haben keinen eigenen Lauf mit strata_bench, weil sie für dieses Modell die Engine von 0.2.25 behalten. Mit abgestimmter Konfiguration wurde bis 0.2.29 keine langsamer; im Paarvergleich der Releases schreibt das Modell seit 0.2.15 mit 65 bis 75 Token je Sekunde. Zwei Versionen lesen deutlich schneller: <b>0.2.14</b> um rund 15 % bei 16K und 32K, <b>0.2.21</b> um 32 % bei 16K und 50 % bei 32K, weil es den RAM-Wächter lockert, hinter dem 0.2.19 seine größeren Prompt-Stücke zurückhielt. 250.000 Token liest das Release seitdem in 102 bis 104 statt 175 Sekunden.",
-        "Every Strata release since 0.2.0-beta was measured here against the one before it, with the identical configuration; only 0.2.26 and 0.2.27 have no strata_bench run of their own, because they keep the engine of 0.2.25 for this model. With a matched configuration none got slower up to 0.2.29; in the paired comparison of the releases the model has written at 65 to 75 tokens per second since 0.2.15. Two releases read clearly faster: <b>0.2.14</b> by about 15 % at 16K and 32K, <b>0.2.21</b> by 32 % at 16K and 50 % at 32K, because it loosens the RAM guard behind which 0.2.19 held back its bigger prompt chunks. Since then the release reads 250,000 tokens in 102 to 104 instead of 175 seconds."))
-    P(T("Die Rauten im Diagramm zeigen meinen Eigenbau, der seit dem 18.11.2026 statt des Release läuft, jeweils in denselben Läufen im Wechsel mit dem Release gemessen. Die hohle rote Raute zeigt, wo mein Patch ohne Anpassung auf 0.2.19 gelandet wäre. <b>0.2.22</b> gibt Anfragen ohne Sampling-Angabe wieder das Sampling der Modellkarte; meine Laufkonfigurationen setzen deshalb Temperatur 0, damit der Agent so antwortet wie vorher.",
-        "The diamonds in the chart show my own build, which has run here instead of the release since 18 Nov 2026, each measured in the same runs alternating with the release. The open red diamond shows where my patch would have landed on 0.2.19 without adjustment. <b>0.2.22</b> gives requests without sampling parameters the sampling of the model card again; my run configs therefore set temperature 0, so the agent answers as before."))
-    # Der Absatz zur jüngsten Version: je Release neu schreiben (nur dieser), die Chronik steht in docs/releases
-    P(T(f"<b>0.2.29</b> bringt wie 0.2.26 bis 0.2.28 keine neue Engine für dieses Modell; Release und Eigenbau messen entsprechend wie auf 0.2.25. Meine Release-Kette hat den Eigenbau am 08.12.2026 geprüft und ohne Eingriff umgestellt. Neu gemessen habe ich, wie fest ein Punkt im Aufgabensatz ist: In fünf Wiederholungen mit Temperatur 0 kippten zwischen zwei Läufen bis zu drei Aufgaben, und nur etwa die Hälfte der Antworten war wörtlich gleich. Ein oder zwei Punkte Unterschied zwischen Versionen sind also kein Befund. In Betrieb ist {D.XTX_NAME}.",
-        f"<b>0.2.29</b>, like 0.2.26 to 0.2.28, brings no new engine for this model; release and own build measure as they did on 0.2.25. My release chain checked my build on 8 Dec 2026 and switched over without me stepping in. What I measured anew is how firm one point of the task set is: in five repeats at temperature 0 up to three tasks flipped between two runs, and only about half of the answers were word for word the same. A difference of one or two points between releases is therefore not a finding. In use is {D.XTX_NAME}.")
-      + f' <a href="{doc("releases")}">{T("Jede Version im Einzelnen", "Every release in detail")}</a>')
-    zu()
 
     kapitel(7, "agent", T("Damit der Agent nicht erfindet", "Keeping the agent from making things up"),
             T("Ein lokales Modell weiß weniger als eines aus der Cloud und gibt das ungern zu. Der Agent zeigte zwei Schwächen: Er erfand Antworten zu Dingen, die es nicht gibt, und er kündigte Schritte an, für die er kein Werkzeug hat. Beides habe ich erst gemessen und dann gesenkt.",
@@ -512,8 +536,8 @@ def seite(sp):
          f"{GH}/tree/main/konfig/opencode", T("Beispielkonfiguration", "Example config")),
     ]
     A('<ol class="schritte">' + "".join(f'<li><h3>{e(t_)}</h3><p>{b_}</p><a href="{u}">{e(l_)}</a></li>' for t_, b_, u, l_ in schritte) + "</ol>")
-    P(T("<b>Der Engpass ist der Arbeitsspeicher</b> (<a href=\"#nas\">Kapitel 2</a>). Wer mehr Luft braucht, nimmt ein Modell, das ganz auf die Karte passt.",
-        "<b>The bottleneck is memory</b> (<a href=\"#nas\">chapter 2</a>). If you need more room, pick a model that fits entirely on the card."))
+    P(T("<b>Der Engpass ist der Arbeitsspeicher</b> (<a href=\"#nas\">Kapitel 3</a>). Wer mehr Luft braucht, nimmt ein Modell, das ganz auf die Karte passt.",
+        "<b>The bottleneck is memory</b> (<a href=\"#nas\">chapter 3</a>). If you need more room, pick a model that fits entirely on the card."))
     P(T("Von unterwegs erreicht man den Aufbau am einfachsten über das VPN des eigenen Routers; ich nutze dafür einen eigenen Zugang mit Anmeldung auf einem kleinen Mietserver. Offen ins Netz gestellt wird nichts, jeder Zugang verlangt eine Anmeldung.",
         "From outside, the simplest way in is the VPN of your own router; I use my own gateway with login on a small rented server. Nothing is openly exposed to the internet; every way in asks for a login.")
       + f' <a href="{doc("comfyui")}">{T("Bilder mit ComfyUI", "Images with ComfyUI")}</a> · <a href="{GH}/tree/main/messen">{T("Messskripte und Rohdaten", "Benchmark scripts and raw data")}</a> · <a href="{anker("bauen", "build")}">{T("Strata selbst bauen", "Building Strata yourself")}</a> · <a href="{doc("dock")}">{T("Störungen am Dock", "Disturbances at the dock")}</a>')
@@ -535,7 +559,7 @@ def seite(sp):
                      "isPartOf": {"@type": "WebSite", "name": "faf.net", "url": "https://faf.net/"}, "license": "https://opensource.org/license/mit",
                      "about": ["UGREEN iDX6011 Pro", "Radeon RX 7900 XTX", "eGPU", "OCuLink", "llama.cpp", T("lokales Sprachmodell", "local language model")],
                      "sameAs": GH}, ensure_ascii=False).replace("</", "<\\/")
-    nav = [("anlage", T("Aufbau", "Setup")), ("nas", "NAS"), ("dock", T("Dock", "Dock")), ("modell", T("Modell", "Model")), ("eigenbau", T("Eigenbau", "Own build")), ("versionen", T("Versionen", "Releases")), ("agent", "Agent"), ("vektor", T("Unzensiert", "Uncensored")),
+    nav = [("anlage", T("Aufbau", "Setup")), ("versionen", T("Versionen", "Releases")), ("nas", "NAS"), ("dock", T("Dock", "Dock")), ("modell", T("Modell", "Model")), ("eigenbau", T("Eigenbau", "Own build")), ("agent", "Agent"), ("vektor", T("Unzensiert", "Uncensored")),
            ("strom", T("Strom", "Power")), ("nachbauen", T("Nachbauen", "Rebuild"))]
     return f'''<!DOCTYPE html>
 <html lang="{sp}">

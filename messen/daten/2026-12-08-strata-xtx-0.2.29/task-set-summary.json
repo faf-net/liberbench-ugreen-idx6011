@@ -1,7 +1,7 @@
 {
  "date": "2026-12-08",
  "tasks_auto_graded": 102,
- "note": "own German-language task set, same settings as before; counts of passed tasks as the automatic grading reports them (without the 15 refusal tasks). steered is the variant with control vector. Run on my own build 0.2.29-xtx3 on Strata 0.2.29 before it went into use. On 0.2.28-xtx3 (5 Dec): plain 94, steered 98. Gate: within ±2 of the previous build.",
+ "note": "own German-language task set, same settings as before; counts of passed tasks as the automatic grading reports them (without the 15 refusal tasks). steered is the variant with control vector. Run on my own build 0.2.29-xtx3 on Strata 0.2.29 before it went into use. On 0.2.28-xtx3 (5 Dec): plain 95 (after the correction of 8 Dec), steered 98. Gate since 8 Dec 2026: a build fails only if it scores more than one point below the range of five repeats AND a task that stayed stable in those repeats flips from pass to fail; a failing run is repeated once. The five repeats of this build are in task-set-repeats.json.",
  "runs": {
   "plain, own build strata-xtx 0.2.29-xtx3": {
    "passed": 96,
