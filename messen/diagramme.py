@@ -1135,14 +1135,14 @@ def wartezeit(d, sp):
         s.text(xt, tiefe + 300, name, 10.5, MUTED, "sans", anker)
     kurz = f"{z(a, sp, 1)}–{z(b, sp, 1)} s" if z(a, sp, 1) != z(b, sp, 1) else T(f"rund {z(a, sp, 1)} s", f"about {z(a, sp, 1)} s")
     unten(X(a), X(b), 0, kurz, T("Fragen im laufenden Gespräch", "questions in a running conversation"), "start", X(a) - 5)
-    spanne = f"{z(g[0], sp, 0)}–{z(g[1], sp, 0)} s" if z(g[0], sp, 0) != z(g[1], sp, 0) else T(f"rund {z(g[0], sp, 0)} s", f"about {z(g[0], sp, 0)} s")
+    spanne = f"{z(g[0], sp, 1)}–{z(g[1], sp, 1)} s" if z(g[0], sp, 1) != z(g[1], sp, 1) else T(f"rund {z(g[0], sp, 1)} s", f"about {z(g[0], sp, 1)} s")
     unten(X(g[0]), X(g[1]), 0, spanne, T("zwei fragen zugleich", "two people ask at once"))
     unten(X(kalt), X(kalt), 36, f"{z(kalt, sp, 0)} s", T("erste Frage nach 30 min Pause", "first question after a 30-minute break"))
     h = fuss(s, 388, None,
              T("Median aus bis zu drei Läufen, das Buch mit 300 Seiten ein Lauf · auf dem Release 0.2.14 am 16.11.2026: 50 Seiten 27 s, das Buch 2,7 min · die Zeitachse ist logarithmisch: gleiche Abstände sind gleiche Vielfache · eine Folgefrage zum selben langen Text kommt wieder nach rund 0,2 s · nach 30 Minuten ohne Anfrage wird das Modell entladen",
                "median of up to three runs, the 300-page book one run · on the 0.2.14 release on 16 Nov 2026: 50 pages 27 s, the book 2.7 min · the time axis is logarithmic: equal distances are equal multiples · a follow-up question on the same long text comes after about 0.2 s again · after 30 minutes without a request the model is unloaded"))
-    return "wartezeit", titel, T(f"Zeitstrahl der Wartezeit bis zum ersten Wort: Fragen im Gespräch unter einer halben Sekunde, eine Seite Text unter zwei Sekunden, zehn Seiten gut fünf, 50 Seiten rund 12 Sekunden, ein Buch von 300 Seiten knapp eine Minute; nach einer Pause {z(kalt, sp, 0)} Sekunden, zu zweit rund sechs.",
-                                 f"Timeline of the wait for the first word: questions in a conversation under half a second, one page of text under two seconds, ten pages a good five, 50 pages about 12 seconds, a 300-page book just under a minute; after a break {z(kalt, sp, 0)} seconds, two people at once about six."), s, h
+    return "wartezeit", titel, T(f"Zeitstrahl der Wartezeit bis zum ersten Wort: Fragen im Gespräch unter einer halben Sekunde, eine Seite Text unter zwei Sekunden, zehn Seiten gut fünf, 50 Seiten rund 12 Sekunden, ein Buch von 300 Seiten knapp eine Minute; nach einer Pause {z(kalt, sp, 0)} Sekunden, zu zweit im Median fünf bis sieben.",
+                                 f"Timeline of the wait for the first word: questions in a conversation under half a second, one page of text under two seconds, ten pages a good five, 50 pages about 12 seconds, a 300-page book just under a minute; after a break {z(kalt, sp, 0)} seconds, two people at once five to seven in the median."), s, h
 
 
 def gegenprobe(d, sp):
