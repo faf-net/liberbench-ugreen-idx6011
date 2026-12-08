@@ -2,6 +2,9 @@
 
 [English](README.md) · **Deutsch**
 
+> [!WARNING]
+> **Fazit: Qwen4-35B-A3B ist im Deutschen deutlich schlechter als Flash-Next 125B (Qwen3.8).** Blind benotet bekam Flash-Next 56 von 60 Punkten, Qwen4 38 bis 44, auch als Q4_K_M und Q8_0. Qwen4 schreibt schneller, scheidet aber aus, weil hervorragendes Deutsch eines der drei Kriterien für jedes Modell hier ist (dazu 256K Kontext und eine unzensierte Fassung).
+
 Stand 05.12.2026. RX 7900 XTX im Dock eines NAS mit 62 GB RAM, NAS-Dienste laufen, mein Agent geparkt. Alle Teilnehmer mit 262.144 Token Kontext und K/V in 8 Bit; darunter messe ich nicht mehr, weil ein kleinerer Kontext für meinen Betrieb ausscheidet.
 
 - **Flash-Next 125B IQ3_XXS, unzensiert (Steuervektor)**: mein Arbeitsmodell, strata-xtx 0.2.25-xtx3 auf Strata 0.2.25.

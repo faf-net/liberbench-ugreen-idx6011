@@ -2,6 +2,9 @@
 
 **English** · [Deutsch](README.de.md)
 
+> [!WARNING]
+> **Conclusion: Qwen4-35B-A3B is clearly worse in German than Flash-Next 125B (Qwen3.8).** Graded blind, Flash-Next scored 56 of 60 points, Qwen4 38 to 44, also as Q4_K_M and Q8_0. Qwen4 decodes faster but is ruled out, because excellent German is one of the three criteria for every model here (with 256K context and an uncensored version).
+
 As of 5 Dec 2026. RX 7900 XTX in the dock of a NAS with 62 GB of RAM, NAS services running, my agent parked. All run with 262,144 tokens of context and K/V in 8 bits; I no longer measure below that, because a smaller context is ruled out for my use.
 
 - **Flash-Next 125B IQ3_XXS, uncensored (control vector)**: my working model, strata-xtx 0.2.25-xtx3 on Strata 0.2.25.
