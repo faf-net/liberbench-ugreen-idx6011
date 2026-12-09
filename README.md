@@ -51,9 +51,9 @@ A language model with 125 billion parameters runs on a graphics card attached to
 - **Waiting with very long prompts and for a second person:** 250,000 tokens take 79 s to the first word, a second person waits 5.5 to 7.1 s in the median, 8 s at most ([Two people at the same time](#two-people-at-the-same-time)).
 - **Dock dropout:** with a model loaded the NAS reboots; mitigated, not solved ([Dock and link](#dock-and-link-what-you-need-to-know), followed by the biggest open risk).
 
-### 1 to 6 make sure that 7 becomes possible
+### 1 to 6 ensure and enable:
 
-**7 · Day to day: chat, agent and images, nothing leaves the house unencrypted.** This is what everything above is for: laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house.
+**Day to day: chat, agent and images, nothing leaves the house unencrypted.** This is what everything above is for: laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house.
 
 ![Chat, agent and images on one card, and nothing leaves the house unencrypted](bilder/aufbau-en.png)
 

@@ -52,9 +52,9 @@ Ein Sprachmodell mit 125 Milliarden Parametern läuft auf einer außen angeschlo
 - **Warten bei sehr langen Prompts und zu zweit:** 250.000 Token brauchen 79 s bis zum ersten Wort, eine zweite Person wartet im Median 5,5 bis 7,1 s, höchstens 8 s ([Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig)).
 - **Dock-Abriss:** Bei geladenem Modell startet das NAS neu; entschärft, nicht gelöst ([das größte offene Risiko](#das-größte-offene-risiko-ein-dock-abriss-startet-das-nas-neu)).
 
-### 1 bis 6 stellen sicher, dass 7 möglich wird
+### 1 bis 6 stellen sicher und ermöglichen:
 
-**7 · Im Alltag: Chat, Agent und Bilder, nichts verlässt unverschlüsselt das Haus.** Das ist der Zweck von allem darüber: Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus.
+**Im Alltag: Chat, Agent und Bilder, nichts verlässt unverschlüsselt das Haus.** Das ist der Zweck von allem darüber: Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus.
 
 ![Chat, Agent und Bilder auf einer Karte, und nichts verlässt unverschlüsselt das Haus](bilder/aufbau-de.png)
 
