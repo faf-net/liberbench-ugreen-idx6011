@@ -33,7 +33,7 @@ A language model with 125 billion parameters runs on a graphics card attached to
 | | Goal | measured | in short | in detail |
 |---|---|---|---|---|
 | 1 | **Smart** | **96–98** of 102 tasks passed, in 6 runs each, both versions | my own task set of code, logic, facts and instructions | [How exact are the numbers?](#how-exact-are-the-numbers) |
-| 2 | **Fast** | **0.3 s** to the first word, then up to 86 tokens/s | one page of text in 1.6 s, ten pages in 5–6 s | [At a glance](#at-a-glance), [Two people at the same time](#two-people-at-the-same-time) |
+| 2 | **Fast** | **0.3 s** to the first word, then up to **86 tokens/s** | one page of text in 1.6 s, ten pages in 5–6 s | [At a glance](#at-a-glance), [Two people at the same time](#two-people-at-the-same-time) |
 | 3 | **Large context** | **256K** tokens; the hidden number found 7 of 7 times up to 250K | a book of more than 300 pages fits in at once | [Throughput vs context depth](#throughput-vs-context-depth-1k-to-248k) |
 | 4 | **Good German** | **56** of 60 points, graded blind | Qwen4 reached only 38 to 44 in the same test and was ruled out for that reason | [Six alternatives](#six-alternatives-that-did-not-make-it) |
 | 5 | **Uncensored** | **15** of 15 sensitive questions answered (the original: 11, plus 3 evasions, 1 refusal) | the same weights without the built-in refusals; this is the version in daily use | [docs/steuervektor.md](docs/steuervektor.md) |

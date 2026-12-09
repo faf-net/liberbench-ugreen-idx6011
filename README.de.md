@@ -33,7 +33,7 @@ Ein Sprachmodell mit 125 Milliarden Parametern läuft auf einer außen angeschlo
 | | Ziel | gemessen | kurz erklärt | ausführlich |
 |---|---|---|---|---|
 | 1 | **Klug** | **96–98** von 102 Aufgaben bestanden, in je 6 Läufen, beide Fassungen | eigener Aufgabensatz aus Code, Logik, Fakten und Anweisungen | [Wie genau sind die Zahlen?](#wie-genau-sind-die-zahlen) |
-| 2 | **Schnell** | **0,3 s** bis zum ersten Wort, danach bis 86 Token/s | eine Seite Text in 1,6 s, zehn Seiten in 5–6 s | [Auf einen Blick](#auf-einen-blick), [Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig) |
+| 2 | **Schnell** | **0,3 s** bis zum ersten Wort, danach bis **86 Token/s** | eine Seite Text in 1,6 s, zehn Seiten in 5–6 s | [Auf einen Blick](#auf-einen-blick), [Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig) |
 | 3 | **Großer Kontext** | **256K** Token; die versteckte Zahl bis 250K 7 von 7 Mal gefunden | ein Buch mit über 300 Seiten passt auf einmal hinein | [Tempo über die Kontexttiefe](#tempo-über-die-kontexttiefe-1k-bis-248k) |
 | 4 | **Gutes Deutsch** | **56** von 60 Punkten, blind benotet | Qwen4 kam im selben Test nur auf 38 bis 44 und schied deshalb aus | [Sechs Alternativen](#sechs-alternativen-die-es-nicht-geworden-sind) |
 | 5 | **Unzensiert** | **15** von 15 heiklen Fragen beantwortet (das Original: 11, dazu 3-mal ausgewichen, 1 abgelehnt) | dieselben Gewichte ohne die eingebauten Ablehnungen; im Alltag läuft diese Fassung | [docs/steuervektor.de.md](docs/steuervektor.de.md) |
