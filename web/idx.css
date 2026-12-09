@@ -224,3 +224,4 @@ main>section:not(.auftakt):not(.hs){margin-top:88px;padding-top:0}
 .kapitelkopf+.vorspann{margin-top:0}
 main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;border-left:3px solid var(--bernstein);line-height:1.25}
 @media (max-width:640px){main>section:not(.auftakt):not(.hs){margin-top:64px}main>section:not(.auftakt):not(.hs) h3{margin-top:32px}}
+.vorspann .bs{color:var(--status-bernstein)}
