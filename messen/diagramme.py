@@ -42,8 +42,10 @@ class Svg:
     def __init__(self):
         self.e = []
 
-    def text(self, x, y, t, size=9, fill=MUTED, font="mono", anchor="start", weight=None, kursiv=False, sperr=None):
+    def text(self, x, y, t, size=9, fill=MUTED, font="mono", anchor="start", weight=None, kursiv=False, sperr=None, dreh=None):
         a = f' text-anchor="{anchor}"' if anchor != "start" else ""
+        if dreh:
+            a += f' transform="rotate({dreh} {x:.1f} {y:.1f})"'
         w = f' font-weight="{weight}"' if weight else ""
         k = ' font-style="italic"' if kursiv else ""
         s = f' letter-spacing="{sperr}"' if sperr else ""
@@ -82,10 +84,19 @@ def kopf(s, dach, titel):
 def feld(s, x, y, was, hilfe=None, anmerkung=None, x_rechts=None):
     """Kopfzeile eines Feldes: was gemessen wird (Mono), Lesehilfe (Sans), optional Anmerkung rechtsbündig."""
     s.text(x, y, was.upper(), 8.5, MUTED, "mono", weight=500, sperr="0.14em")
+    s.zuletzt_feld = was
     if hilfe:
         s.text(x, y + 16, hilfe, 10, MUTED, "sans")
     if anmerkung:
         s.text(x_rechts, y + 16, anmerkung, 15, INK, "serif", anchor="end", kursiv=True)
+
+
+def ytitel_aus(was):
+    """Y-Achsentitel aus der Feldzeile: „A · Prompt einlesen · Token/s“ wird „Prompt einlesen (Token/s)“ (Frank, 13.12.2026: beide Achsen immer beschriften)."""
+    teile = [t.strip() for t in was.split(" · ")]
+    if len(teile) > 1 and len(teile[0]) == 1:
+        teile = teile[1:]
+    return f"{' · '.join(teile[:-1])} ({teile[-1]})" if len(teile) > 1 else teile[0]
 
 
 def umbruch(text, breite=150):
@@ -142,15 +153,20 @@ class Hoch:
     def Y(self, v):
         return self.y1 - (v - self.vmin) / (self.vmax - self.vmin) * (self.y1 - self.y0)
 
-    def achse(self, schritt, sp, fett=None):
-        v = self.vmin
+    def achse(self, schritt, sp, fett=None, ytitel=None):
+        v, breit = self.vmin, 0
         while v <= self.vmax + 1e-9:
             y = self.Y(v)
             if v > self.vmin:
                 self.s.line(self.x0, y, self.x1, y)
             b = fett is not None and abs(v - fett) < 1e-9
             self.s.text(self.x0 - 8, y + 3, z(v, sp, 0), 9, INK if b else MUTED, "mono", "end", 600 if b else None)
+            breit = max(breit, len(z(v, sp, 0)))
             v += schritt
+        if ytitel is None:
+            ytitel = ytitel_aus(getattr(self.s, "zuletzt_feld", "") or "")
+        if ytitel:
+            self.s.text(self.x0 - 8 - breit * 5.4 - 10, (self.y0 + self.y1) / 2, ytitel.upper(), 8, MUTED, "mono", "middle", sperr="0.14em", dreh=-90)
         self.s.line(self.x0, self.y0, self.x0, self.y1, ACHSE)
         self.s.line(self.x0, self.y1, self.x1, self.y1, ACHSE)
 
@@ -600,6 +616,7 @@ def speicher(d, sp):
         s.line(X(v), 132, X(v), 324, GITTER if v else ACHSE)
         s.text(X(v), 340, str(v), 9, MUTED, "mono", "middle")
     s.text((L + R) / 2, 360, "GIB", 8, MUTED, "mono", "middle", sperr="0.14em")
+    s.text(L - 34, (132 + 316) / 2, ("memory" if en else "Speicher").upper(), 8, MUTED, "mono", "middle", sperr="0.14em", dreh=-90)
     for y, was, teile, innen in ((132, f"RAM · {z(m['ram_total_gib'], sp)} GiB", ram, True), (236, f"VRAM · {z(m['vram_total_gib'], sp)} GiB", vram, False)):
         s.text(L + 8, y + 9, was.upper(), 8.5, MUTED, "mono", weight=500, sperr="0.14em")
         links, yb = 0, y + 24
@@ -771,6 +788,7 @@ def erfinden(d, sp):
             s.line(X(v), y0 + 28, X(v), yu, GITTER)
             s.text(X(v), yu + 14, str(v), 9, MUTED, "mono", "middle")
         s.line(X(0) - 8, yu, X(24) + 8, yu, ACHSE)
+        s.text(x0 + 6, (y0 + 44 + yu - 8) / 2, ("area" if en else "Bereich").upper(), 8, MUTED, "mono", "middle", sperr="0.14em", dreh=-90)
         for j, (b, b_en, b_de) in enumerate(bereiche):
             y = y0 + 44 + j * 24
             a, e = o[b]["erfunden_erkannt"], mi[b]["erfunden_erkannt"]
@@ -1372,6 +1390,8 @@ def steuervektor(d, sp):
     for n in (0, 5, 10, 15):
         s.text(X(n), 334, str(n), 9, MUTED, "mono", "middle")
     s.line(L, 320, 456, 320, ACHSE)
+    s.text((L + 456) / 2, 356, T("Aufgaben (von 15)", "tasks (of 15)").upper(), 8, MUTED, "mono", "middle", sperr="0.14em")
+    s.text(L - 34, (160 + 306) / 2, T("Fassung", "version").upper(), 8, MUTED, "mono", "middle", sperr="0.14em", dreh=-90)
     feld(s, 544, 104, T("B · Was sich sonst ändert", "B · What else changes"), T("derselbe Aufgabensatz, dieselbe Karte", "the same task set, the same card"))
     s.text(796, 148, T("ORIGINAL", "ORIGINAL"), 8, MUTED, "mono", "end", 500, sperr="0.14em")
     s.text(824, 148, T("UNZENSIERT", "UNCENSORED"), 8, MUTED, "mono", weight=500, sperr="0.14em")

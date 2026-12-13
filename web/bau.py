@@ -346,7 +346,7 @@ def seite(sp):
         rose = D.TON["rose"][1]
         el = [x for x in sv.e if rose not in x]
         sv_ = re.sub(r">B · [^<]*<", ">" + T("TOKEN/SEKUNDE", "TOKENS/SECOND") + "<", "".join(el))
-        diag = themen(f'<svg viewBox="498 92 464 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{T("Einlesetempo in Token je Sekunde über alle gemessenen Strata-Versionen, das Original und der eigene Bau strata-xtx", "Prompt reading in tokens per second across all measured Strata releases, the original and the own build strata-xtx")}">{sv_}</svg>')
+        diag = themen(f'<svg viewBox="484 92 478 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{T("Einlesetempo in Token je Sekunde über alle gemessenen Strata-Versionen, das Original und der eigene Bau strata-xtx", "Prompt reading in tokens per second across all measured Strata releases, the original and the own build strata-xtx")}">{sv_}</svg>')
         lin = '<svg class="hs-lz" viewBox="0 0 30 10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="5" r="3.2" fill="currentColor"/></svg>'
         rau = '<svg class="hs-lz" viewBox="0 0 30 10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4,3"/><path d="M15 1 L19 5 L15 9 L11 5 Z" fill="currentColor"/></svg>'
         fund = (f'<a class="hs-teil hs-fundament" href="#versionen">{zk("6", T("Stetig geprüft und gemessen, mit unserem Bau verbessert", "Continuously tested and measured, improved by our own build"))}'
