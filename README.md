@@ -50,7 +50,7 @@ A language model with 125 billion parameters runs on a graphics card attached to
 
 ### 1 to 6 ensure and enable:
 
-**Day to day: chat, agent and images, nothing leaves the house unencrypted.** This is what everything above is for: laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house.
+**Day to day: chat, agent and images, nothing leaves the house unencrypted.** This is what everything above is for: laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house. The document archive asks the same model too.
 
 ![Chat, agent and images on one card, and nothing leaves the house unencrypted](bilder/aufbau-en.png)
 
@@ -411,7 +411,7 @@ I test every new Strata release unchanged first, then build my own build on it, 
 
 ## Result: Day to day
 
-What goals 1 to 6 make possible: chat, agent and images on one card, all communication encrypted.
+What goals 1 to 6 make possible: chat, agent, images and a document archive on one card, all communication encrypted.
 
 ### Running an agent (Hermes) on top
 
@@ -443,6 +443,10 @@ Since 23 Oct the XTX also makes pictures. ComfyUI runs as one more model in llam
 ![Seconds per picture for four models](bilder/bildmodelle-en.png)
 
 Models, seconds per picture, what I learned on gfx1100 and the image backend for the agent: [docs/comfyui.md](docs/comfyui.md).
+
+### Documents: Paperless-ngx asks the same model
+
+Since 12 Dec 2026 Paperless-ngx runs in the home network as the archive for PDFs from the scanner and from mail: it recognises the text, sorts by sender and type and makes everything searchable. For suggested titles and assignments and for questions about your own documents it asks Flash-Next through llama-swap; one suggestion takes one to two minutes. Documents and text stay in the house.
 
 ## Limits
 

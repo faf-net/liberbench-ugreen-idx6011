@@ -50,7 +50,7 @@ Ein Sprachmodell mit 125 Milliarden Parametern läuft auf einer außen angeschlo
 
 ### 1 bis 6 stellen sicher und ermöglichen:
 
-**Im Alltag: Chat, Agent und Bilder, nichts verlässt unverschlüsselt das Haus.** Das ist der Zweck von allem darüber: Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus.
+**Im Alltag: Chat, Agent und Bilder, nichts verlässt unverschlüsselt das Haus.** Das ist der Zweck von allem darüber: Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus. Auch das Dokumentenarchiv fragt dasselbe Modell.
 
 ![Chat, Agent und Bilder auf einer Karte, und nichts verlässt unverschlüsselt das Haus](bilder/aufbau-de.png)
 
@@ -411,7 +411,7 @@ Jedes neue Strata-Release prüfe ich zuerst unverändert, baue dann den Eigenbau
 
 ## Ergebnis: Im Alltag
 
-Was die Ziele 1 bis 6 ermöglichen: Chat, Agent und Bilder auf einer Karte, jede Kommunikation verschlüsselt.
+Was die Ziele 1 bis 6 ermöglichen: Chat, Agent, Bilder und ein Dokumentenarchiv auf einer Karte, jede Kommunikation verschlüsselt.
 
 ### Ein Agent (Hermes) obendrauf
 
@@ -443,6 +443,10 @@ Seit dem 23.10. macht die XTX auch Bilder. ComfyUI läuft als weiteres Modell in
 ![Sekunden je Bild für vier Modelle](bilder/bildmodelle-de.png)
 
 Modelle, Sekunden je Bild, was ich auf gfx1100 gelernt habe, und der Bild-Anbieter für den Agenten: [docs/comfyui.de.md](docs/comfyui.de.md).
+
+### Dokumente: Paperless-ngx fragt dasselbe Modell
+
+Seit dem 12.12.2026 läuft im Heimnetz Paperless-ngx als Archiv für PDFs aus Scanner und Post: Es erkennt den Text, ordnet nach Absender und Art und macht alles durchsuchbar. Für Vorschläge zu Titel und Zuordnung und für Fragen an die eigenen Dokumente fragt es Flash-Next über llama-swap, ein Vorschlag braucht ein bis zwei Minuten. Dokumente und Text bleiben im Haus.
 
 ## Grenzen
 
