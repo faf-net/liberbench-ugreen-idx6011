@@ -143,6 +143,30 @@ def stand():
 def seite(sp):
     en = sp == "en"
     T = (lambda de, en_: en_ if en else de)
+    sb_zeilen = [(T("modell", "model"), T("„Qwen3.8-Flash-Next“, 125 Milliarden Parameter, prinzipiell jederzeit austauschbar", "“Qwen3.8-Flash-Next”, 125 billion parameters, can in principle be swapped at any time")),
+                 ("system", T("„UGREEN iDX6011 Pro“ NAS", "“UGREEN iDX6011 Pro” NAS")),
+                 (T("grafikkarte", "graphics card"), T("„Radeon RX 7900 XTX“ im externen Dock", "“Radeon RX 7900 XTX” in an external dock"))]
+    ziele = [
+        (T("Wie Cloud-Modelle", "Like cloud models"), [
+            ("klug", T("Klug", "Smart"), T("Für die gestellten Aufgaben liefert es die gleiche Qualität wie Cloud-Modelle.", "For the tasks it is given, it delivers the same quality as cloud models.")),
+            ("tempo", T("Schnell", "Fast"), T("Es antwortet so schnell, dass es sich wie bei einem Cloud-Modell anfühlt.", "It answers so fast that it feels like a cloud model.")),
+            ("kontext", T("Großer Kontext", "Large context"), T("Mindestens 256.000 Token auf einmal, damit auch lange Dokumente und Unterhaltungen wie bei Cloud-Modellen vollständig hineinpassen.", "At least 256,000 tokens at once, so that long documents and conversations fit in completely, as with cloud models.")),
+            ("deutsch", T("Gutes Deutsch", "Good German"), T("Es antwortet in sehr gutem Deutsch, so sicher und natürlich wie Cloud-Modelle.", "It answers in very good German, as fluent and natural as cloud models."))]),
+        (T("Zusätzlich", "In addition"), [
+            ("vektor", T("Unzensiert", "Uncensored"), T("Kein Anbieter schreibt vor und zensiert, welche Antworten erlaubt sind und welche nicht.", "No provider dictates and censors which answers are allowed and which are not.")),
+            ("versionen", T("Selbst gemessen", "Measured myself"), T("Jede Version der Software messe ich hinsichtlich Leistung, Qualität und Zeit selbst und beschleunige sie mit einem eigenen Bau; Skripte und Rohdaten liegen auf", "I measure every version of the software myself for performance, quality and time and speed it up with my own build; scripts and raw data are on") + f' <a href="{GH + ("#readme" if en else "/blob/main/README.de.md")}">GitHub</a>.'),
+            ("alltag", T("Verschlüsselt", "Encrypted"), T("Jede Kommunikation erfolgt verschlüsselt, sowohl E-Mails, Messaging als auch Anfragen an Suchmaschinen oder das Abrufen von Internetseiten.", "All communication is encrypted: e-mail, messaging, search engine queries and fetching web pages."))])]
+    nr, ziele_html = 0, ""
+    for kopf, eintraege in ziele:
+        ziele_html += f'<p class="ziele-kopf">{kopf}</p><ol class="ziele-liste" start="{nr + 1}">'
+        for anker_, titel, text in eintraege:
+            nr += 1
+            ziele_html += f'<li><a class="ziel-nr" href="#{anker_}" aria-label="{T("Ziel", "Goal")} {nr}">{nr}</a><a class="ziel-titel" href="#{anker_}">{titel}</a><span class="ziel-text">{text}</span></li>'
+        ziele_html += '</ol>'
+    steckbrief = ('  <div class="term" role="group" aria-label="' + T("Steckbrief", "Fact sheet") + '"><div class="term-leiste" aria-hidden="true"><i></i><i></i><i></i><span>~/liberbench</span></div><div class="term-inhalt">'
+                  '<p class="term-cmd" aria-hidden="true"><span class="term-prompt">$</span> cat ' + T("steckbrief", "factsheet") + '.txt</p><dl>'
+                  + "".join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in sb_zeilen)
+                  + '</dl><p class="term-cmd" aria-hidden="true"><span class="term-prompt">$</span> <span class="term-cursor">▌</span></p></div></div>')
     LB = lambda n: json.load(open(D.betriebsdatei(DATEN, n), encoding="utf-8"))   # Nachmessung auf dem Eigenbau, wo es sie gibt
     strom = LB("strom-faber.json")["phasen"]
     liber_tps = LB("strom-liber.json")["phasen"]["schreiben"]["tps"]   # die unzensierte Fassung im täglichen Einsatz
@@ -776,8 +800,9 @@ def seite(sp):
 <section class="auftakt">
   <p class="dach">UGREEN iDX6011 Pro · {T("eGPU-Dock", "eGPU dock")} · Radeon RX 7900 XTX</p>
   <h1>{e(titel)}</h1>
-  <p class="vorspann">{T("Ein großes Sprachmodell „Qwen3.8-Flash-Next“ mit 125 Milliarden Parametern, welches prinzipiell jederzeit austauschbar ist, läuft lokal – <span class=\"bs\">strikt ohne jegliche Cloud-Unterstützung</span> – auf einer „UGREEN iDX6011 Pro“ NAS mit einer „Radeon RX 7900 XTX“ im externen Dock statt in einem Rechenzentrum. Es antwortet in einer sehr guten Qualität (<a href=\"#klug\">Ziel 1</a>), sehr schnell (<a href=\"#tempo\">Ziel 2</a>), in Verbindung mit einem großen Kontext von mindestens 256.000 Token (<a href=\"#kontext\">Ziel 3</a>) und das in einem sehr guten Deutsch (<a href=\"#deutsch\">Ziel 4</a>) wie Cloud-Modelle, aber ist zusätzlich unzensiert (<a href=\"#vektor\">Ziel 5</a>): Kein Anbieter schreibt vor und zensiert, welche Antworten erlaubt sind und welche nicht. Zudem erfolgt jede Kommunikation verschlüsselt, sowohl E-Mails, Messaging als auch Anfragen an Suchmaschinen oder das Abrufen von Internetseiten.", "A large language model, “Qwen3.8-Flash-Next” with 125 billion parameters, which can in principle be swapped at any time, runs locally – <span class=\"bs\">strictly without any cloud support</span> – on a “UGREEN iDX6011 Pro” NAS with a “Radeon RX 7900 XTX” in an external dock instead of in a data centre. It answers in very good quality (<a href=\"#klug\">goal 1</a>), very fast (<a href=\"#tempo\">goal 2</a>), in combination with a large context of at least 256,000 tokens (<a href=\"#kontext\">goal 3</a>), and all that in very good German (<a href=\"#deutsch\">goal 4</a>) like cloud models, but is uncensored as well (<a href=\"#vektor\">goal 5</a>): no provider dictates and censors which answers are allowed and which are not. In addition, all communication is encrypted: e-mail, messaging, search engine queries and fetching web pages.")}</p>
-  <p class="vorspann">{T("<a href=\"#versionen\">Ziel 6</a>: Jede Version der Software messe ich hinsichtlich Leistung, Qualität und Zeit selbst und beschleunige sie mit einem eigenen Bau; Skripte und Rohdaten liegen auf", "<a href=\"#versionen\">Goal 6</a>: I measure every version of the software myself for performance, quality and time and speed it up with my own build; scripts and raw data are on")} <a href="{readme}">GitHub</a>.</p>
+  <p class="vorspann">{T("Ein großes Sprachmodell läuft lokal statt in einem Rechenzentrum – <span class=\"bs\">strikt ohne jegliche Cloud-Unterstützung</span>.", "A large language model runs locally instead of in a data centre – <span class=\"bs\">strictly without any cloud support</span>.")}</p>
+{steckbrief}
+  <div class="ziele">{ziele_html}</div>
   <figure class="szene"><img src="{basis}bilder/anlage.png?v={stempel("bilder/anlage.png")}" srcset="{basis}bilder/anlage.png?v={stempel("bilder/anlage.png")} 1x, {basis}bilder/anlage@2x.png?v={stempel("bilder/anlage@2x.png")} 2x" width="1032" height="336" alt="{T("Textgrafik: links das NAS mit sechs Einschüben, rechts das Dock mit der Grafikkarte und drei Lüftern, dazwischen das leuchtende OCuLink-Kabel.", "Text graphic: the NAS with six drive bays on the left, the dock with the graphics card and three fans on the right, the glowing OCuLink cable between them.")}"><figcaption><span class="name">{T("Projekt", "Project")}: Liberbench <span class="trenner">//</span> {T("Klug, unzensiert und privat: ein großes Sprachmodell im eigenen Haus, ohne Cloud", "Smart, uncensored and private: a large language model in your own home, no cloud")}</span></figcaption></figure>
 </section>
 {ueberblick}
