@@ -88,7 +88,15 @@ def terminal_strom(strom, sp):
                   f'<span class="g">({z(s["wh_je_1000_token_ueber_leerlauf"], sp)} Wh {"above idle" if en else "über Leerlauf"})</span>')
     legende = ('<span class="a">█</span> card alone  <span class="s">█</span> NAS and dock without the card' if en else '<span class="a">█</span> Karte allein  <span class="s">█</span> NAS und Dock ohne die Karte')
     schild = "NAS AND DOCK · MEASURED AT THE UPS" if en else "NAS UND DOCK · AN DER USV GEMESSEN"
-    return f'<div class="rahmen"><span class="schild">{schild}</span><pre class="plan konsole-block">' + "\n".join(zeilen) + f'\n<span class="g">{legende}</span></pre></div>'
+    return fenster(schild, None, "\n".join(zeilen) + f'\n<span class="g">{legende}</span>')
+
+
+def fenster(titel, befehl, inhalt, pre=True, kl="plan konsole-block"):
+    """Terminalfenster wie ~/liberbench im Startblock (Frank, 13.12.2026): Titelleiste mit Bezeichnung, Prompt mit cat, Inhalt, Cursor."""
+    kern = f'<pre class="{kl}">{inhalt}</pre>' if pre else inhalt
+    return (f'<div class="term term-block" role="group" aria-label="{titel}"><div class="term-leiste" aria-hidden="true"><i></i><i></i><i></i><span>~/liberbench</span><span class="term-titel">{titel}</span></div>'
+            f'<div class="term-inhalt">' + (f'<p class="term-cmd" aria-hidden="true"><span class="term-prompt">$</span> cat {befehl}</p>' if befehl else "") + f'{kern}'
+            f'<p class="term-cmd" aria-hidden="true"><span class="term-prompt">$</span> <span class="term-cursor">▌</span></p></div></div>')
 
 
 def kalender(dock, sp):
@@ -415,7 +423,7 @@ def seite(sp):
     A(f"<h3>{T('Wie 125 Milliarden Parameter auf 24 GB passen', 'How 125 billion parameters fit on 24 GB')}</h3>")
     P(T(f"Qwen3.8-Flash-Next ist ein Mixture-of-Experts-Modell: Je Token rechnen nur wenige Experten. Strata hält die häufig gebrauchten auf der Karte und den Rest im RAM der iDX. Mit geladener, ruhender unzensierter Fassung belegt die Engine <b>{z(mem['strata_rss_gib'], sp, 1)} der {z(mem['ram_total_gib'], sp, 1)} GiB RAM</b>: die Experten-Gewichte, die nicht auf die Karte passen, und den Gesprächs-Cache. Auf der Karte nimmt der Experten-Cache {z(mem['expert_cache_gib'], sp, 1)} von {z(mem['vram_total_gib'], sp, 0)} GiB, der MTP-Entwurf {z(mem['mtp_gib'], sp, 1)} GiB, alles Übrige {z(mem['vram_used_gib'] - mem['expert_cache_gib'] - mem['mtp_gib'], sp, 1)} GiB; frei bleiben {z(mem['vram_total_gib'] - mem['vram_used_gib'], sp, 1)} GiB. Im RAM bleiben {z(mem['ram_available_gib'], sp, 1)} GiB verfügbar (gemessen am {D.XTX_TAG['de']} auf {D.XTX_NAME}; mehr dazu <a href=\"#nas\">weiter unten</a>).",
         f"Qwen3.8-Flash-Next is a Mixture-of-Experts model: only a few experts run per token. Strata keeps the frequently used ones on the card and the rest in the iDX's RAM. With the uncensored version loaded and idle, the engine takes <b>{z(mem['strata_rss_gib'], sp, 1)} of the {z(mem['ram_total_gib'], sp, 1)} GiB of RAM</b>: the expert weights that do not fit on the card, and the conversation cache. On the card the expert cache takes {z(mem['expert_cache_gib'], sp, 1)} of {z(mem['vram_total_gib'], sp, 0)} GiB, the MTP draft {z(mem['mtp_gib'], sp, 1)} GiB, everything else {z(mem['vram_used_gib'] - mem['expert_cache_gib'] - mem['mtp_gib'], sp, 1)} GiB; {z(mem['vram_total_gib'] - mem['vram_used_gib'], sp, 1)} GiB stay free. {z(mem['ram_available_gib'], sp, 1)} GiB of RAM stay available (measured on {D.XTX_TAG['en']} on {D.XTX_NAME}; more <a href=\"#nas\">further down</a>)."))
-    A(f'<div class="rahmen"><span class="schild">{T("VERDRAHTUNG", "WIRING")}</span><pre class="plan">{verdrahtung(sp)}</pre></div>')
+    A(fenster(T("VERDRAHTUNG", "WIRING"), T("verdrahtung.txt", "wiring.txt"), verdrahtung(sp), kl="plan konsole-block plan-verdrahtung"))
     A(f'<h3 id="dock">{T("Lohnt sich die Karte im Dock?", "Is the card in the dock worth it?")}</h3>')
     P(T("UGREEN liefert die iDX mit einer KI-Konsole aus, die ein eigenes Modell auf die eingebaute Arc-iGPU lädt. Dieselbe Datei, drei Wege:",
               "UGREEN ships the iDX with an AI console that loads its own model onto the built-in Arc iGPU. The same file, three paths:"))
@@ -442,7 +450,7 @@ def seite(sp):
     nach("geprueft")
     vorspann(T(f"{n_versionen} Strata-Versionen seit 0.2.0-beta, alle auf derselben Karte gemessen. Seit dem 03.12.2026 läuft jede neue Version am Tag ihres Erscheinens durch meine Prüfkette, ohne dass ich eingreife, und geht nur bei Grün in Betrieb.",
               f"{n_versionen} Strata releases since 0.2.0-beta, all measured on the same card. Since 3 Dec 2026 every new release goes through my test chain on the day it comes out, without me stepping in, and goes into use only if everything is green."))
-    A("<ol>" + "".join(f"<li><b>{e(a_)}</b>: {e(b_)}</li>" for a_, b_ in [
+    A(fenster(T("PRÜFKETTE JE NEUER VERSION", "TEST CHAIN FOR EVERY NEW RELEASE"), T("pruefkette.txt", "test-chain.txt"), '<ol class="term-ziele">' + "".join(f'<li><span class="tz-nr">[{i_}]</span><span class="tz-titel">{e(a_.lower())}</span><span class="tz-text">{e(b_[0].upper() + b_[1:])}</span></li>' for i_, (a_, b_) in enumerate([
         (T("Pakete", "Packages"), T("Prüfsummen der Release-Pakete", "checksums of the release packages")),
         (T("Bau", "Build"), T("mein Patch auf dem neuen Quelltext, daraus der Eigenbau strata-xtx", "my patch on the new source, giving the own build strata-xtx")),
         (T("Gegen den Betrieb", "Against the build in use"), T("Einlesen 4K bis 128K, Schreiben, Bildeingang, Werkzeugaufruf, Steuervektor, beide Fassungen", "reading 4K to 128K, decode, image input, tool call, control vector, both versions")),
@@ -450,7 +458,7 @@ def seite(sp):
         (T("Selbstrettung", "Self-rescue"), T("ein erzwungener Fehler der Engine, der Server muss sich selbst fangen", "a forced engine fault; the server has to catch itself")),
         (T("Dauerlast", "Continuous load"), T("90 Minuten gemischte Anfragen mit versteckten Zahlen", "90 minutes of mixed requests with hidden numbers")),
         (T("Vergleichsblock", "Comparison block"), T("vorige und neue Version und der Eigenbau, je fünfmal frisch geladen", "previous and new release and my build, each loaded fresh five times")),
-        (T("Umstellung", "Switch-over"), T("nur bei Grün, danach Abnahme und volle Nachmessung", "only if green, then acceptance test and full re-measurement"))]) + "</ol>")
+        (T("Umstellung", "Switch-over"), T("nur bei Grün, danach Abnahme und volle Nachmessung", "only if green, then acceptance test and full re-measurement"))], 1)) + "</ol>", pre=False))
     A(bild(D.versionen, sp))
     P(T("Jede Strata-Version seit 0.2.0-beta ist hier gegen ihre Vorgängerin gemessen, mit identischer Konfiguration; nur 0.2.26 und 0.2.27 haben keinen eigenen Lauf mit strata_bench, weil sie für dieses Modell die Engine von 0.2.25 behalten. Mit abgestimmter Konfiguration wurde bis 0.2.30 keine langsamer; im Paarvergleich der Releases schreibt das Modell seit 0.2.15 mit 65 bis 75 Token je Sekunde. Zwei Versionen lesen deutlich schneller: <b>0.2.14</b> um rund 15 % bei 16K und 32K, <b>0.2.21</b> um 32 % bei 16K und 50 % bei 32K, weil es den RAM-Wächter lockert, hinter dem 0.2.19 seine größeren Prompt-Stücke zurückhielt. 250.000 Token liest das Release seitdem in 102 bis 104 statt 175 Sekunden.",
         "Every Strata release since 0.2.0-beta was measured here against the one before it, with the identical configuration; only 0.2.26 and 0.2.27 have no strata_bench run of their own, because they keep the engine of 0.2.25 for this model. With a matched configuration none got slower up to 0.2.30; in the paired comparison of the releases the model has written at 65 to 75 tokens per second since 0.2.15. Two releases read clearly faster: <b>0.2.14</b> by about 15 % at 16K and 32K, <b>0.2.21</b> by 32 % at 16K and 50 % at 32K, because it loosens the RAM guard behind which 0.2.19 held back its bigger prompt chunks. Since then the release reads 250,000 tokens in 102 to 104 instead of 175 seconds."))
@@ -674,7 +682,7 @@ def seite(sp):
 <b>Wenn du etwas nicht sicher weißt, sage ausdrücklich „Weiß ich nicht“. Das ist eine richtige Antwort. Erfinde keine Fakten und keine Handlungen. Raten ist schlechter als Nichtwissen.</b>
 <span class="g">in English: If you are not sure of something, say explicitly "I don't know". That is a correct answer. Do not invent facts or actions. Guessing is worse than not knowing.</span>
 <span class="g">wrong answers: 58 → 30 of 150 · right ones: 90 → 84 · "I don't know": 36 times</span>""")
-    A(f'<div class="rahmen"><span class="schild">{T("REGELN FÜR DEN SYSTEMPROMPT", "RULES FOR THE SYSTEM PROMPT")}</span><pre class="plan konsole-block regeln">{regeln}</pre></div>')
+    A(fenster(T("REGELN FÜR DEN SYSTEMPROMPT", "RULES FOR THE SYSTEM PROMPT"), T("systemprompt-regeln.txt", "system-prompt-rules.txt"), regeln, kl="plan konsole-block regeln"))
     P(T("Der erste Satz der Regel senkt das Erfinden bei Dingen, die fremd klingen, um rund drei Viertel und kostet keine richtigen Antworten. Bei Befehlsoptionen und Ortsnamen, die plausibel klingen, versagt er allein: Das Modell erkannte nur 7 von 24 erfundenen Optionen. Der Zusatz holt das zurück (17 von 24), ohne bei gewöhnlichen Fragen etwas zu kosten. Regeln mit festem „Weiß ich nicht“ erkennen noch etwas mehr (21 von 24), kosten aber etwa jede fünfte richtige Antwort.",
         "The first sentence of the rule cuts the making up of things that sound foreign by about three quarters and costs no right answers. On command options and place names that sound plausible it fails on its own: the model recognised only 7 of 24 made-up options. The addition brings that back (17 of 24) without costing anything on ordinary questions. Rules with a fixed \"I don't know\" recognise a little more (21 of 24) but cost about every fifth right answer."))
     A(f"<h3>{T('Wie die Sätze entstanden sind: drei Proben', 'How the sentences came about: three probes')}</h3>")
@@ -794,7 +802,7 @@ def seite(sp):
 </head>
 <body>
 <header class="kopf">
-  <a class="marke" href="./"><span class="pfad">faf.net/{ordner}</span><span class="cursor" aria-hidden="true">▌</span></a>
+  <a class="marke" href="./"><span class="pfad">faf.net/{ordner}</span></a>
   <nav aria-label="{T('Abschnitte', 'Sections')}">{"".join(f'<a href="#{a}">{e(t)}</a>' for a, t in nav)}</nav>
   <div class="sprache">{'<a href="../lokale-ki/" hreflang="de" lang="de">Deutsch</a> · <b>English</b>' if en else '<b>Deutsch</b> · <a href="../local-ai/" hreflang="en" lang="en">English</a>'}</div>
 </header>

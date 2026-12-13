@@ -249,3 +249,9 @@ main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;bord
 .tz-nr:hover,.tz-titel:hover{color:var(--fett)}
 .tz-text{font:16px/1.55 "Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;color:var(--fett)}
 @media (max-width:640px){.term-ziele li{grid-template-columns:3.2ch 1fr;gap:0 10px;padding:5px 0}.tz-text{grid-column:2;font-size:15px}}
+.term-block{margin:28px 0 24px}
+.term-titel{margin-left:auto;letter-spacing:.14em;color:var(--schwach)}
+.term-block .plan{border:0;margin:6px 0;background:transparent;padding:0;overflow-x:auto}
+.term-block .term-ziele{margin:8px 0 6px}
+.term-block .tz-text{font-size:15.5px}
+@media (max-width:640px){.term-titel{display:none}}
