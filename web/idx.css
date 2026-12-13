@@ -255,3 +255,18 @@ main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;bord
 .term-block .term-ziele{margin:8px 0 6px}
 .term-block .tz-text{font-size:15.5px}
 @media (max-width:640px){.term-titel{display:none}}
+section.mit-trenner{padding-top:32px;margin-top:80px}
+@media (max-width:640px){section.mit-trenner{margin-top:56px}}
+.ktr{display:flex;align-items:baseline;gap:12px;margin:0 0 28px;font:500 12px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--gedaempft);white-space:nowrap}
+.tr-kopf b{color:var(--bernstein);font-weight:700}
+.tr-linie{flex:1;overflow:hidden;color:var(--linie);letter-spacing:0}
+.tr-linie::before{content:"────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"}
+.tr-zahl{color:var(--bernstein);font-weight:700}
+@media (max-width:640px){.ktr{font-size:11px;letter-spacing:.1em;gap:8px}}
+/* Lesefortschritt am unteren Rand des Seitenkopfs (Frank, 13.12.2026): nur CSS, über die Scroll-Zeitleiste; ohne Unterstützung bleibt er unsichtbar */
+.fortschritt{display:none}
+@supports (animation-timeline:scroll()){
+.fortschritt{display:block;position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:var(--bernstein);transform-origin:0 50%;transform:scaleX(0);animation:fortschritt linear both;animation-timeline:scroll(root block)}
+@keyframes fortschritt{to{transform:scaleX(1)}}
+}
+@media print{.fortschritt{display:none}}

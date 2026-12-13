@@ -91,6 +91,13 @@ def terminal_strom(strom, sp):
     return fenster(schild, None, "\n".join(zeilen) + f'\n<span class="g">{legende}</span>')
 
 
+def trenner(name, ziel=None, von=7):
+    """Kapiteltrenner als Kommentarzeile über die volle Breite (Frank, 13.12.2026, Variante B): # ── ZIEL 3 · KONTEXT ──── 3/7"""
+    kopf = (f'<b>{ziel}</b> · {name}' if ziel else f'<b>{name}</b>')
+    zahl = f'<span class="tr-zahl">{ziel.split()[-1]}/{von}</span>' if ziel else ""
+    return f'<div class="ktr" aria-hidden="true"><span class="tr-kopf"># ── {kopf}</span><span class="tr-linie"></span>{zahl}</div>'
+
+
 def fenster(titel, befehl, inhalt, pre=True, kl="plan konsole-block"):
     """Terminalfenster wie ~/liberbench im Startblock (Frank, 13.12.2026): Titelleiste mit Bezeichnung, Prompt mit cat, Inhalt, Cursor."""
     kern = f'<pre class="{kl}">{inhalt}</pre>' if pre else inhalt
@@ -368,7 +375,7 @@ def seite(sp):
         alltag = (f'<div class="hs-teil hs-alltag">{zk("7", T("Verschlüsselt im Alltag: Chat, Agent und Bilder, nichts verlässt unverschlüsselt das Haus", "Encrypted day to day: chat, agent and images, nothing leaves the house unencrypted"))}'
                   f'<p class="hs-alltag-text">{T("Das ist der Zweck von allem darüber: Die Ziele <b>1 bis 5</b> machen das Modell gut genug für den Alltag, <b>6</b> hält es mit jeder neuen Version so, und <b>7</b> heißt: Jede Kommunikation erfolgt verschlüsselt, sowohl E-Mails, Messaging als auch Anfragen an Suchmaschinen oder das Abrufen von Internetseiten. Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus. Jede Karte unten sagt, was davon das Haus verlässt; alles andere, auch jedes hochgeladene Dokument, bleibt auf den eigenen Geräten.", "This is what everything above is for: goals <b>1 to 5</b> make the model good enough for everyday use, <b>6</b> keeps it that way with every new release, and <b>7</b> means: all communication is encrypted, e-mail, messaging, search engine queries and fetching web pages. Laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house. Each card below says what of it leaves the house; everything else, including every uploaded document, stays on your own machines.")}</p>'
                   f'<div class="hs-diag hs-aufbau">{auf}</div>{anwendungen}</div>')
-        return (f'<section id="ueberblick" class="hs"><div class="nr">{T("Überblick", "Overview")}</div><h2>{T("Worum es geht", "What this is about")}</h2>'
+        return (f'<section id="ueberblick" class="hs mit-trenner">{trenner(T("ÜBERBLICK", "OVERVIEW"))}<h2>{T("Worum es geht", "What this is about")}</h2>'
                 f'<div class="hs-haus">{dach}{saeulen}{fund}{grenzen}{brucke}{alltag}</div></section>')
 
     nach("haus")
@@ -709,6 +716,9 @@ def seite(sp):
         "<b>The memory answers in 2.6 instead of 40 seconds.</b> The agent keeps things in a memory of its own (Hindsight). For every query a reranker orders the candidates, and that took almost all of the time. It now runs as a separate service on the iDX's built-in Intel graphics, which still have room besides video and photos; the card in the dock stays free for the language model. No memory is freed by this, and if the service is down the memory does not answer.")
       + f' <a href="{doc("gedaechtnis")}">{T("Messung, Fallen und Compose-Ausschnitt", "Measurement, traps and Compose excerpt")}</a>')
 
+    NAV_KURZ = [("ueberblick", T("Überblick", "Overview")), ("anlage", T("Aufbau", "Setup")), ("klug", T("Klug", "Smart")), ("tempo", T("Schnell", "Fast")),
+                ("kontext", T("Kontext", "Context")), ("deutsch", T("Deutsch", "German")), ("vektor", T("Unzensiert", "Uncensored")), ("versionen", T("Versionen", "Releases")),
+                ("alltag", T("Alltag", "Day to day")), ("grenzen", T("Grenzen", "Limits"))]
     # Kapitel nach den Zielen des Überblicks (Frank, 09.12.2026): Nummer, Anker, Titel, Ziel, Einleitung, Fächer
     KAPITEL = [
         (1, "anlage", T("Ein großes Sprachmodell im eigenen Haus", "A large language model in your own home"), T("Grundlage", "Foundation"), None, ["haus", "haus_nas"]),
@@ -736,9 +746,11 @@ def seite(sp):
         zn_ = ziel_.split()[-1] if ziel_ and ziel_.split()[-1].isdigit() else None
         # Einheitlicher Kapitelkopf (09.12.2026): kleine Marke darüber ohne Zahl, Titel mit der Zielziffer wie im Überblick
         marke_ = T("Ziel", "Goal") if zn_ else (ziel_ or T("Zum Schluss", "Finally"))
-        kopf_ = (f'<div class="kapitelkopf"><span class="km">{marke_}</span><h2>' + (f'<span class="kz" aria-hidden="true">{zn_}</span>' if zn_ else "")
+        kurz_ = dict(NAV_KURZ)[an_]
+        tr_ = trenner(kurz_.upper(), f'{T("ZIEL", "GOAL")} {zn_}' if zn_ else None)
+        kopf_ = (f'<div class="kapitelkopf"><h2>' + (f'<span class="kz" aria-hidden="true">{zn_}</span>' if zn_ else "")
                  + f'{e(ti_)}</h2></div>')
-        teile.append(('<span id="modell"></span>' if an_ == "klug" else "") + f'<section id="{an_}">{kopf_}' + (f'<p class="vorspann">{einl_}</p>' if einl_ else ""))
+        teile.append(('<span id="modell"></span>' if an_ == "klug" else "") + f'<section id="{an_}" class="mit-trenner">{tr_}{kopf_}' + (f'<p class="vorspann">{einl_}</p>' if einl_ else ""))
         for f in faecher:
             teile += eimer[f]
         teile.append("</section>")
@@ -804,6 +816,7 @@ def seite(sp):
 <header class="kopf">
   <a class="marke" href="./"><span class="pfad">faf.net/{ordner}</span></a>
   <nav aria-label="{T('Abschnitte', 'Sections')}">{"".join(f'<a href="#{a}">{e(t)}</a>' for a, t in nav)}</nav>
+  <div class="fortschritt" aria-hidden="true"></div>
   <div class="sprache">{'<a href="../lokale-ki/" hreflang="de" lang="de">Deutsch</a> · <b>English</b>' if en else '<b>Deutsch</b> · <a href="../local-ai/" hreflang="en" lang="en">English</a>'}</div>
 </header>
 <main>
