@@ -1,6 +1,6 @@
-# Liberbench: UGREEN iDX6011 Pro + eGPU-Dock + Radeon RX 7900 XTX, ein 125B-Sprachmodell auf dem NAS
+# UGREEN iDX6011 Pro + eGPU-Dock + Radeon RX 7900 XTX, ein 125B-Sprachmodell auf dem NAS
 
-[English](README.md) · **Deutsch**
+[English](README.md) · **Deutsch** · <sub>Projekt: Liberbench</sub>
 
 > [!TIP]
 > **Die kurze, bebilderte Fassung dieses Berichts: [faf.net/lokale-ki](https://faf.net/lokale-ki/)**
@@ -23,7 +23,7 @@ Strata-Code**, nur Bauweg, Startkonfigurationen, UGOS-Anpassungen, Hilfsskripte 
 | `faber` | das Original als IQ3_XXS | erste Messung und Rückfall |
 | `velox` | das Original in der kleineren, schnelleren Quantisierung IQ2_XS | nur noch zum Vergleich |
 
-## Was ist Liberbench?
+## Worum es geht
 
 **Klug, unzensiert und privat: ein großes Sprachmodell im eigenen Haus, ohne Cloud.**
 

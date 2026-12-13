@@ -7,7 +7,7 @@
 Erzeugt werden nur Tabellen, kein Fließtext. Jeder Block steht zwischen <!-- zahlen:NAME --> und <!-- /zahlen:NAME -->:
   vergleich   strata-xtx gegen das unveränderte Release derselben Version
   blick       die Zeilen „Auf einen Blick“
-  ziele       die sechs Ziele im Abschnitt „Was ist Liberbench?“ (seit 08.12.2026, wie der Überblick auf faf.net)
+  ziele       die sechs Ziele im Abschnitt „Worum es geht“ (seit 08.12.2026, wie der Überblick auf faf.net)
 Quelle ist dieselbe wie für die Diagramme (messen/diagramme.py: XTX_DATEN, XTX_VER, XTX_NAME, TIEFE_XTX). Fehlt ein Wert,
 bricht das Skript ab, statt eine leere Zelle zu schreiben.
 """

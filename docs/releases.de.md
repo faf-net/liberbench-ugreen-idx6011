@@ -1,4 +1,4 @@
-# Liberbench: Strata-Versionen auf dieser Karte, eine nach der anderen
+# Strata-Versionen auf dieser Karte, eine nach der anderen
 
 [English](releases.md) · **Deutsch** · [← README](../README.de.md)
 

@@ -1,6 +1,6 @@
-# Liberbench: UGREEN iDX6011 Pro + eGPU dock + Radeon RX 7900 XTX, a 125B LLM on a NAS
+# UGREEN iDX6011 Pro + eGPU dock + Radeon RX 7900 XTX, a 125B LLM on a NAS
 
-**English** · [Deutsch](README.de.md)
+**English** · [Deutsch](README.de.md) · <sub>Project: Liberbench</sub>
 
 > [!TIP]
 > **The short, illustrated version of this report: [faf.net/local-ai](https://faf.net/local-ai/)**
@@ -23,7 +23,7 @@ In this report "own build" always means strata-xtx and "release" the unchanged S
 | `faber` | the original as IQ3_XXS | first measurement and fallback |
 | `velox` | the original in the smaller, faster IQ2_XS quantization | now only for comparison |
 
-## What is Liberbench?
+## What this is about
 
 **Smart, uncensored and private: a large language model in your own home, no cloud.**
 

@@ -334,7 +334,7 @@ def seite(sp):
         alltag = (f'<div class="hs-teil hs-alltag">{zk(None, T("Im Alltag: Chat, Agent und Bilder, nichts verlässt unverschlüsselt das Haus", "Day to day: chat, agent and images, nothing leaves the house unencrypted"))}'
                   f'<p class="hs-alltag-text">{T("Das ist der Zweck von allem darüber: Die Ziele <b>1 bis 5</b> machen das Modell gut genug für den Alltag, <b>6</b> hält es mit jeder neuen Version so. Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus. Jede Karte unten sagt, was davon das Haus verlässt; alles andere, auch jedes hochgeladene Dokument, bleibt auf den eigenen Geräten.", "This is what everything above is for: goals <b>1 to 5</b> make the model good enough for everyday use, <b>6</b> keeps it that way with every new release. Laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house. Each card below says what of it leaves the house; everything else, including every uploaded document, stays on your own machines.")}</p>'
                   f'<div class="hs-diag hs-aufbau">{auf}</div>{anwendungen}</div>')
-        return (f'<section id="ueberblick" class="hs"><div class="nr">{T("Überblick", "Overview")}</div><h2>{T("Was ist Liberbench?", "What is Liberbench?")}</h2>'
+        return (f'<section id="ueberblick" class="hs"><div class="nr">{T("Überblick", "Overview")}</div><h2>{T("Worum es geht", "What this is about")}</h2>'
                 f'<div class="hs-haus">{dach}{saeulen}{fund}{grenzen}{brucke}{alltag}</div></section>')
 
     nach("haus")
@@ -732,7 +732,7 @@ def seite(sp):
     basis = ""
     ordner = ORDNER[sp]
     kanon = f"https://faf.net/{ordner}/"
-    ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": seotitel, "alternativeHeadline": "Liberbench: " + titel, "description": beschr, "inLanguage": sp,
+    ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": seotitel, "alternativeHeadline": titel, "description": beschr, "inLanguage": sp,
                      "url": kanon, "mainEntityOfPage": kanon, "image": f"{kanon}og-{sp}.png", "datePublished": ERSCHIENEN, "dateModified": time.strftime("%Y-%m-%d"),
                      "author": {"@type": "Person", "name": "Frank", "url": "https://faf.net/"}, "publisher": {"@type": "Person", "name": "Frank", "url": "https://faf.net/"},
                      "isPartOf": {"@type": "WebSite", "name": "faf.net", "url": "https://faf.net/"}, "license": "https://opensource.org/license/mit",
@@ -753,7 +753,7 @@ def seite(sp):
 <link rel="alternate" hreflang="de" href="https://faf.net/lokale-ki/">
 <link rel="alternate" hreflang="en" href="https://faf.net/local-ai/">
 <link rel="alternate" hreflang="x-default" href="https://faf.net/local-ai/">
-<meta property="og:title" content="Liberbench: {e(titel)}">
+<meta property="og:title" content="{e(titel)}">
 <meta property="og:description" content="{e(beschr)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{kanon}">
@@ -775,7 +775,7 @@ def seite(sp):
 <main>
 <section class="auftakt">
   <p class="dach">UGREEN iDX6011 Pro · {T("eGPU-Dock", "eGPU dock")} · Radeon RX 7900 XTX</p>
-  <h1>{e(titel)}<span class="unter">{T("Projekt", "Project")}: Liberbench</span></h1>
+  <h1>{e(titel)}</h1>
   <p class="vorspann">{T("Ein großes Sprachmodell „Qwen3.8-Flash-Next“ mit 125 Milliarden Parametern, welches prinzipiell jederzeit austauschbar ist, läuft lokal – <span class=\"bs\">strikt ohne jegliche Cloud-Unterstützung</span> – auf einer „UGREEN iDX6011 Pro“ NAS mit einer „Radeon RX 7900 XTX“ im externen Dock statt in einem Rechenzentrum. Es antwortet in einer sehr guten Qualität (<a href=\"#klug\">Ziel 1</a>), sehr schnell (<a href=\"#tempo\">Ziel 2</a>), in Verbindung mit einem großen Kontext von mindestens 256.000 Token (<a href=\"#kontext\">Ziel 3</a>) und das in einem sehr guten Deutsch (<a href=\"#deutsch\">Ziel 4</a>) wie Cloud-Modelle, aber ist zusätzlich unzensiert (<a href=\"#vektor\">Ziel 5</a>): Kein Anbieter schreibt vor und zensiert, welche Antworten erlaubt sind und welche nicht. Zudem erfolgt jede Kommunikation verschlüsselt, sowohl E-Mails, Messaging als auch Anfragen an Suchmaschinen oder das Abrufen von Internetseiten.", "A large language model, “Qwen3.8-Flash-Next” with 125 billion parameters, which can in principle be swapped at any time, runs locally – <span class=\"bs\">strictly without any cloud support</span> – on a “UGREEN iDX6011 Pro” NAS with a “Radeon RX 7900 XTX” in an external dock instead of in a data centre. It answers in very good quality (<a href=\"#klug\">goal 1</a>), very fast (<a href=\"#tempo\">goal 2</a>), in combination with a large context of at least 256,000 tokens (<a href=\"#kontext\">goal 3</a>), and all that in very good German (<a href=\"#deutsch\">goal 4</a>) like cloud models, but is uncensored as well (<a href=\"#vektor\">goal 5</a>): no provider dictates and censors which answers are allowed and which are not. In addition, all communication is encrypted: e-mail, messaging, search engine queries and fetching web pages.")}</p>
   <p class="vorspann">{T("<a href=\"#versionen\">Ziel 6</a>: Jede Version der Software messe ich hinsichtlich Leistung, Qualität und Zeit selbst und beschleunige sie mit einem eigenen Bau; Skripte und Rohdaten liegen auf", "<a href=\"#versionen\">Goal 6</a>: I measure every version of the software myself for performance, quality and time and speed it up with my own build; scripts and raw data are on")} <a href="{readme}">GitHub</a>.</p>
   <figure class="szene"><img src="{basis}bilder/anlage.png?v={stempel("bilder/anlage.png")}" srcset="{basis}bilder/anlage.png?v={stempel("bilder/anlage.png")} 1x, {basis}bilder/anlage@2x.png?v={stempel("bilder/anlage@2x.png")} 2x" width="1032" height="336" alt="{T("Textgrafik: links das NAS mit sechs Einschüben, rechts das Dock mit der Grafikkarte und drei Lüftern, dazwischen das leuchtende OCuLink-Kabel.", "Text graphic: the NAS with six drive bays on the left, the dock with the graphics card and three fans on the right, the glowing OCuLink cable between them.")}"><figcaption><span class="name">{T("Projekt", "Project")}: Liberbench <span class="trenner">//</span> {T("Klug, unzensiert und privat: ein großes Sprachmodell im eigenen Haus, ohne Cloud", "Smart, uncensored and private: a large language model in your own home, no cloud")}</span></figcaption></figure>
@@ -784,7 +784,7 @@ def seite(sp):
 {rumpf}
 </main>
 <footer>
-  <p><a href="{readme}">github.com/faf-net/liberbench-ugreen-idx6011</a> · MIT · {T("Stand", "build")} {time.strftime("%d.%m.%Y" if not en else "%d %b %Y")}{" · " + stand() if stand() else ""} · <a href="../">faf.net</a></p>
+  <p>{T("Projekt", "Project")}: Liberbench · <a href="{readme}">github.com/faf-net/liberbench-ugreen-idx6011</a> · MIT · {T("Stand", "build")} {time.strftime("%d.%m.%Y" if not en else "%d %b %Y")}{" · " + stand() if stand() else ""} · <a href="../">faf.net</a></p>
   <p class="eof">[ EOF ]</p>
 </footer>
 </body>
