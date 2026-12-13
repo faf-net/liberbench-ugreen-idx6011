@@ -158,15 +158,17 @@ def seite(sp):
             ("alltag", T("Verschlüsselt", "Encrypted"), T("Jede Kommunikation erfolgt verschlüsselt, sowohl E-Mails, Messaging als auch Anfragen an Suchmaschinen oder das Abrufen von Internetseiten.", "All communication is encrypted: e-mail, messaging, search engine queries and fetching web pages."))])]
     nr, ziele_html = 0, ""
     for kopf, eintraege in ziele:
-        ziele_html += f'<p class="ziele-kopf">{kopf}</p><ol class="ziele-liste" start="{nr + 1}">'
+        ziele_html += f'<p class="term-kommentar"># {kopf.lower()}</p><ol class="term-ziele" start="{nr + 1}">'
         for anker_, titel, text in eintraege:
             nr += 1
-            ziele_html += f'<li><a class="ziel-nr" href="#{anker_}" aria-label="{T("Ziel", "Goal")} {nr}">{nr}</a><a class="ziel-titel" href="#{anker_}">{titel}</a><span class="ziel-text">{text}</span></li>'
+            ziele_html += (f'<li><a class="tz-nr" href="#{anker_}" aria-label="{T("Ziel", "Goal")} {nr}">[{nr}]</a>'
+                           f'<a class="tz-titel" href="#{anker_}">{titel.lower()}</a><span class="tz-text">{text}</span></li>')
         ziele_html += '</ol>'
     steckbrief = ('  <div class="term" role="group" aria-label="' + T("Steckbrief", "Fact sheet") + '"><div class="term-leiste" aria-hidden="true"><i></i><i></i><i></i><span>~/liberbench</span></div><div class="term-inhalt">'
                   '<p class="term-cmd" aria-hidden="true"><span class="term-prompt">$</span> cat ' + T("steckbrief", "factsheet") + '.txt</p><dl>'
                   + "".join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in sb_zeilen)
-                  + '</dl><p class="term-cmd" aria-hidden="true"><span class="term-prompt">$</span> <span class="term-cursor">▌</span></p></div></div>')
+                  + '</dl><p class="term-cmd" aria-hidden="true"><span class="term-prompt">$</span> cat ' + T("ziele", "goals") + '.txt</p>' + ziele_html
+                  + '<p class="term-cmd" aria-hidden="true"><span class="term-prompt">$</span> <span class="term-cursor">▌</span></p></div></div>')
     LB = lambda n: json.load(open(D.betriebsdatei(DATEN, n), encoding="utf-8"))   # Nachmessung auf dem Eigenbau, wo es sie gibt
     strom = LB("strom-faber.json")["phasen"]
     liber_tps = LB("strom-liber.json")["phasen"]["schreiben"]["tps"]   # die unzensierte Fassung im täglichen Einsatz
@@ -801,9 +803,8 @@ def seite(sp):
   <p class="dach">UGREEN iDX6011 Pro · {T("eGPU-Dock", "eGPU dock")} · Radeon RX 7900 XTX</p>
   <h1>{e(titel)}</h1>
   <p class="vorspann">{T("Ein großes Sprachmodell läuft lokal statt in einem Rechenzentrum – <span class=\"bs\">strikt ohne jegliche Cloud-Unterstützung</span>.", "A large language model runs locally instead of in a data centre – <span class=\"bs\">strictly without any cloud support</span>.")}</p>
-{steckbrief}
-  <div class="ziele">{ziele_html}</div>
   <figure class="szene"><img src="{basis}bilder/anlage.png?v={stempel("bilder/anlage.png")}" srcset="{basis}bilder/anlage.png?v={stempel("bilder/anlage.png")} 1x, {basis}bilder/anlage@2x.png?v={stempel("bilder/anlage@2x.png")} 2x" width="1032" height="336" alt="{T("Textgrafik: links das NAS mit sechs Einschüben, rechts das Dock mit der Grafikkarte und drei Lüftern, dazwischen das leuchtende OCuLink-Kabel.", "Text graphic: the NAS with six drive bays on the left, the dock with the graphics card and three fans on the right, the glowing OCuLink cable between them.")}"><figcaption><span class="name">{T("Projekt", "Project")}: Liberbench <span class="trenner">//</span> {T("Klug, unzensiert und privat: ein großes Sprachmodell im eigenen Haus, ohne Cloud", "Smart, uncensored and private: a large language model in your own home, no cloud")}</span></figcaption></figure>
+{steckbrief}
 </section>
 {ueberblick}
 {rumpf}

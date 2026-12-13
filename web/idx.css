@@ -226,17 +226,7 @@ main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;bord
 @media (max-width:640px){main>section:not(.auftakt):not(.hs){margin-top:64px}main>section:not(.auftakt):not(.hs) h3{margin-top:32px}}
 .vorspann .bs{color:var(--status-bernstein)}
 .hs-wert2{margin-top:8px}
-.ziele{margin:28px 0 0;max-width:960px}
-.ziele-kopf{font:500 11px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--bernstein);margin:0;padding:18px 0 8px;border-bottom:1px solid var(--linie)}
-.ziele-kopf:first-child{padding-top:0}
-.ziele-liste{list-style:none}
-.ziele-liste li{display:grid;grid-template-columns:2.4em 10em 1fr;gap:0 18px;align-items:baseline;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--linie) 55%,transparent);font-size:17px;line-height:1.5}
-.ziel-nr{font:italic 400 30px/1 "Instrument Serif",Georgia,serif;color:var(--bernstein);text-decoration:none}
-.ziel-titel{font-weight:700;color:var(--fett);text-decoration:none}
-.ziel-nr:hover,.ziel-titel:hover{color:var(--bernstein)}
-.ziel-text{color:var(--schrift)}
-@media (max-width:640px){.ziele-liste li{grid-template-columns:2em 1fr;font-size:16px}.ziel-text{grid-column:2}}
-.term{margin:26px 0 0;max-width:960px;background:var(--rille);border:1px solid var(--linie);border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--bernstein) 8%,transparent),0 18px 40px -24px rgba(0,0,0,.6)}
+.term{margin:0 0 8px;background:var(--rille);border:1px solid var(--linie);border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--bernstein) 8%,transparent),0 18px 40px -24px rgba(0,0,0,.6)}
 .term-leiste{display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--panel-2);border-bottom:1px solid var(--linie);font:500 11px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--gedaempft)}
 .term-leiste i{width:10px;height:10px;border-radius:50%;background:var(--linie)}
 .term-leiste i:first-child{background:var(--bernstein)}
@@ -251,3 +241,11 @@ main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;bord
 .term dd{color:var(--fett)}
 @media (prefers-reduced-motion:reduce){.term-cursor{animation:none}}
 @media (max-width:640px){.term-inhalt{font-size:13px;padding:12px 14px}.term dl{grid-template-columns:1fr;gap:0}.term dd{margin-bottom:6px}}
+.term-kommentar{margin:14px 0 4px;color:var(--schwach)}
+.term-ziele{list-style:none;margin:0 0 4px}
+.term-ziele li{display:grid;grid-template-columns:3.2ch 17ch 1fr;gap:0 14px;align-items:baseline;padding:3px 0}
+.tz-nr{color:var(--salbei);text-decoration:none}
+.tz-titel{color:var(--bernstein);text-decoration:none}
+.tz-nr:hover,.tz-titel:hover{color:var(--fett)}
+.tz-text{font:16px/1.55 "Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;color:var(--fett)}
+@media (max-width:640px){.term-ziele li{grid-template-columns:3.2ch 1fr;gap:0 10px;padding:5px 0}.tz-text{grid-column:2;font-size:15px}}
