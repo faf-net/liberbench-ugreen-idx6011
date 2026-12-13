@@ -1261,8 +1261,9 @@ def aufbau(d, sp):
     s.roh(f'<path d="M 592,{r5 + 58} V {UNTEN - 2}" fill="none" stroke="{STAHL}" stroke-width="1.2" stroke-dasharray="5,4" marker-start="url(#{pf}-s2)" marker-end="url(#{pf}-s2)"/>')   # Bridge <-> Proton Mail, beide Richtungen
     s.text(600, UNTEN - 9, T("verschlüsselt", "encrypted"), 8, STAHL, "mono", sperr="0.1em")
     pfeil(f"M 672,{r2 + 16} H 696 Q 704,{r2 + 16} 704,{r2 + 8} V {r1 + 52} Q 704,{r1 + 44} 712,{r1 + 44} H 734", fokus=True)   # llama-swap -> Sprachmodell
-    pfeil(f"M 672,{r2 + 40} H 696 Q 704,{r2 + 40} 704,{r2 + 48} V {r3 + 20} Q 704,{r3 + 28} 712,{r3 + 28} H 734")  # llama-swap -> ComfyUI
-    pfeil(f"M 734,{r5 + 28} H 696 Q 688,{r5 + 28} 688,{r5 + 20} V {r2 + 60} Q 688,{r2 + 52} 680,{r2 + 52} H 674")  # Paperless -> llama-swap (13.12.2026)
+    # rechts an der Weiche drei Anschlüsse im selben Abstand wie links (16, 28, 40)
+    pfeil(f"M 672,{r2 + 28} H 696 Q 704,{r2 + 28} 704,{r2 + 36} V {r3 + 20} Q 704,{r3 + 28} 712,{r3 + 28} H 734")  # llama-swap -> ComfyUI
+    pfeil(f"M 734,{r5 + 28} H 696 Q 688,{r5 + 28} 688,{r5 + 20} V {r2 + 48} Q 688,{r2 + 40} 680,{r2 + 40} H 674")  # Paperless -> llama-swap (13.12.2026)
     # draußen
     knoten(C_, OBEN, T("draußen", "outside"), T("Suchmaschinen", "Search engines"), T("über ein VPN", "through a VPN"), "extern")
     knoten(A_, r3, T("draußen", "outside"), T("Messenger-Dienst", "Messenger service"), T("z. B. Signal", "e.g. Signal"), "extern", w=128)
