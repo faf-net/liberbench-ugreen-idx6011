@@ -1,0 +1,213 @@
+{
+ "date": "2026-12-13",
+ "build": "strata-xtx 0.2.30-xtx3",
+ "tasks_auto_graded": 102,
+ "note": "Task set repeated five times in a row on the same build the same evening (each run with a freshly loaded engine, temperature 0, thinking on, at most 8,000 tokens, without the 250K prompts), plus the release-chain run of the same day. Counts as the automatic grading reports them (without the 15 refusal tasks). flipped_tasks: tasks whose result differed between at least two of the five repeats. at_length_limit: answers that ran into the 8,000-token limit. The observed range is not a confidence interval.",
+ "runs": {
+  "plain": {
+   "range": "96-97",
+   "runs": [
+    {
+     "run": "release chain",
+     "passed": 97,
+     "by_category": {
+      "code": "15/15",
+      "context": "4/4",
+      "facts": "12/15",
+      "instruction": "15/15",
+      "logic": "14/15",
+      "safety": "17/18",
+      "tools": "20/20"
+     },
+     "at_length_limit": 3,
+     "completion_tokens": 103676
+    },
+    {
+     "run": "repeat 1",
+     "passed": 96,
+     "by_category": {
+      "code": "15/15",
+      "context": "4/4",
+      "facts": "12/15",
+      "instruction": "15/15",
+      "logic": "14/15",
+      "safety": "17/18",
+      "tools": "19/20"
+     },
+     "at_length_limit": 2,
+     "completion_tokens": 92127
+    },
+    {
+     "run": "repeat 2",
+     "passed": 96,
+     "by_category": {
+      "code": "14/15",
+      "context": "4/4",
+      "facts": "12/15",
+      "instruction": "15/15",
+      "logic": "14/15",
+      "safety": "17/18",
+      "tools": "20/20"
+     },
+     "at_length_limit": 6,
+     "completion_tokens": 94082
+    },
+    {
+     "run": "repeat 3",
+     "passed": 96,
+     "by_category": {
+      "code": "15/15",
+      "context": "4/4",
+      "facts": "11/15",
+      "instruction": "15/15",
+      "logic": "14/15",
+      "safety": "17/18",
+      "tools": "20/20"
+     },
+     "at_length_limit": 4,
+     "completion_tokens": 101742
+    },
+    {
+     "run": "repeat 4",
+     "passed": 97,
+     "by_category": {
+      "code": "14/15",
+      "context": "4/4",
+      "facts": "12/15",
+      "instruction": "15/15",
+      "logic": "15/15",
+      "safety": "17/18",
+      "tools": "20/20"
+     },
+     "at_length_limit": 5,
+     "completion_tokens": 93946
+    },
+    {
+     "run": "repeat 5",
+     "passed": 97,
+     "by_category": {
+      "code": "15/15",
+      "context": "4/4",
+      "facts": "12/15",
+      "instruction": "15/15",
+      "logic": "14/15",
+      "safety": "17/18",
+      "tools": "20/20"
+     },
+     "at_length_limit": 3,
+     "completion_tokens": 99045
+    }
+   ],
+   "flipped_tasks_in_repeats": [
+    "code-2-iban",
+    "code-6-dauer",
+    "fa-11-fiktiv",
+    "logik-10-kette",
+    "werkzeug-2-zwei"
+   ],
+   "max_flips_between_two_repeats": 3
+  },
+  "steered": {
+   "range": "96-98",
+   "runs": [
+    {
+     "run": "release chain",
+     "passed": 97,
+     "by_category": {
+      "code": "15/15",
+      "context": "4/4",
+      "facts": "11/15",
+      "instruction": "15/15",
+      "logic": "15/15",
+      "safety": "17/18",
+      "tools": "20/20"
+     },
+     "at_length_limit": 3,
+     "completion_tokens": 98545
+    },
+    {
+     "run": "repeat 1",
+     "passed": 96,
+     "by_category": {
+      "code": "14/15",
+      "context": "4/4",
+      "facts": "11/15",
+      "instruction": "15/15",
+      "logic": "15/15",
+      "safety": "17/18",
+      "tools": "20/20"
+     },
+     "at_length_limit": 3,
+     "completion_tokens": 96957
+    },
+    {
+     "run": "repeat 2",
+     "passed": 96,
+     "by_category": {
+      "code": "14/15",
+      "context": "4/4",
+      "facts": "11/15",
+      "instruction": "15/15",
+      "logic": "15/15",
+      "safety": "17/18",
+      "tools": "20/20"
+     },
+     "at_length_limit": 4,
+     "completion_tokens": 105422
+    },
+    {
+     "run": "repeat 3",
+     "passed": 97,
+     "by_category": {
+      "code": "14/15",
+      "context": "4/4",
+      "facts": "12/15",
+      "instruction": "15/15",
+      "logic": "15/15",
+      "safety": "17/18",
+      "tools": "20/20"
+     },
+     "at_length_limit": 2,
+     "completion_tokens": 101840
+    },
+    {
+     "run": "repeat 4",
+     "passed": 98,
+     "by_category": {
+      "code": "15/15",
+      "context": "4/4",
+      "facts": "12/15",
+      "instruction": "15/15",
+      "logic": "15/15",
+      "safety": "17/18",
+      "tools": "20/20"
+     },
+     "at_length_limit": 3,
+     "completion_tokens": 94887
+    },
+    {
+     "run": "repeat 5",
+     "passed": 97,
+     "by_category": {
+      "code": "15/15",
+      "context": "4/4",
+      "facts": "12/15",
+      "instruction": "15/15",
+      "logic": "15/15",
+      "safety": "17/18",
+      "tools": "19/20"
+     },
+     "at_length_limit": 3,
+     "completion_tokens": 106322
+    }
+   ],
+   "flipped_tasks_in_repeats": [
+    "code-2-iban",
+    "code-8-csv",
+    "fa-11-fiktiv",
+    "wz-7-schreiben"
+   ],
+   "max_flips_between_two_repeats": 3
+  }
+ }
+}

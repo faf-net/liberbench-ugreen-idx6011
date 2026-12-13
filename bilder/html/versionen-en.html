@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>22 Strata releases on the same card, and my own build reads prompts 1.3 to 2.0 times as fast</title>
+  <title>23 Strata releases on the same card, and my own build reads prompts 1.3 to 2.0 times as fast</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,11 +17,11 @@
 <body>
   <div class="frame"><div class="scroll">
     <svg viewBox="0 0 960 636" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="versionen-en-title versionen-en-desc">
-      <title id="versionen-en-title">22 Strata releases on the same card, and my own build reads </title>
-      <desc id="versionen-en-desc">Chat and agent decode speed and prompt reading speed at 4K, 16K and 32K for Strata releases 0.2.0-beta to 0.2.29 on one RX 7900 XTX; decode stays within its scatter, prompt reading at 16K and 32K rises with 0.2.14 and holds since. My own build strata-xtx on 0.2.29 reads 1,601, 2,515 and 3,001 tokens per second at 4K, 16K and 32K.</desc>
+      <title id="versionen-en-title">23 Strata releases on the same card, and my own build reads </title>
+      <desc id="versionen-en-desc">Chat and agent decode speed and prompt reading speed at 4K, 16K and 32K for Strata releases 0.2.0-beta to 0.2.30 on one RX 7900 XTX; decode stays within its scatter, prompt reading at 16K and 32K rises with 0.2.14 and holds since. My own build strata-xtx on 0.2.30 reads 1,682, 2,537 and 3,138 tokens per second at 4K, 16K and 32K.</desc>
       <rect width="960" height="636" fill="#efeae1"/>
       <text x="72.0" y="36.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" font-weight="500" letter-spacing="0.16em">FLASH-NEXT 125B IQ3_XXS · RX 7900 XTX · TOOLS/STRATA_BENCH.PY --LONG</text>
-      <text x="72.0" y="68.0" fill="#171512" font-size="25" font-family="'Instrument Serif', Georgia, serif">22 Strata releases on the same card, and my own build reads prompts 1.3 to 2.0 times as fast</text>
+      <text x="72.0" y="68.0" fill="#171512" font-size="25" font-family="'Instrument Serif', Georgia, serif">23 Strata releases on the same card, and my own build reads prompts 1.3 to 2.0 times as fast</text>
       <text x="72.0" y="104.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" font-weight="500" letter-spacing="0.14em">A · DECODE · TOKENS/S</text>
       <text x="72.0" y="120.0" fill="#6a6258" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">median per release · higher is faster</text>
       <text x="64.0" y="387.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">0</text>
@@ -40,142 +40,148 @@
       <text x="84.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">0.2.</text>
       <line x1="96.0" y1="384.0" x2="96.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
       <text x="96.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">0β</text>
-      <line x1="110.5" y1="384.0" x2="110.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="110.5" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">1</text>
-      <line x1="125.0" y1="384.0" x2="125.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="125.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">2</text>
-      <line x1="139.4" y1="384.0" x2="139.4" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="139.4" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">3.1</text>
-      <line x1="153.9" y1="384.0" x2="153.9" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="153.9" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">8</text>
-      <line x1="168.4" y1="384.0" x2="168.4" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="168.4" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">11</text>
-      <line x1="182.9" y1="384.0" x2="182.9" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="182.9" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">12</text>
-      <line x1="197.3" y1="384.0" x2="197.3" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="197.3" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">13</text>
-      <line x1="211.8" y1="384.0" x2="211.8" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="211.8" y="400.0" fill="#2a2724" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle" font-weight="600">14</text>
-      <text x="211.8" y="411.0" fill="#6a6258" font-size="7.5" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" text-anchor="middle">to 18 Nov</text>
-      <line x1="226.3" y1="384.0" x2="226.3" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="226.3" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">15</text>
-      <line x1="240.8" y1="384.0" x2="240.8" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="240.8" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">16</text>
-      <line x1="255.2" y1="384.0" x2="255.2" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="255.2" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">17</text>
-      <line x1="269.7" y1="384.0" x2="269.7" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="269.7" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">18</text>
-      <line x1="284.2" y1="384.0" x2="284.2" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="284.2" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">19</text>
-      <line x1="298.7" y1="384.0" x2="298.7" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="298.7" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">20</text>
-      <line x1="313.1" y1="384.0" x2="313.1" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="313.1" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">21</text>
-      <line x1="327.6" y1="384.0" x2="327.6" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="327.6" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">22</text>
-      <line x1="342.1" y1="384.0" x2="342.1" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="342.1" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">23</text>
-      <line x1="356.6" y1="384.0" x2="356.6" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="356.6" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">24</text>
-      <line x1="371.0" y1="384.0" x2="371.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="371.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">25</text>
-      <line x1="385.5" y1="384.0" x2="385.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="385.5" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">28</text>
+      <line x1="109.8" y1="384.0" x2="109.8" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="109.8" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">1</text>
+      <line x1="123.6" y1="384.0" x2="123.6" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="123.6" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">2</text>
+      <line x1="137.5" y1="384.0" x2="137.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="137.5" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">3.1</text>
+      <line x1="151.3" y1="384.0" x2="151.3" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="151.3" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">8</text>
+      <line x1="165.1" y1="384.0" x2="165.1" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="165.1" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">11</text>
+      <line x1="178.9" y1="384.0" x2="178.9" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="178.9" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">12</text>
+      <line x1="192.7" y1="384.0" x2="192.7" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="192.7" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">13</text>
+      <line x1="206.5" y1="384.0" x2="206.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="206.5" y="400.0" fill="#2a2724" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle" font-weight="600">14</text>
+      <text x="206.5" y="411.0" fill="#6a6258" font-size="7.5" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" text-anchor="middle">to 18 Nov</text>
+      <line x1="220.4" y1="384.0" x2="220.4" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="220.4" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">15</text>
+      <line x1="234.2" y1="384.0" x2="234.2" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="234.2" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">16</text>
+      <line x1="248.0" y1="384.0" x2="248.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="248.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">17</text>
+      <line x1="261.8" y1="384.0" x2="261.8" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="261.8" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">18</text>
+      <line x1="275.6" y1="384.0" x2="275.6" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="275.6" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">19</text>
+      <line x1="289.5" y1="384.0" x2="289.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="289.5" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">20</text>
+      <line x1="303.3" y1="384.0" x2="303.3" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="303.3" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">21</text>
+      <line x1="317.1" y1="384.0" x2="317.1" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="317.1" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">22</text>
+      <line x1="330.9" y1="384.0" x2="330.9" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="330.9" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">23</text>
+      <line x1="344.7" y1="384.0" x2="344.7" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="344.7" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">24</text>
+      <line x1="358.5" y1="384.0" x2="358.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="358.5" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">25</text>
+      <line x1="372.4" y1="384.0" x2="372.4" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="372.4" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">28</text>
+      <line x1="386.2" y1="384.0" x2="386.2" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="386.2" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">29</text>
       <line x1="400.0" y1="384.0" x2="400.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="400.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">29</text>
+      <text x="400.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">30</text>
       <text x="400.0" y="411.0" fill="#6a6258" font-size="7.5" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" text-anchor="middle">base</text>
-      <polyline points="96.0,227.3 110.5,211.0 125.0,214.7 139.4,205.1 153.9,208.4 168.4,207.6 182.9,211.7 197.3,214.2 211.8,210.4 226.3,207.8 240.8,210.5 255.2,211.0 269.7,207.7 284.2,201.8 298.7,192.7 313.1,199.8 327.6,193.8 342.1,189.7 356.6,195.4 371.0,190.6 385.5,194.5 400.0,196.9" fill="none" stroke="#456579" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="96.0,227.3 109.8,211.0 123.6,214.7 137.5,205.1 151.3,208.4 165.1,207.6 178.9,211.7 192.7,214.2 206.5,210.4 220.4,207.8 234.2,210.5 248.0,211.0 261.8,207.7 275.6,201.8 289.5,192.7 303.3,199.8 317.1,193.8 330.9,189.7 344.7,195.4 358.5,190.6 372.4,194.5 386.2,196.9 400.0,191.5" fill="none" stroke="#456579" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       <circle cx="96.0" cy="227.3" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
       <text x="96.0" y="218.3" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">65.3</text>
-      <circle cx="110.5" cy="211.0" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="110.5" y="202.0" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.1</text>
-      <circle cx="125.0" cy="214.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="125.0" y="192.0" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">70.6</text>
-      <circle cx="139.4" cy="205.1" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="139.4" y="182.0" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">74.6</text>
-      <circle cx="153.9" cy="208.4" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="153.9" y="199.4" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">73.2</text>
-      <circle cx="168.4" cy="207.6" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="168.4" y="188.6" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">73.5</text>
-      <circle cx="182.9" cy="211.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="182.9" y="202.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">71.8</text>
-      <circle cx="197.3" cy="214.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="197.3" y="192.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">70.8</text>
-      <circle cx="211.8" cy="210.4" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="211.8" y="182.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.4</text>
-      <circle cx="226.3" cy="207.8" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="226.3" y="198.8" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">73.4</text>
-      <circle cx="240.8" cy="210.5" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="240.8" y="188.8" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.3</text>
-      <circle cx="255.2" cy="211.0" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="255.2" y="202.0" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.1</text>
-      <circle cx="269.7" cy="207.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="269.7" y="188.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">73.5</text>
-      <circle cx="284.2" cy="201.8" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="284.2" y="178.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">75.9</text>
-      <circle cx="298.7" cy="192.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="298.7" y="168.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">79.7</text>
-      <circle cx="313.1" cy="199.8" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="313.1" y="190.8" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">76.8</text>
-      <circle cx="327.6" cy="193.8" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="327.6" y="174.8" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">79.3</text>
-      <circle cx="342.1" cy="189.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="342.1" y="164.8" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">80.9</text>
-      <circle cx="356.6" cy="195.4" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="356.6" y="186.4" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">78.6</text>
-      <circle cx="371.0" cy="190.6" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="371.0" y="171.6" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">80.6</text>
-      <circle cx="385.5" cy="194.5" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="385.5" y="185.5" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">78.9</text>
-      <circle cx="400.0" cy="196.9" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <text x="400.0" y="175.5" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">78.0</text>
-      <polyline points="96.0,236.9 110.5,225.8 125.0,225.6 139.4,222.5 153.9,220.1 168.4,229.7 182.9,220.6 197.3,230.2 211.8,229.9 226.3,227.8 240.8,217.0 255.2,221.0 269.7,217.2 284.2,214.6 298.7,227.8 313.1,209.0 327.6,204.7 342.1,212.9 356.6,207.6 371.0,204.0 385.5,209.5 400.0,209.0" fill="none" stroke="#975b34" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="109.8" cy="211.0" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="109.8" y="202.0" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.1</text>
+      <circle cx="123.6" cy="214.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="123.6" y="192.0" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">70.6</text>
+      <circle cx="137.5" cy="205.1" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="137.5" y="182.0" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">74.6</text>
+      <circle cx="151.3" cy="208.4" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="151.3" y="199.4" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">73.2</text>
+      <circle cx="165.1" cy="207.6" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="165.1" y="188.6" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">73.5</text>
+      <circle cx="178.9" cy="211.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="178.9" y="202.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">71.8</text>
+      <circle cx="192.7" cy="214.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="192.7" y="192.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">70.8</text>
+      <circle cx="206.5" cy="210.4" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="206.5" y="182.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.4</text>
+      <circle cx="220.4" cy="207.8" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="220.4" y="198.8" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">73.4</text>
+      <circle cx="234.2" cy="210.5" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="234.2" y="188.8" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.3</text>
+      <circle cx="248.0" cy="211.0" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="248.0" y="202.0" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.1</text>
+      <circle cx="261.8" cy="207.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="261.8" y="188.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">73.5</text>
+      <circle cx="275.6" cy="201.8" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="275.6" y="178.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">75.9</text>
+      <circle cx="289.5" cy="192.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="289.5" y="168.7" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">79.7</text>
+      <circle cx="303.3" cy="199.8" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="303.3" y="190.8" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">76.8</text>
+      <circle cx="317.1" cy="193.8" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="317.1" y="174.8" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">79.3</text>
+      <circle cx="330.9" cy="189.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="330.9" y="164.8" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">80.9</text>
+      <circle cx="344.7" cy="195.4" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="344.7" y="186.4" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">78.6</text>
+      <circle cx="358.5" cy="190.6" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="358.5" y="171.6" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">80.6</text>
+      <circle cx="372.4" cy="194.5" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="372.4" y="185.5" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">78.9</text>
+      <circle cx="386.2" cy="196.9" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="386.2" y="175.5" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">78.0</text>
+      <circle cx="400.0" cy="191.5" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="400.0" y="165.5" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">80.2</text>
+      <polyline points="96.0,236.9 109.8,225.8 123.6,225.6 137.5,222.5 151.3,220.1 165.1,229.7 178.9,220.6 192.7,230.2 206.5,229.9 220.4,227.8 234.2,217.0 248.0,221.0 261.8,217.2 275.6,214.6 289.5,227.8 303.3,209.0 317.1,204.7 330.9,212.9 344.7,207.6 358.5,204.0 372.4,209.5 386.2,209.0 400.0,217.9" fill="none" stroke="#975b34" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       <circle cx="96.0" cy="236.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
       <text x="96.0" y="253.9" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">61.3</text>
-      <circle cx="110.5" cy="225.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="110.5" y="242.8" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">65.9</text>
-      <circle cx="125.0" cy="225.6" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="125.0" y="252.8" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">66.0</text>
-      <circle cx="139.4" cy="222.5" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="139.4" y="239.5" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">67.3</text>
-      <circle cx="153.9" cy="220.1" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="153.9" y="249.5" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">68.3</text>
-      <circle cx="168.4" cy="229.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="168.4" y="259.5" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">64.3</text>
-      <circle cx="182.9" cy="220.6" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="182.9" y="237.6" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">68.1</text>
-      <circle cx="197.3" cy="230.2" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="197.3" y="257.2" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">64.1</text>
-      <circle cx="211.8" cy="229.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="211.8" y="246.9" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">64.2</text>
-      <circle cx="226.3" cy="227.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="226.3" y="256.9" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">65.1</text>
-      <circle cx="240.8" cy="217.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="240.8" y="234.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">69.6</text>
-      <circle cx="255.2" cy="221.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="255.2" y="248.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">67.9</text>
-      <circle cx="269.7" cy="217.2" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="269.7" y="234.2" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">69.5</text>
-      <circle cx="284.2" cy="214.6" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="284.2" y="244.2" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">70.6</text>
-      <circle cx="298.7" cy="227.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="298.7" y="254.8" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">65.1</text>
-      <circle cx="313.1" cy="209.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="313.1" y="226.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.9</text>
-      <circle cx="327.6" cy="204.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="327.6" y="236.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">74.7</text>
-      <circle cx="342.1" cy="212.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="342.1" y="246.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">71.3</text>
-      <circle cx="356.6" cy="207.6" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="356.6" y="224.6" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">73.5</text>
-      <circle cx="371.0" cy="204.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="371.0" y="234.6" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">75.0</text>
-      <circle cx="385.5" cy="209.5" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="385.5" y="244.6" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.7</text>
-      <circle cx="400.0" cy="209.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <text x="400.0" y="226.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.9</text>
-      <text x="412.0" y="193.5" fill="#456579" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">agent</text>
-      <text x="412.0" y="219.5" fill="#975b34" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">chat</text>
+      <circle cx="109.8" cy="225.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="109.8" y="242.8" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">65.9</text>
+      <circle cx="123.6" cy="225.6" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="123.6" y="252.8" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">66.0</text>
+      <circle cx="137.5" cy="222.5" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="137.5" y="239.5" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">67.3</text>
+      <circle cx="151.3" cy="220.1" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="151.3" y="249.5" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">68.3</text>
+      <circle cx="165.1" cy="229.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="165.1" y="259.5" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">64.3</text>
+      <circle cx="178.9" cy="220.6" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="178.9" y="237.6" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">68.1</text>
+      <circle cx="192.7" cy="230.2" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="192.7" y="257.2" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">64.1</text>
+      <circle cx="206.5" cy="229.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="206.5" y="246.9" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">64.2</text>
+      <circle cx="220.4" cy="227.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="220.4" y="256.9" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">65.1</text>
+      <circle cx="234.2" cy="217.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="234.2" y="234.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">69.6</text>
+      <circle cx="248.0" cy="221.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="248.0" y="248.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">67.9</text>
+      <circle cx="261.8" cy="217.2" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="261.8" y="234.2" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">69.5</text>
+      <circle cx="275.6" cy="214.6" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="275.6" y="244.2" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">70.6</text>
+      <circle cx="289.5" cy="227.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="289.5" y="254.8" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">65.1</text>
+      <circle cx="303.3" cy="209.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="303.3" y="226.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.9</text>
+      <circle cx="317.1" cy="204.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="317.1" y="236.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">74.7</text>
+      <circle cx="330.9" cy="212.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="330.9" y="246.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">71.3</text>
+      <circle cx="344.7" cy="207.6" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="344.7" y="224.6" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">73.5</text>
+      <circle cx="358.5" cy="204.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="358.5" y="234.6" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">75.0</text>
+      <circle cx="372.4" cy="209.5" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="372.4" y="244.6" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.7</text>
+      <circle cx="386.2" cy="209.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="386.2" y="226.0" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">72.9</text>
+      <circle cx="400.0" cy="217.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="400.0" y="244.9" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">69.2</text>
+      <text x="412.0" y="195.0" fill="#456579" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">agent</text>
+      <text x="412.0" y="221.4" fill="#975b34" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">chat</text>
       <text x="544.0" y="104.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" font-weight="500" letter-spacing="0.14em">B · PROMPT READING · TOKENS/S</text>
       <text x="544.0" y="120.0" fill="#6a6258" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">by prompt length · higher is faster</text>
       <text x="536.0" y="387.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">0</text>
@@ -198,193 +204,201 @@
       <text x="556.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">0.2.</text>
       <line x1="568.0" y1="384.0" x2="568.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
       <text x="568.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">0β</text>
-      <line x1="582.5" y1="384.0" x2="582.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="582.5" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">1</text>
-      <line x1="597.0" y1="384.0" x2="597.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="597.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">2</text>
-      <line x1="611.4" y1="384.0" x2="611.4" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="611.4" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">3.1</text>
-      <line x1="625.9" y1="384.0" x2="625.9" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="625.9" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">8</text>
-      <line x1="640.4" y1="384.0" x2="640.4" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="640.4" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">11</text>
-      <line x1="654.9" y1="384.0" x2="654.9" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="654.9" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">12</text>
-      <line x1="669.3" y1="384.0" x2="669.3" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="669.3" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">13</text>
-      <line x1="683.8" y1="384.0" x2="683.8" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="683.8" y="400.0" fill="#2a2724" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle" font-weight="600">14</text>
-      <text x="683.8" y="411.0" fill="#6a6258" font-size="7.5" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" text-anchor="middle">to 18 Nov</text>
-      <line x1="698.3" y1="384.0" x2="698.3" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="698.3" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">15</text>
-      <line x1="712.8" y1="384.0" x2="712.8" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="712.8" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">16</text>
-      <line x1="727.2" y1="384.0" x2="727.2" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="727.2" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">17</text>
-      <line x1="741.7" y1="384.0" x2="741.7" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="741.7" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">18</text>
-      <line x1="756.2" y1="384.0" x2="756.2" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="756.2" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">19</text>
-      <line x1="770.7" y1="384.0" x2="770.7" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="770.7" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">20</text>
-      <line x1="785.1" y1="384.0" x2="785.1" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="785.1" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">21</text>
-      <line x1="799.6" y1="384.0" x2="799.6" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="799.6" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">22</text>
-      <line x1="814.1" y1="384.0" x2="814.1" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="814.1" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">23</text>
-      <line x1="828.6" y1="384.0" x2="828.6" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="828.6" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">24</text>
-      <line x1="843.0" y1="384.0" x2="843.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="843.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">25</text>
-      <line x1="857.5" y1="384.0" x2="857.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="857.5" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">28</text>
+      <line x1="581.8" y1="384.0" x2="581.8" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="581.8" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">1</text>
+      <line x1="595.6" y1="384.0" x2="595.6" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="595.6" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">2</text>
+      <line x1="609.5" y1="384.0" x2="609.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="609.5" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">3.1</text>
+      <line x1="623.3" y1="384.0" x2="623.3" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="623.3" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">8</text>
+      <line x1="637.1" y1="384.0" x2="637.1" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="637.1" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">11</text>
+      <line x1="650.9" y1="384.0" x2="650.9" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="650.9" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">12</text>
+      <line x1="664.7" y1="384.0" x2="664.7" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="664.7" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">13</text>
+      <line x1="678.5" y1="384.0" x2="678.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="678.5" y="400.0" fill="#2a2724" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle" font-weight="600">14</text>
+      <text x="678.5" y="411.0" fill="#6a6258" font-size="7.5" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" text-anchor="middle">to 18 Nov</text>
+      <line x1="692.4" y1="384.0" x2="692.4" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="692.4" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">15</text>
+      <line x1="706.2" y1="384.0" x2="706.2" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="706.2" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">16</text>
+      <line x1="720.0" y1="384.0" x2="720.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="720.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">17</text>
+      <line x1="733.8" y1="384.0" x2="733.8" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="733.8" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">18</text>
+      <line x1="747.6" y1="384.0" x2="747.6" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="747.6" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">19</text>
+      <line x1="761.5" y1="384.0" x2="761.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="761.5" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">20</text>
+      <line x1="775.3" y1="384.0" x2="775.3" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="775.3" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">21</text>
+      <line x1="789.1" y1="384.0" x2="789.1" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="789.1" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">22</text>
+      <line x1="802.9" y1="384.0" x2="802.9" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="802.9" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">23</text>
+      <line x1="816.7" y1="384.0" x2="816.7" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="816.7" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">24</text>
+      <line x1="830.5" y1="384.0" x2="830.5" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="830.5" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">25</text>
+      <line x1="844.4" y1="384.0" x2="844.4" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="844.4" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">28</text>
+      <line x1="858.2" y1="384.0" x2="858.2" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="858.2" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">29</text>
       <line x1="872.0" y1="384.0" x2="872.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
-      <text x="872.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">29</text>
+      <text x="872.0" y="400.0" fill="#6a6258" font-size="7.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">30</text>
       <text x="872.0" y="411.0" fill="#6a6258" font-size="7.5" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" text-anchor="middle">base</text>
-      <polyline points="568.0,279.2 582.5,280.3 597.0,279.3 611.4,277.4 625.9,281.2 640.4,278.9 654.9,279.7 669.3,279.7 683.8,265.5 698.3,266.0 712.8,270.8 727.2,268.1 741.7,267.6 756.2,257.8 770.7,257.6 785.1,193.9 799.6,187.8 814.1,175.9 828.6,185.8 843.0,179.2 857.5,178.7 872.0,190.0" fill="none" stroke="#4e716a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="568.0,279.2 581.8,280.3 595.6,279.3 609.5,277.4 623.3,281.2 637.1,278.9 650.9,279.7 664.7,279.7 678.5,265.5 692.4,266.0 706.2,270.8 720.0,268.1 733.8,267.6 747.6,257.8 761.5,257.6 775.3,193.9 789.1,187.8 802.9,175.9 816.7,185.8 830.5,179.2 844.4,178.7 858.2,190.0 872.0,184.2" fill="none" stroke="#4e716a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       <circle cx="568.0" cy="279.2" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="582.5" cy="280.3" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="597.0" cy="279.3" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="611.4" cy="277.4" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="625.9" cy="281.2" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="640.4" cy="278.9" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="654.9" cy="279.7" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="669.3" cy="279.7" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="683.8" cy="265.5" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="698.3" cy="266.0" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="712.8" cy="270.8" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="727.2" cy="268.1" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="741.7" cy="267.6" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="756.2" cy="257.8" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="770.7" cy="257.6" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="785.1" cy="193.9" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="799.6" cy="187.8" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="814.1" cy="175.9" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="828.6" cy="185.8" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="843.0" cy="179.2" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="857.5" cy="178.7" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <circle cx="872.0" cy="190.0" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
-      <line x1="872.0" y1="185.0" x2="872.0" y2="132.8" stroke="#4e716a" stroke-width="1" stroke-dasharray="2,3"/>
-      <polyline points="712.8,156.9 727.2,139.9 741.7,139.6 756.2,122.2 770.7,122.3 785.1,122.7 799.6,121.2 814.1,106.0 828.6,118.2 843.0,114.0 857.5,112.9 872.0,126.8" fill="none" stroke="#4e716a" stroke-width="1.4" stroke-dasharray="4,3"/>
-      <path d="M712.8,151.9 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <path d="M727.2,134.9 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <path d="M741.7,134.6 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <path d="M756.2,117.2 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <path d="M770.7,117.3 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <path d="M785.1,117.7 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <path d="M799.6,116.2 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <path d="M814.1,101.0 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <path d="M828.6,113.2 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <path d="M843.0,109.0 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <path d="M857.5,107.9 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <path d="M872.0,121.8 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
-      <polyline points="568.0,280.5 582.5,280.8 597.0,280.2 611.4,279.6 625.9,280.2 640.4,280.1 654.9,281.2 669.3,280.9 683.8,265.0 698.3,264.4 712.8,267.7 727.2,264.9 741.7,265.3 756.2,254.5 770.7,255.2 785.1,214.3 799.6,212.6 814.1,211.9 828.6,213.5 843.0,214.1 857.5,213.2 872.0,213.1" fill="none" stroke="#456579" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="581.8" cy="280.3" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="595.6" cy="279.3" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="609.5" cy="277.4" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="623.3" cy="281.2" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="637.1" cy="278.9" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="650.9" cy="279.7" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="664.7" cy="279.7" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="678.5" cy="265.5" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="692.4" cy="266.0" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="706.2" cy="270.8" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="720.0" cy="268.1" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="733.8" cy="267.6" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="747.6" cy="257.8" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="761.5" cy="257.6" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="775.3" cy="193.9" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="789.1" cy="187.8" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="802.9" cy="175.9" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="816.7" cy="185.8" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="830.5" cy="179.2" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="844.4" cy="178.7" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="858.2" cy="190.0" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="872.0" cy="184.2" r="3.5" fill="#efeae1" stroke="#4e716a" stroke-width="1.6"/>
+      <line x1="872.0" y1="179.2" x2="872.0" y2="121.0" stroke="#4e716a" stroke-width="1" stroke-dasharray="2,3"/>
+      <polyline points="706.2,156.9 720.0,139.9 733.8,139.6 747.6,122.2 761.5,122.3 775.3,122.7 789.1,121.2 802.9,106.0 816.7,118.2 830.5,114.0 844.4,112.9 858.2,126.8 872.0,115.0" fill="none" stroke="#4e716a" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <path d="M706.2,151.9 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M720.0,134.9 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M733.8,134.6 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M747.6,117.2 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M761.5,117.3 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M775.3,117.7 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M789.1,116.2 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M802.9,101.0 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M816.7,113.2 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M830.5,109.0 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M844.4,107.9 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M858.2,121.8 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <path d="M872.0,110.0 l5,5 l-5,5 l-5,-5 z" fill="#4e716a" stroke="#efeae1" stroke-width="1"/>
+      <polyline points="568.0,280.5 581.8,280.8 595.6,280.2 609.5,279.6 623.3,280.2 637.1,280.1 650.9,281.2 664.7,280.9 678.5,265.0 692.4,264.4 706.2,267.7 720.0,264.9 733.8,265.3 747.6,254.5 761.5,255.2 775.3,214.3 789.1,212.6 802.9,211.9 816.7,213.5 830.5,214.1 844.4,213.2 858.2,213.1 872.0,213.6" fill="none" stroke="#456579" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       <circle cx="568.0" cy="280.5" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="582.5" cy="280.8" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="597.0" cy="280.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="611.4" cy="279.6" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="625.9" cy="280.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="640.4" cy="280.1" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="654.9" cy="281.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="669.3" cy="280.9" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="683.8" cy="265.0" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="698.3" cy="264.4" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="712.8" cy="267.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="727.2" cy="264.9" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="741.7" cy="265.3" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="756.2" cy="254.5" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="770.7" cy="255.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="785.1" cy="214.3" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="799.6" cy="212.6" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="814.1" cy="211.9" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="828.6" cy="213.5" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="843.0" cy="214.1" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="857.5" cy="213.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <circle cx="872.0" cy="213.1" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
-      <line x1="872.0" y1="208.1" x2="872.0" y2="174.4" stroke="#456579" stroke-width="1" stroke-dasharray="2,3"/>
-      <polyline points="712.8,187.3 727.2,171.4 741.7,171.5 756.2,167.3 770.7,167.6 785.1,168.8 799.6,167.9 814.1,166.0 828.6,167.3 843.0,166.5 857.5,168.2 872.0,168.4" fill="none" stroke="#456579" stroke-width="1.4" stroke-dasharray="4,3"/>
-      <path d="M712.8,182.3 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <path d="M727.2,166.4 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <path d="M741.7,166.5 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <path d="M756.2,162.3 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <path d="M770.7,162.6 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <path d="M785.1,163.8 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <path d="M799.6,162.9 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <path d="M814.1,161.0 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <path d="M828.6,162.3 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <path d="M843.0,161.5 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <path d="M857.5,163.2 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <path d="M872.0,163.4 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <polyline points="568.0,320.5 582.5,320.4 597.0,320.9 611.4,316.2 625.9,316.7 640.4,317.1 654.9,317.0 669.3,317.0 683.8,316.4 698.3,316.7 712.8,316.9 727.2,316.7 741.7,316.6 756.2,311.4 770.7,313.9 785.1,311.7 799.6,311.8 814.1,311.5 828.6,311.8 843.0,311.4 857.5,311.5 872.0,311.8" fill="none" stroke="#975b34" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="581.8" cy="280.8" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="595.6" cy="280.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="609.5" cy="279.6" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="623.3" cy="280.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="637.1" cy="280.1" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="650.9" cy="281.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="664.7" cy="280.9" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="678.5" cy="265.0" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="692.4" cy="264.4" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="706.2" cy="267.7" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="720.0" cy="264.9" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="733.8" cy="265.3" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="747.6" cy="254.5" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="761.5" cy="255.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="775.3" cy="214.3" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="789.1" cy="212.6" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="802.9" cy="211.9" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="816.7" cy="213.5" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="830.5" cy="214.1" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="844.4" cy="213.2" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="858.2" cy="213.1" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="872.0" cy="213.6" r="3.5" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <line x1="872.0" y1="208.6" x2="872.0" y2="172.5" stroke="#456579" stroke-width="1" stroke-dasharray="2,3"/>
+      <polyline points="706.2,187.3 720.0,171.4 733.8,171.5 747.6,167.3 761.5,167.6 775.3,168.8 789.1,167.9 802.9,166.0 816.7,167.3 830.5,166.5 844.4,168.2 858.2,168.4 872.0,166.5" fill="none" stroke="#456579" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <path d="M706.2,182.3 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M720.0,166.4 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M733.8,166.5 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M747.6,162.3 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M761.5,162.6 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M775.3,163.8 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M789.1,162.9 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M802.9,161.0 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M816.7,162.3 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M830.5,161.5 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M844.4,163.2 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M858.2,163.4 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <path d="M872.0,161.5 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
+      <polyline points="568.0,320.5 581.8,320.4 595.6,320.9 609.5,316.2 623.3,316.7 637.1,317.1 650.9,317.0 664.7,317.0 678.5,316.4 692.4,316.7 706.2,316.9 720.0,316.7 733.8,316.6 747.6,311.4 761.5,313.9 775.3,311.7 789.1,311.8 802.9,311.5 816.7,311.8 830.5,311.4 844.4,311.5 858.2,311.8 872.0,311.5" fill="none" stroke="#975b34" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       <circle cx="568.0" cy="320.5" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="582.5" cy="320.4" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="597.0" cy="320.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="611.4" cy="316.2" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="625.9" cy="316.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="640.4" cy="317.1" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="654.9" cy="317.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="669.3" cy="317.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="683.8" cy="316.4" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="698.3" cy="316.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="712.8" cy="316.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="727.2" cy="316.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="741.7" cy="316.6" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="756.2" cy="311.4" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="770.7" cy="313.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="785.1" cy="311.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="799.6" cy="311.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="814.1" cy="311.5" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="828.6" cy="311.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="843.0" cy="311.4" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="857.5" cy="311.5" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <circle cx="872.0" cy="311.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
-      <line x1="872.0" y1="306.8" x2="872.0" y2="252.8" stroke="#975b34" stroke-width="1" stroke-dasharray="2,3"/>
-      <polyline points="712.8,243.0 727.2,248.9 741.7,243.4 756.2,245.6 770.7,238.8 785.1,244.7 799.6,239.5 814.1,238.9 828.6,241.2 843.0,239.2 857.5,239.5 872.0,246.8" fill="none" stroke="#975b34" stroke-width="1.4" stroke-dasharray="4,3"/>
-      <path d="M712.8,238.0 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <path d="M727.2,243.9 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <path d="M741.7,238.4 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <path d="M756.2,240.6 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <path d="M770.7,233.8 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <path d="M785.1,239.7 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <path d="M799.6,234.5 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <path d="M814.1,233.9 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <path d="M828.6,236.2 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <path d="M843.0,234.2 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <path d="M857.5,234.5 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <path d="M872.0,241.8 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
-      <text x="884.0" y="125.8" fill="#4e716a" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">32K</text>
-      <text x="884.0" y="136.8" fill="#4e716a" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">3,001</text>
-      <text x="884.0" y="167.4" fill="#456579" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">16K</text>
-      <text x="884.0" y="178.4" fill="#456579" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">2,515</text>
-      <text x="884.0" y="245.8" fill="#975b34" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">4K</text>
-      <text x="884.0" y="256.8" fill="#975b34" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">1,601</text>
-      <text x="884.0" y="104.8" fill="#2a2724" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" font-weight="600">strata-xtx</text>
-      <text x="884.0" y="228.1" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">2,263 · 1,994</text>
-      <path d="M747.2,243.1 l5,5 l-5,5 l-5,-5 z" fill="#efeae1" stroke="#9c4d40" stroke-width="1.4"/>
-      <line x1="747.2" y1="254.1" x2="747.2" y2="287.4" stroke="#9c4d40" stroke-width="1" stroke-dasharray="2,2"/>
-      <text x="742.2" y="297.4" fill="#9c4d40" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end" font-weight="600">0.2.19 with the old patch: 16K only 1,586</text>
-      <text x="742.2" y="309.4" fill="#9c4d40" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">RAM guard brakes · 0.2.19-xtx3 fixes it</text>
-      <text x="884.0" y="314.8" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">843</text>
+      <circle cx="581.8" cy="320.4" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="595.6" cy="320.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="609.5" cy="316.2" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="623.3" cy="316.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="637.1" cy="317.1" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="650.9" cy="317.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="664.7" cy="317.0" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="678.5" cy="316.4" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="692.4" cy="316.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="706.2" cy="316.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="720.0" cy="316.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="733.8" cy="316.6" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="747.6" cy="311.4" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="761.5" cy="313.9" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="775.3" cy="311.7" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="789.1" cy="311.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="802.9" cy="311.5" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="816.7" cy="311.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="830.5" cy="311.4" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="844.4" cy="311.5" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="858.2" cy="311.8" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="872.0" cy="311.5" r="3.5" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <line x1="872.0" y1="306.5" x2="872.0" y2="245.8" stroke="#975b34" stroke-width="1" stroke-dasharray="2,3"/>
+      <polyline points="706.2,243.0 720.0,248.9 733.8,243.4 747.6,245.6 761.5,238.8 775.3,244.7 789.1,239.5 802.9,238.9 816.7,241.2 830.5,239.2 844.4,239.5 858.2,246.8 872.0,239.8" fill="none" stroke="#975b34" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <path d="M706.2,238.0 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M720.0,243.9 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M733.8,238.4 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M747.6,240.6 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M761.5,233.8 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M775.3,239.7 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M789.1,234.5 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M802.9,233.9 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M816.7,236.2 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M830.5,234.2 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M844.4,234.5 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M858.2,241.8 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <path d="M872.0,234.8 l5,5 l-5,5 l-5,-5 z" fill="#975b34" stroke="#efeae1" stroke-width="1"/>
+      <text x="884.0" y="114.0" fill="#4e716a" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">32K</text>
+      <text x="884.0" y="125.0" fill="#4e716a" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">3,138</text>
+      <text x="884.0" y="165.5" fill="#456579" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">16K</text>
+      <text x="884.0" y="176.5" fill="#456579" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">2,537</text>
+      <text x="884.0" y="238.8" fill="#975b34" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">4K</text>
+      <text x="884.0" y="249.8" fill="#975b34" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">1,682</text>
+      <text x="884.0" y="93.0" fill="#2a2724" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" font-weight="600">strata-xtx</text>
+      <text x="884.0" y="228.6" fill="#456579" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">2,332 · 1,988</text>
+      <path d="M738.6,243.1 l5,5 l-5,5 l-5,-5 z" fill="#efeae1" stroke="#9c4d40" stroke-width="1.4"/>
+      <line x1="738.6" y1="254.1" x2="738.6" y2="325.7" stroke="#9c4d40" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="768.1" y="337.7" fill="#9c4d40" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end" font-weight="600">0.2.19 with the old patch: 16K only 1,586</text>
+      <text x="768.1" y="349.7" fill="#9c4d40" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">RAM guard brakes · 0.2.19-xtx3 fixes it</text>
+      <text x="884.0" y="314.5" fill="#975b34" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">846</text>
       <text x="96.0" y="344.0" fill="#2a2724" font-size="15" font-family="'Instrument Serif', Georgia, serif" font-style="italic">0.2.1&#x27;s worker plan for hybrid CPUs lifted decode.</text>
       <line x1="40.0" y1="424.0" x2="920.0" y2="424.0" stroke="#2a2724" stroke-opacity="0.14" stroke-width="0.8"/>
       <polyline points="72.0,446.0 88.0,446.0" fill="none" stroke="#456579" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       <circle cx="80.0" cy="446.0" r="3" fill="#456579" stroke="#456579" stroke-width="1.6"/>
       <text x="96.0" y="450.0" fill="#2a2724" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">Strata releases, unchanged</text>
       <path d="M275.0,441.0 l5,5 l-5,5 l-5,-5 z" fill="#456579" stroke="#efeae1" stroke-width="1"/>
-      <text x="291.0" y="450.0" fill="#2a2724" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">my own build strata-xtx, 0.2.16-xtx1 to 0.2.29-xtx3</text>
+      <text x="291.0" y="450.0" fill="#2a2724" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">my own build strata-xtx, 0.2.16-xtx1 to 0.2.30-xtx3</text>
       <path d="M607.5,441.0 l5,5 l-5,5 l-5,-5 z" fill="#efeae1" stroke="#9c4d40" stroke-width="1.4"/>
       <text x="623.5" y="450.0" fill="#2a2724" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">0.2.19 with the old patch (comparison test)</text>
       <text x="72.0" y="472.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">median per run · from 0.2.3.1: --kv-resident 32768 and 9 GiB conversation cache</text>
       <text x="72.0" y="486.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">0.2.8 measured with the NAS services stopped, from 0.2.11 with them running · 0.2.14: median of four runs</text>
       <text x="72.0" y="500.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">0.2.15: three runs alternating with 0.2.14 on 16 Nov</text>
       <text x="72.0" y="514.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">0.2.16 to 0.2.25: three runs each alternating with my own build on 19, 21, 22 Nov (midday), 22 Nov (evening), 23, 24, 26, 29 Nov, 2 Dec and 3/4 Dec</text>
-      <text x="72.0" y="528.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">0.2.28 on 5 Dec, 0.2.29 and my own build: three runs each, alternating, on 8 Dec · release 0.2.23 on Linux: engine 0.1.69 as in 0.2.22, control 0.1.70</text>
-      <text x="72.0" y="542.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">0.2.24 in use for three hours only</text>
-      <text x="72.0" y="556.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">0.2.26 and 0.2.27 are not in the chart: the engine for this model stays 0.1.73 as in 0.2.25, in 0.2.28 and 0.2.29 too</text>
+      <text x="72.0" y="528.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">0.2.28 and 0.2.29 on 5 and 8 Dec, 0.2.30 and my own build: three runs each, alternating, on 13 Dec</text>
+      <text x="72.0" y="542.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">release 0.2.23 on Linux: engine 0.1.69 as in 0.2.22, control 0.1.70 · 0.2.24 in use for three hours only</text>
+      <text x="72.0" y="556.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">0.2.26 and 0.2.27 are not in the chart: the engine for this model stays 0.1.73 as in 0.2.25, in 0.2.28 to 0.2.30 too</text>
       <text x="72.0" y="570.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">open diamond: my previous patch unchanged on 0.2.19, 16K from the comparison test (same order as strata_bench 16K)</text>
-      <text x="72.0" y="584.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">releases were in use up to 0.2.14 (until 18 Nov 2026) · since then my own build runs, now as 0.2.29-xtx3</text>
-      <text x="72.0" y="598.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">decode of the own build in the same runs: chat 82.5, agent 86.4 tokens/s</text>
+      <text x="72.0" y="584.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">releases were in use up to 0.2.14 (until 18 Nov 2026) · since then my own build runs, now as 0.2.30-xtx3</text>
+      <text x="72.0" y="598.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">decode of the own build in the same runs: chat 79.5, agent 87.1 tokens/s</text>
       <text x="72.0" y="612.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">data: messen/daten/&lt;date&gt;-v&lt;release&gt;/strata-bench*/ and &lt;date&gt;-strata-xtx-&lt;release&gt;/strata-bench-alternating/</text>
     </svg>
   </div></div>

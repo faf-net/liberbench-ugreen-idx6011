@@ -116,7 +116,7 @@ function Anlage(canvas, s, schlicht) {   // schlicht: ohne Beschriftungen, für 
   C.font = '700 ' + Math.round(12 * k) + 'px "JetBrains Mono", Consolas, monospace'; C.textAlign = 'center';
   for (var z = 0; z < 6; z++) marke('0' + (z + 1), TX + z * TA + TB / 2, NY + 40, '#0d0c0b');
   C.font = '700 ' + Math.round(8 * k) + 'px "JetBrains Mono", Consolas, monospace';
-  marke('86', DX + 11, NY + 27, '#f5f1eb');   // Schreibtempo bis 86 T/s (0.2.29-xtx3, Agent 86,4 im Wechsel, 08.12.2026)
+  marke('87', DX + 11, NY + 27, '#f5f1eb');   // Schreibtempo bis 87 T/s (0.2.30-xtx3, Agent 87,1 im Wechsel, 13.12.2026)
   C.font = '500 ' + Math.round(6 * k) + 'px "JetBrains Mono", Consolas, monospace';
   marke('T/s', DX + 11, NY + 37, '#a49c90');
   C.textAlign = 'start';
