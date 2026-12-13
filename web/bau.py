@@ -831,7 +831,7 @@ def seite(sp):
 {rumpf}
 </main>
 <footer>
-  <p>{T("Projekt", "Project")}: Liberbench · <a href="{readme}">github.com/faf-net/liberbench-ugreen-idx6011</a> · MIT · {T("Stand", "build")} {time.strftime("%d.%m.%Y" if not en else "%d %b %Y")}{" · " + stand() if stand() else ""} · <a href="../">faf.net</a></p>
+  <p>{T("Projekt", "Project")}: Liberbench · <a href="{readme}">github.com/faf-net/liberbench-ugreen-idx6011</a> · MIT · {T("Stand", "build")} {time.strftime("%d.%m.%Y" if not en else "%d %b %Y")}{" · " + stand() if stand() else ""} · <a href="../">faf.net</a> · <a href="../?lang={T('de', 'en')}#pgp">{T("Kontakt", "Contact")}</a></p>
   <p class="eof">[ EOF ]</p>
 </footer>
 </body>
