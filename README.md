@@ -479,7 +479,7 @@ they are still in use (`kfd_device_queue_manager.c … uninitialize`), and a ker
 `kernel.panic_on_oops=1` and `kernel.panic=3`, so the whole NAS restarts three seconds later. Reproduced three
 times. Fixed upstream in Linux `6cca686dfce7` (7.0) and `81665e35f143` (7.1).
 
-**My mitigation:** llama-swap unloads the model after 30 minutes idle (`globalTTL: 1800`). With no model loaded,
+**My mitigation:** llama-swap unloads the model after 60 minutes idle (`globalTTL: 3600`). With no model loaded,
 the iDX survives a dropout; the card is then gone until the next reboot.
 
 **Still present in UGOS 1.21 (tested 2 Nov 2026)**, the kernel is still 6.18.15; the re-test up to the kernel panic is described in [docs/geschichte.md](docs/geschichte.md#dock-dropout-on-ugos-121-the-re-test-of-2-nov-2026).
@@ -560,7 +560,7 @@ Compiling took 83 s; downloading takes longer.
 ```
   konfig/arbeit.json            Flash-Next IQ3_XXS, 256k, reasoning effort high
   konfig/schnell.json           Flash-Next IQ2_XS
-  konfig/llama-swap.yaml        one endpoint, one model at a time, unload after 30 min
+  konfig/llama-swap.yaml        one endpoint, one model at a time, unload after 60 min
   konfig/strata-xtx-0.2.30/     what runs today: launch configs without switches, with the sampling block, and llama-swap macro for my own build strata-xtx 0.2.30-xtx3
   konfig/strata-xtx-0.2.29/     the same for 0.2.29-xtx3 (in use from 8 Dec to 13 Dec 2026)
   konfig/strata-xtx-<version>/  the same for each release before, 0.2.28 to 0.2.16, with the times in use in docs/geschichte.md

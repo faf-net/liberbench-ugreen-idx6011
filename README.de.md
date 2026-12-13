@@ -480,7 +480,7 @@ Rechen-Warteschlangen ab, obwohl sie noch benutzt werden (`kfd_device_queue_mana
 ein Kernel-Oops. UGOS setzt `kernel.panic_on_oops=1` und `kernel.panic=3`, also startet das ganze NAS 3 Sekunden
 später neu. Bei mir dreimal reproduziert. Upstream behoben mit Linux `6cca686dfce7` (7.0) und `81665e35f143` (7.1).
 
-**Meine Gegenmaßnahme:** llama-swap entlädt das Modell nach 30 Minuten Leerlauf (`globalTTL: 1800`). Ohne
+**Meine Gegenmaßnahme:** llama-swap entlädt das Modell nach 60 Minuten Leerlauf (`globalTTL: 3600`). Ohne
 geladenes Modell übersteht die iDX einen Abriss, die Karte ist dann aber bis zum nächsten Neustart weg.
 
 **Unter UGOS 1.21 unverändert (getestet am 02.11.2026)**, der Kernel ist weiter 6.18.15; den Nachtest bis zur Kernel-Panik beschreibt [docs/geschichte.de.md](docs/geschichte.de.md#dock-abriss-unter-ugos-121-der-nachtest-vom-02112026).
@@ -561,7 +561,7 @@ Das Image ist rund 21 GB groß, davon etwa 11 GB ROCm aus AMDs TheRock-Wheels (7
 ```
   konfig/arbeit.json            Flash-Next IQ3_XXS, 256k, Denkstufe high
   konfig/schnell.json           Flash-Next IQ2_XS
-  konfig/llama-swap.yaml        ein Endpunkt, ein Modell zur Zeit, Entladen nach 30 min
+  konfig/llama-swap.yaml        ein Endpunkt, ein Modell zur Zeit, Entladen nach 60 min
   konfig/strata-xtx-0.2.30/     was heute läuft: Startkonfigurationen ohne Schalter, mit dem Sampling-Block, und llama-swap-Makro für den Eigenbau strata-xtx 0.2.30-xtx3
   konfig/strata-xtx-0.2.29/     dasselbe für 0.2.29-xtx3 (in Betrieb vom 08.12. bis 13.12.2026)
   konfig/strata-xtx-<version>/  dasselbe je Version davor, 0.2.28 bis 0.2.16, mit Betriebszeiten in docs/geschichte.de.md

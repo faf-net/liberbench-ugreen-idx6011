@@ -7,7 +7,7 @@
 healthCheckTimeout: 600     # Strata lädt aus dem warmen Seitencache in ~20 s, von der Platte deutlich länger
 startPort: 18100
 sendLoadingState: false     # sonst landen Ladehinweise im Denkteil der Antwort und stören Agenten
-globalTTL: 1800             # nach 30 min Leerlauf entladen (bei uns Schutz gegen eGPU-Dock-Ausfälle)
+globalTTL: 3600             # nach 60 min Leerlauf entladen (bei uns Schutz gegen eGPU-Dock-Ausfälle)
 unloadTimeout: 90           # Strata gibt beim Beenden viele GB festgepinnten RAM frei
 
 macros:
@@ -29,7 +29,7 @@ models:
     cmdStop: docker stop -t 80 ls-${MODEL_ID}
     proxy: http://127.0.0.1:${PORT}
     checkEndpoint: /health
-    ttl: 1800
+    ttl: 3600
 
   schnell:
     name: "Flash-Next 125B (Strata IQ2_XS)"
@@ -37,4 +37,4 @@ models:
     cmdStop: docker stop -t 80 ls-${MODEL_ID}
     proxy: http://127.0.0.1:${PORT}
     checkEndpoint: /health
-    ttl: 1800
+    ttl: 3600
