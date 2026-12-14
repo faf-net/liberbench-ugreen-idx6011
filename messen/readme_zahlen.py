@@ -31,7 +31,7 @@ def lade(name):
 
 def werte():
     w = D.eigenbau_werte(DATEN)
-    rep = lade("task-set-repeats.json") if os.path.exists(os.path.join(DATEN, D.XTX_DATEN, "task-set-repeats.json")) else None
+    rep = json.load(open(os.path.join(DATEN, D.WDH_DATEN, "task-set-repeats.json"), encoding="utf-8"))
     td = D.tiefe_daten(DATEN, D.TIEFE_XTX)
     tiefe = {m: {k: {"dec": med([r["decode_tps"] for r in v]), "pre": med([r["prompt_tps"] for r in v]),
                      "s": med([r["prompt_token"] / r["prompt_tps"] for r in v])} for k, v in td[f"{m}-xtx"].items()} for m in ("faber", "liber")}

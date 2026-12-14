@@ -1,0 +1,5453 @@
+[
+ {
+  "modell": "xtx-liber",
+  "laden_s": 19.7,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 69.1,
+    "token": 500,
+    "draft_n": 379,
+    "draft_ok": 210,
+    "wiederholung": false,
+    "takt_mhz": 2850.0,
+    "watt": 224.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 68.7,
+    "token": 500,
+    "draft_n": 349,
+    "draft_ok": 207,
+    "wiederholung": false,
+    "takt_mhz": 2850.5,
+    "watt": 225.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 79.3,
+    "token": 500,
+    "draft_n": 402,
+    "draft_ok": 284,
+    "wiederholung": false,
+    "takt_mhz": 2838.5,
+    "watt": 213.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 67.2,
+    "token": 500,
+    "draft_n": 394,
+    "draft_ok": 209,
+    "wiederholung": false,
+    "takt_mhz": 2849,
+    "watt": 225.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1488364",
+    "strata-host",
+    0,
+    92
+   ],
+   [
+    "1488367",
+    "strata",
+    11,
+    93
+   ],
+   [
+    "1490331",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1490332",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1490333",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1490334",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1490335",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1490336",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1490337",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1490338",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1490339",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1490340",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 67.0,
+    "pps": 969.9,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2849.5,
+    "watt": 208.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 77.7,
+    "pps": 1025.4,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2846.0,
+    "watt": 201.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2391.0,
+     "prompt_token": 16088,
+     "s": 6.9,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2367.3,
+     "prompt_token": 16089,
+     "s": 6.9,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 3228.9,
+     "prompt_token": 32121,
+     "s": 10.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 3083.3,
+     "prompt_token": 32122,
+     "s": 10.6,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.23,
+  "modus": "leise",
+  "runde": 1
+ },
+ {
+  "modell": "neu-liber",
+  "laden_s": 20.8,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 65.5,
+    "token": 500,
+    "draft_n": 372,
+    "draft_ok": 220,
+    "wiederholung": false,
+    "takt_mhz": 2852.0,
+    "watt": 214.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 62.8,
+    "token": 500,
+    "draft_n": 384,
+    "draft_ok": 212,
+    "wiederholung": false,
+    "takt_mhz": 2849,
+    "watt": 215.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 62.6,
+    "token": 500,
+    "draft_n": 392,
+    "draft_ok": 225,
+    "wiederholung": false,
+    "takt_mhz": 2850,
+    "watt": 212.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 58.8,
+    "token": 500,
+    "draft_n": 375,
+    "draft_ok": 192,
+    "wiederholung": false,
+    "takt_mhz": 2850,
+    "watt": 216.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1495655",
+    "strata-host",
+    0,
+    87
+   ],
+   [
+    "1495658",
+    "strata",
+    11,
+    92
+   ],
+   [
+    "1497646",
+    "strata-pool-0",
+    1,
+    97
+   ],
+   [
+    "1497647",
+    "strata-pool-1",
+    2,
+    97
+   ],
+   [
+    "1497648",
+    "strata-pool-2",
+    3,
+    98
+   ],
+   [
+    "1497649",
+    "strata-pool-3",
+    4,
+    97
+   ],
+   [
+    "1497650",
+    "strata-pool-4",
+    5,
+    97
+   ],
+   [
+    "1497651",
+    "strata-pool-5",
+    6,
+    97
+   ],
+   [
+    "1497652",
+    "strata-pool-6",
+    7,
+    97
+   ],
+   [
+    "1497653",
+    "strata-pool-7",
+    8,
+    98
+   ],
+   [
+    "1497654",
+    "strata-pool-8",
+    9,
+    97
+   ],
+   [
+    "1497655",
+    "strata-pool-9",
+    10,
+    98
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 60.4,
+    "pps": 790.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2843,
+    "watt": 197.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 69.6,
+    "pps": 764.5,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2846.0,
+    "watt": 204.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 1998.1,
+     "prompt_token": 16088,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1979.4,
+     "prompt_token": 16087,
+     "s": 8.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2544.0,
+     "prompt_token": 32122,
+     "s": 12.7,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2532.0,
+     "prompt_token": 32119,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.39,
+  "modus": "leise",
+  "runde": 1
+ },
+ {
+  "modell": "alt-liber",
+  "laden_s": 18.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 62.6,
+    "token": 500,
+    "draft_n": 387,
+    "draft_ok": 201,
+    "wiederholung": false,
+    "takt_mhz": 2851,
+    "watt": 217.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 62.8,
+    "token": 500,
+    "draft_n": 381,
+    "draft_ok": 211,
+    "wiederholung": false,
+    "takt_mhz": 2851,
+    "watt": 216.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 66.2,
+    "token": 500,
+    "draft_n": 384,
+    "draft_ok": 225,
+    "wiederholung": false,
+    "takt_mhz": 2850,
+    "watt": 221.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 62.6,
+    "token": 500,
+    "draft_n": 380,
+    "draft_ok": 199,
+    "wiederholung": false,
+    "takt_mhz": 2851,
+    "watt": 220.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1503357",
+    "strata-host",
+    0,
+    88
+   ],
+   [
+    "1503360",
+    "strata",
+    13,
+    84
+   ],
+   [
+    "1505307",
+    "strata-pool-0",
+    1,
+    99
+   ],
+   [
+    "1505308",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1505309",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1505310",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1505311",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1505312",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1505313",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1505314",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1505315",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1505316",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 63.6,
+    "pps": 764.1,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2845,
+    "watt": 194.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 69.4,
+    "pps": 764.7,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2843.5,
+    "watt": 202.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 1989.7,
+     "prompt_token": 16087,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1975.5,
+     "prompt_token": 16086,
+     "s": 8.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2552.1,
+     "prompt_token": 32120,
+     "s": 12.7,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2527.5,
+     "prompt_token": 32121,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.35,
+  "modus": "leise",
+  "runde": 1
+ },
+ {
+  "modell": "xtx-faber",
+  "laden_s": 22.6,
+  "ok": true,
+  "bench": {
+   "exit": 0,
+   "ordner": "<pfad>",
+   "s": 145
+  },
+  "prosa": [
+   {
+    "tps": 69.4,
+    "token": 500,
+    "draft_n": 371,
+    "draft_ok": 204,
+    "wiederholung": false,
+    "takt_mhz": 2849.5,
+    "watt": 225.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 69.3,
+    "token": 500,
+    "draft_n": 366,
+    "draft_ok": 201,
+    "wiederholung": false,
+    "takt_mhz": 2848.0,
+    "watt": 224.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 72.1,
+    "token": 500,
+    "draft_n": 369,
+    "draft_ok": 208,
+    "wiederholung": false,
+    "takt_mhz": 2847,
+    "watt": 229.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 72.0,
+    "token": 500,
+    "draft_n": 380,
+    "draft_ok": 202,
+    "wiederholung": false,
+    "takt_mhz": 2844.0,
+    "watt": 234.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1510896",
+    "strata-host",
+    0,
+    89
+   ],
+   [
+    "1510899",
+    "strata",
+    13,
+    90
+   ],
+   [
+    "1512944",
+    "strata-pool-0",
+    1,
+    98
+   ],
+   [
+    "1512945",
+    "strata-pool-1",
+    2,
+    98
+   ],
+   [
+    "1512946",
+    "strata-pool-2",
+    3,
+    98
+   ],
+   [
+    "1512947",
+    "strata-pool-3",
+    4,
+    98
+   ],
+   [
+    "1512948",
+    "strata-pool-4",
+    5,
+    98
+   ],
+   [
+    "1512949",
+    "strata-pool-5",
+    6,
+    98
+   ],
+   [
+    "1512950",
+    "strata-pool-6",
+    7,
+    98
+   ],
+   [
+    "1512951",
+    "strata-pool-7",
+    8,
+    98
+   ],
+   [
+    "1512952",
+    "strata-pool-8",
+    9,
+    98
+   ],
+   [
+    "1512953",
+    "strata-pool-9",
+    10,
+    98
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 74.8,
+    "pps": 1058.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2844.5,
+    "watt": 215.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 78.4,
+    "pps": 1090.6,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2838,
+    "watt": 222.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2531.7,
+     "prompt_token": 16088,
+     "s": 6.5,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2516.6,
+     "prompt_token": 16089,
+     "s": 6.5,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 3240.8,
+     "prompt_token": 32121,
+     "s": 10.0,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 3221.6,
+     "prompt_token": 32122,
+     "s": 10.1,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 2.66,
+  "modus": "leise",
+  "runde": 1
+ },
+ {
+  "modell": "neu-faber",
+  "laden_s": 19.6,
+  "ok": true,
+  "bench": {
+   "exit": 0,
+   "ordner": "<pfad>",
+   "s": 175
+  },
+  "prosa": [
+   {
+    "tps": 73.3,
+    "token": 500,
+    "draft_n": 368,
+    "draft_ok": 230,
+    "wiederholung": false,
+    "takt_mhz": 2848,
+    "watt": 226.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 71.0,
+    "token": 500,
+    "draft_n": 379,
+    "draft_ok": 215,
+    "wiederholung": false,
+    "takt_mhz": 2846,
+    "watt": 231.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 69.5,
+    "token": 500,
+    "draft_n": 358,
+    "draft_ok": 206,
+    "wiederholung": false,
+    "takt_mhz": 2847,
+    "watt": 226.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 79.0,
+    "token": 500,
+    "draft_n": 377,
+    "draft_ok": 266,
+    "wiederholung": false,
+    "takt_mhz": 2847.0,
+    "watt": 226.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1525265",
+    "strata-host",
+    0,
+    74
+   ],
+   [
+    "1525272",
+    "strata",
+    12,
+    71
+   ],
+   [
+    "1527586",
+    "strata-pool-0",
+    1,
+    78
+   ],
+   [
+    "1527587",
+    "strata-pool-1",
+    2,
+    79
+   ],
+   [
+    "1527588",
+    "strata-pool-2",
+    3,
+    79
+   ],
+   [
+    "1527589",
+    "strata-pool-3",
+    4,
+    79
+   ],
+   [
+    "1527590",
+    "strata-pool-4",
+    5,
+    78
+   ],
+   [
+    "1527591",
+    "strata-pool-5",
+    6,
+    79
+   ],
+   [
+    "1527592",
+    "strata-pool-6",
+    7,
+    79
+   ],
+   [
+    "1527593",
+    "strata-pool-7",
+    8,
+    79
+   ],
+   [
+    "1527594",
+    "strata-pool-8",
+    9,
+    79
+   ],
+   [
+    "1527595",
+    "strata-pool-9",
+    10,
+    79
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 78.2,
+    "pps": 826.7,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2842.0,
+    "watt": 208.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 70.2,
+    "pps": 826.3,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2838,
+    "watt": 220.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2007.5,
+     "prompt_token": 16088,
+     "s": 8.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1987.8,
+     "prompt_token": 16087,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2434.1,
+     "prompt_token": 32122,
+     "s": 13.3,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2418.8,
+     "prompt_token": 32119,
+     "s": 13.4,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 2.8,
+  "modus": "leise",
+  "runde": 1
+ },
+ {
+  "modell": "alt-faber",
+  "laden_s": 19.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 65.9,
+    "token": 500,
+    "draft_n": 378,
+    "draft_ok": 214,
+    "wiederholung": false,
+    "takt_mhz": 2850.0,
+    "watt": 217.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 69.2,
+    "token": 500,
+    "draft_n": 365,
+    "draft_ok": 213,
+    "wiederholung": false,
+    "takt_mhz": 2852.0,
+    "watt": 222.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 68.9,
+    "token": 500,
+    "draft_n": 367,
+    "draft_ok": 207,
+    "wiederholung": false,
+    "takt_mhz": 2850,
+    "watt": 225.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 70.2,
+    "token": 500,
+    "draft_n": 361,
+    "draft_ok": 207,
+    "wiederholung": false,
+    "takt_mhz": 2848.0,
+    "watt": 226.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1540807",
+    "strata-host",
+    0,
+    78
+   ],
+   [
+    "1540817",
+    "strata",
+    11,
+    76
+   ],
+   [
+    "1543094",
+    "strata-pool-0",
+    1,
+    82
+   ],
+   [
+    "1543095",
+    "strata-pool-1",
+    2,
+    82
+   ],
+   [
+    "1543096",
+    "strata-pool-2",
+    3,
+    83
+   ],
+   [
+    "1543097",
+    "strata-pool-3",
+    4,
+    83
+   ],
+   [
+    "1543098",
+    "strata-pool-4",
+    5,
+    82
+   ],
+   [
+    "1543099",
+    "strata-pool-5",
+    6,
+    82
+   ],
+   [
+    "1543100",
+    "strata-pool-6",
+    7,
+    82
+   ],
+   [
+    "1543101",
+    "strata-pool-7",
+    8,
+    83
+   ],
+   [
+    "1543102",
+    "strata-pool-8",
+    9,
+    82
+   ],
+   [
+    "1543103",
+    "strata-pool-9",
+    10,
+    82
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 71.8,
+    "pps": 826.3,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2845.0,
+    "watt": 204.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 75.6,
+    "pps": 834.5,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2837.5,
+    "watt": 208.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2010.1,
+     "prompt_token": 16087,
+     "s": 8.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1992.1,
+     "prompt_token": 16086,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2442.7,
+     "prompt_token": 32120,
+     "s": 13.3,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2409.9,
+     "prompt_token": 32121,
+     "s": 13.4,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 3.88,
+  "modus": "leise",
+  "runde": 1
+ },
+ {
+  "modell": "xtx-liber",
+  "laden_s": 19.7,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 75.0,
+    "token": 500,
+    "draft_n": 401,
+    "draft_ok": 271,
+    "wiederholung": false,
+    "takt_mhz": 2852,
+    "watt": 213.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 65.6,
+    "token": 500,
+    "draft_n": 367,
+    "draft_ok": 203,
+    "wiederholung": false,
+    "takt_mhz": 2853,
+    "watt": 220.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 67.4,
+    "token": 500,
+    "draft_n": 379,
+    "draft_ok": 212,
+    "wiederholung": false,
+    "takt_mhz": 2851.5,
+    "watt": 216.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 68.6,
+    "token": 500,
+    "draft_n": 365,
+    "draft_ok": 213,
+    "wiederholung": false,
+    "takt_mhz": 2850.5,
+    "watt": 218.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1548581",
+    "strata-host",
+    0,
+    89
+   ],
+   [
+    "1548610",
+    "strata",
+    11,
+    88
+   ],
+   [
+    "1550587",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1550588",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1550589",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1550590",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1550591",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1550592",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1550593",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1550594",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1550595",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1550596",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 64.8,
+    "pps": 961.2,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2825,
+    "watt": 196.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 76.3,
+    "pps": 1038.7,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2835.0,
+    "watt": 216.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2386.3,
+     "prompt_token": 16088,
+     "s": 6.9,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2371.9,
+     "prompt_token": 16087,
+     "s": 6.9,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 3230.6,
+     "prompt_token": 32122,
+     "s": 10.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 3211.2,
+     "prompt_token": 32119,
+     "s": 10.1,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.5,
+  "modus": "leise",
+  "runde": 2
+ },
+ {
+  "modell": "alt-faber",
+  "laden_s": 23.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 67.2,
+    "token": 500,
+    "draft_n": 393,
+    "draft_ok": 278,
+    "wiederholung": false,
+    "takt_mhz": 2853.0,
+    "watt": 203.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 57.8,
+    "token": 500,
+    "draft_n": 388,
+    "draft_ok": 231,
+    "wiederholung": false,
+    "takt_mhz": 2853.5,
+    "watt": 202.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 57.6,
+    "token": 500,
+    "draft_n": 395,
+    "draft_ok": 220,
+    "wiederholung": false,
+    "takt_mhz": 2853.5,
+    "watt": 204.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 57.6,
+    "token": 500,
+    "draft_n": 365,
+    "draft_ok": 207,
+    "wiederholung": false,
+    "takt_mhz": 2855,
+    "watt": 198.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1555660",
+    "strata-host",
+    0,
+    71
+   ],
+   [
+    "1555663",
+    "strata",
+    13,
+    80
+   ],
+   [
+    "1557994",
+    "strata-pool-0",
+    1,
+    99
+   ],
+   [
+    "1557995",
+    "strata-pool-1",
+    2,
+    99
+   ],
+   [
+    "1557996",
+    "strata-pool-2",
+    3,
+    98
+   ],
+   [
+    "1557997",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1557998",
+    "strata-pool-4",
+    5,
+    99
+   ],
+   [
+    "1557999",
+    "strata-pool-5",
+    6,
+    99
+   ],
+   [
+    "1558000",
+    "strata-pool-6",
+    7,
+    99
+   ],
+   [
+    "1558001",
+    "strata-pool-7",
+    8,
+    99
+   ],
+   [
+    "1558002",
+    "strata-pool-8",
+    9,
+    99
+   ],
+   [
+    "1558003",
+    "strata-pool-9",
+    10,
+    99
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 60.6,
+    "pps": 834.2,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2855,
+    "watt": 191.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 67.1,
+    "pps": 824.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2842,
+    "watt": 197.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2017.1,
+     "prompt_token": 16087,
+     "s": 8.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2002.4,
+     "prompt_token": 16086,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2437.2,
+     "prompt_token": 32120,
+     "s": 13.3,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2410.9,
+     "prompt_token": 32121,
+     "s": 13.5,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 3.78,
+  "modus": "leise",
+  "runde": 2
+ },
+ {
+  "modell": "neu-faber",
+  "laden_s": 19.6,
+  "ok": true,
+  "bench": {
+   "exit": 0,
+   "ordner": "<pfad>",
+   "s": 174
+  },
+  "prosa": [
+   {
+    "tps": 67.1,
+    "token": 500,
+    "draft_n": 360,
+    "draft_ok": 207,
+    "wiederholung": false,
+    "takt_mhz": 2847.0,
+    "watt": 218.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 69.0,
+    "token": 500,
+    "draft_n": 385,
+    "draft_ok": 205,
+    "wiederholung": false,
+    "takt_mhz": 2846,
+    "watt": 228.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 70.1,
+    "token": 500,
+    "draft_n": 365,
+    "draft_ok": 208,
+    "wiederholung": false,
+    "takt_mhz": 2845,
+    "watt": 227.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 71.9,
+    "token": 500,
+    "draft_n": 366,
+    "draft_ok": 218,
+    "wiederholung": false,
+    "takt_mhz": 2844,
+    "watt": 228.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1563695",
+    "strata-host",
+    0,
+    84
+   ],
+   [
+    "1563698",
+    "strata",
+    12,
+    81
+   ],
+   [
+    "1565666",
+    "strata-pool-0",
+    1,
+    88
+   ],
+   [
+    "1565667",
+    "strata-pool-1",
+    2,
+    89
+   ],
+   [
+    "1565668",
+    "strata-pool-2",
+    3,
+    88
+   ],
+   [
+    "1565669",
+    "strata-pool-3",
+    4,
+    89
+   ],
+   [
+    "1565670",
+    "strata-pool-4",
+    5,
+    89
+   ],
+   [
+    "1565671",
+    "strata-pool-5",
+    6,
+    88
+   ],
+   [
+    "1565672",
+    "strata-pool-6",
+    7,
+    88
+   ],
+   [
+    "1565673",
+    "strata-pool-7",
+    8,
+    88
+   ],
+   [
+    "1565674",
+    "strata-pool-8",
+    9,
+    89
+   ],
+   [
+    "1565675",
+    "strata-pool-9",
+    10,
+    89
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 69.5,
+    "pps": 829.1,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2841,
+    "watt": 204.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 76.2,
+    "pps": 829.2,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2842.0,
+    "watt": 212.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2012.2,
+     "prompt_token": 16088,
+     "s": 8.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1998.4,
+     "prompt_token": 16089,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2450.1,
+     "prompt_token": 32121,
+     "s": 13.2,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2452.3,
+     "prompt_token": 32122,
+     "s": 13.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 2.55,
+  "modus": "leise",
+  "runde": 2
+ },
+ {
+  "modell": "xtx-faber",
+  "laden_s": 19.6,
+  "ok": true,
+  "bench": {
+   "exit": 0,
+   "ordner": "<pfad>",
+   "s": 143
+  },
+  "prosa": [
+   {
+    "tps": 66.0,
+    "token": 500,
+    "draft_n": 379,
+    "draft_ok": 213,
+    "wiederholung": false,
+    "takt_mhz": 2850.0,
+    "watt": 217.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 70.9,
+    "token": 500,
+    "draft_n": 375,
+    "draft_ok": 208,
+    "wiederholung": false,
+    "takt_mhz": 2846.5,
+    "watt": 225.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 69.8,
+    "token": 500,
+    "draft_n": 369,
+    "draft_ok": 201,
+    "wiederholung": false,
+    "takt_mhz": 2848.0,
+    "watt": 226.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 71.2,
+    "token": 500,
+    "draft_n": 379,
+    "draft_ok": 213,
+    "wiederholung": false,
+    "takt_mhz": 2846.5,
+    "watt": 227.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1579250",
+    "strata-host",
+    0,
+    76
+   ],
+   [
+    "1579253",
+    "strata",
+    13,
+    74
+   ],
+   [
+    "1581240",
+    "strata-pool-0",
+    1,
+    85
+   ],
+   [
+    "1581241",
+    "strata-pool-1",
+    2,
+    86
+   ],
+   [
+    "1581242",
+    "strata-pool-2",
+    3,
+    85
+   ],
+   [
+    "1581243",
+    "strata-pool-3",
+    4,
+    86
+   ],
+   [
+    "1581244",
+    "strata-pool-4",
+    5,
+    86
+   ],
+   [
+    "1581245",
+    "strata-pool-5",
+    6,
+    85
+   ],
+   [
+    "1581246",
+    "strata-pool-6",
+    7,
+    86
+   ],
+   [
+    "1581247",
+    "strata-pool-7",
+    8,
+    85
+   ],
+   [
+    "1581248",
+    "strata-pool-8",
+    9,
+    85
+   ],
+   [
+    "1581249",
+    "strata-pool-9",
+    10,
+    85
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 71.7,
+    "pps": 1055.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2845.5,
+    "watt": 220.5,
+    "speichertakt_mhz": 1249.0,
+    "ausreisser": true
+   },
+   {
+    "tps": 94.0,
+    "pps": 1105.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2842.5,
+    "watt": 231.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 80.4,
+    "pps": 1114.0,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": true,
+    "takt_mhz": 2839,
+    "watt": 232.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2565.3,
+     "prompt_token": 16088,
+     "s": 6.4,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2539.7,
+     "prompt_token": 16087,
+     "s": 6.4,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 3252.8,
+     "prompt_token": 32122,
+     "s": 10.0,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 3244.7,
+     "prompt_token": 32119,
+     "s": 10.0,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 2.58,
+  "modus": "leise",
+  "runde": 2
+ },
+ {
+  "modell": "alt-liber",
+  "laden_s": 22.9,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 62.4,
+    "token": 500,
+    "draft_n": 392,
+    "draft_ok": 205,
+    "wiederholung": false,
+    "takt_mhz": 2851,
+    "watt": 217.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 65.4,
+    "token": 500,
+    "draft_n": 386,
+    "draft_ok": 209,
+    "wiederholung": false,
+    "takt_mhz": 2850,
+    "watt": 222.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 65.3,
+    "token": 500,
+    "draft_n": 373,
+    "draft_ok": 207,
+    "wiederholung": false,
+    "takt_mhz": 2850.0,
+    "watt": 210.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 64.7,
+    "token": 500,
+    "draft_n": 406,
+    "draft_ok": 213,
+    "wiederholung": false,
+    "takt_mhz": 2851,
+    "watt": 216.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1593958",
+    "strata-host",
+    0,
+    94
+   ],
+   [
+    "1593963",
+    "strata",
+    0,
+    92
+   ],
+   [
+    "1596132",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1596133",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1596134",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1596135",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1596136",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1596137",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1596138",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1596139",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1596140",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1596141",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 66.8,
+    "pps": 770.7,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2850.5,
+    "watt": 190.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 69.1,
+    "pps": 770.0,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2847.5,
+    "watt": 189.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 1987.0,
+     "prompt_token": 16087,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1981.0,
+     "prompt_token": 16086,
+     "s": 8.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2547.7,
+     "prompt_token": 32120,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2537.8,
+     "prompt_token": 32121,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 3.47,
+  "modus": "leise",
+  "runde": 2
+ },
+ {
+  "modell": "neu-liber",
+  "laden_s": 18.7,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 63.1,
+    "token": 500,
+    "draft_n": 378,
+    "draft_ok": 210,
+    "wiederholung": false,
+    "takt_mhz": 2852,
+    "watt": 212.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 65.8,
+    "token": 500,
+    "draft_n": 352,
+    "draft_ok": 218,
+    "wiederholung": false,
+    "takt_mhz": 2852.0,
+    "watt": 216.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 68.6,
+    "token": 500,
+    "draft_n": 402,
+    "draft_ok": 258,
+    "wiederholung": false,
+    "takt_mhz": 2851.0,
+    "watt": 212.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 65.5,
+    "token": 500,
+    "draft_n": 384,
+    "draft_ok": 218,
+    "wiederholung": false,
+    "takt_mhz": 2849.0,
+    "watt": 217.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1601628",
+    "strata-host",
+    0,
+    92
+   ],
+   [
+    "1601631",
+    "strata",
+    13,
+    88
+   ],
+   [
+    "1603748",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1603749",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1603750",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1603751",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1603752",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1603753",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1603754",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1603755",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1603756",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1603757",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 58.6,
+    "pps": 766.7,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2847.5,
+    "watt": 197.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 66.0,
+    "pps": 766.3,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2846,
+    "watt": 208.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 1991.2,
+     "prompt_token": 16088,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1974.4,
+     "prompt_token": 16089,
+     "s": 8.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2542.1,
+     "prompt_token": 32121,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2519.1,
+     "prompt_token": 32122,
+     "s": 12.9,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.49,
+  "modus": "leise",
+  "runde": 2
+ },
+ {
+  "modell": "alt-liber",
+  "laden_s": 23.7,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 65.0,
+    "token": 500,
+    "draft_n": 398,
+    "draft_ok": 221,
+    "wiederholung": false,
+    "takt_mhz": 2851,
+    "watt": 215.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 65.9,
+    "token": 500,
+    "draft_n": 373,
+    "draft_ok": 210,
+    "wiederholung": false,
+    "takt_mhz": 2851.5,
+    "watt": 217.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 64.8,
+    "token": 500,
+    "draft_n": 376,
+    "draft_ok": 210,
+    "wiederholung": false,
+    "takt_mhz": 2851,
+    "watt": 220.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 65.0,
+    "token": 500,
+    "draft_n": 403,
+    "draft_ok": 210,
+    "wiederholung": false,
+    "takt_mhz": 2849.0,
+    "watt": 218.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1609305",
+    "strata-host",
+    0,
+    94
+   ],
+   [
+    "1609308",
+    "strata",
+    11,
+    93
+   ],
+   [
+    "1611763",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1611764",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1611765",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1611766",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1611767",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1611768",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1611769",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1611770",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1611771",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1611772",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 60.5,
+    "pps": 768.5,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2845.5,
+    "watt": 197.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 71.0,
+    "pps": 765.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2842,
+    "watt": 205.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 1993.7,
+     "prompt_token": 16087,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1970.4,
+     "prompt_token": 16086,
+     "s": 8.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2540.1,
+     "prompt_token": 32120,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2532.6,
+     "prompt_token": 32121,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.39,
+  "modus": "leise",
+  "runde": 3
+ },
+ {
+  "modell": "xtx-faber",
+  "laden_s": 19.6,
+  "ok": true,
+  "bench": {
+   "exit": 0,
+   "ordner": "<pfad>",
+   "s": 145
+  },
+  "prosa": [
+   {
+    "tps": 69.4,
+    "token": 500,
+    "draft_n": 379,
+    "draft_ok": 205,
+    "wiederholung": false,
+    "takt_mhz": 2848.5,
+    "watt": 226.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 73.1,
+    "token": 500,
+    "draft_n": 367,
+    "draft_ok": 212,
+    "wiederholung": false,
+    "takt_mhz": 2848,
+    "watt": 229.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 70.5,
+    "token": 500,
+    "draft_n": 390,
+    "draft_ok": 211,
+    "wiederholung": false,
+    "takt_mhz": 2847,
+    "watt": 225.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 73.6,
+    "token": 500,
+    "draft_n": 363,
+    "draft_ok": 217,
+    "wiederholung": false,
+    "takt_mhz": 2846,
+    "watt": 226.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1617322",
+    "strata-host",
+    0,
+    72
+   ],
+   [
+    "1617325",
+    "strata",
+    12,
+    72
+   ],
+   [
+    "1619286",
+    "strata-pool-0",
+    1,
+    78
+   ],
+   [
+    "1619287",
+    "strata-pool-1",
+    2,
+    78
+   ],
+   [
+    "1619288",
+    "strata-pool-2",
+    3,
+    78
+   ],
+   [
+    "1619291",
+    "strata-pool-3",
+    4,
+    78
+   ],
+   [
+    "1619292",
+    "strata-pool-4",
+    5,
+    78
+   ],
+   [
+    "1619293",
+    "strata-pool-5",
+    6,
+    78
+   ],
+   [
+    "1619294",
+    "strata-pool-6",
+    7,
+    78
+   ],
+   [
+    "1619295",
+    "strata-pool-7",
+    8,
+    78
+   ],
+   [
+    "1619296",
+    "strata-pool-8",
+    9,
+    78
+   ],
+   [
+    "1619297",
+    "strata-pool-9",
+    10,
+    78
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 77.4,
+    "pps": 1047.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2843.0,
+    "watt": 221.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 79.2,
+    "pps": 1104.5,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2838,
+    "watt": 220.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2559.6,
+     "prompt_token": 16088,
+     "s": 6.4,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2526.0,
+     "prompt_token": 16089,
+     "s": 6.5,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 3247.9,
+     "prompt_token": 32121,
+     "s": 10.0,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 3234.9,
+     "prompt_token": 32122,
+     "s": 10.0,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 2.95,
+  "modus": "leise",
+  "runde": 3
+ },
+ {
+  "modell": "neu-faber",
+  "laden_s": 19.6,
+  "ok": true,
+  "bench": {
+   "exit": 0,
+   "ordner": "<pfad>",
+   "s": 176
+  },
+  "prosa": [
+   {
+    "tps": 66.1,
+    "token": 500,
+    "draft_n": 379,
+    "draft_ok": 206,
+    "wiederholung": false,
+    "takt_mhz": 2851.0,
+    "watt": 217.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 68.2,
+    "token": 500,
+    "draft_n": 386,
+    "draft_ok": 212,
+    "wiederholung": false,
+    "takt_mhz": 2848,
+    "watt": 225.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 70.6,
+    "token": 500,
+    "draft_n": 358,
+    "draft_ok": 211,
+    "wiederholung": false,
+    "takt_mhz": 2847,
+    "watt": 230.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 70.3,
+    "token": 500,
+    "draft_n": 362,
+    "draft_ok": 205,
+    "wiederholung": false,
+    "takt_mhz": 2845,
+    "watt": 230.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1631598",
+    "strata-host",
+    0,
+    86
+   ],
+   [
+    "1631601",
+    "strata",
+    12,
+    83
+   ],
+   [
+    "1633632",
+    "strata-pool-0",
+    1,
+    90
+   ],
+   [
+    "1633633",
+    "strata-pool-1",
+    2,
+    91
+   ],
+   [
+    "1633634",
+    "strata-pool-2",
+    3,
+    90
+   ],
+   [
+    "1633635",
+    "strata-pool-3",
+    4,
+    90
+   ],
+   [
+    "1633636",
+    "strata-pool-4",
+    5,
+    90
+   ],
+   [
+    "1633637",
+    "strata-pool-5",
+    6,
+    90
+   ],
+   [
+    "1633638",
+    "strata-pool-6",
+    7,
+    91
+   ],
+   [
+    "1633639",
+    "strata-pool-7",
+    8,
+    91
+   ],
+   [
+    "1633640",
+    "strata-pool-8",
+    9,
+    91
+   ],
+   [
+    "1633641",
+    "strata-pool-9",
+    10,
+    91
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 70.6,
+    "pps": 826.2,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2848,
+    "watt": 212.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 72.6,
+    "pps": 823.7,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2845,
+    "watt": 213.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2002.2,
+     "prompt_token": 16088,
+     "s": 8.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1999.6,
+     "prompt_token": 16087,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2447.6,
+     "prompt_token": 32122,
+     "s": 13.3,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2425.9,
+     "prompt_token": 32119,
+     "s": 13.4,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 2.63,
+  "modus": "leise",
+  "runde": 3
+ },
+ {
+  "modell": "alt-faber",
+  "laden_s": 19.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 64.1,
+    "token": 500,
+    "draft_n": 380,
+    "draft_ok": 211,
+    "wiederholung": false,
+    "takt_mhz": 2851,
+    "watt": 213.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 66.3,
+    "token": 500,
+    "draft_n": 381,
+    "draft_ok": 213,
+    "wiederholung": false,
+    "takt_mhz": 2848.0,
+    "watt": 222.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 68.0,
+    "token": 500,
+    "draft_n": 364,
+    "draft_ok": 209,
+    "wiederholung": false,
+    "takt_mhz": 2850.0,
+    "watt": 223.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 76.0,
+    "token": 500,
+    "draft_n": 378,
+    "draft_ok": 253,
+    "wiederholung": false,
+    "takt_mhz": 2849.0,
+    "watt": 224.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1647308",
+    "strata-host",
+    0,
+    92
+   ],
+   [
+    "1647311",
+    "strata",
+    13,
+    90
+   ],
+   [
+    "1649250",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1649251",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1649252",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1649253",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1649254",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1649255",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1649256",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1649257",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1649258",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1649259",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 65.3,
+    "pps": 823.7,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2839.0,
+    "watt": 202.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 70.9,
+    "pps": 823.9,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2837,
+    "watt": 217.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2010.8,
+     "prompt_token": 16087,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1995.3,
+     "prompt_token": 16086,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2458.8,
+     "prompt_token": 32120,
+     "s": 13.2,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2436.2,
+     "prompt_token": 32121,
+     "s": 13.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 4.04,
+  "modus": "leise",
+  "runde": 3
+ },
+ {
+  "modell": "xtx-liber",
+  "laden_s": 25.7,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 67.3,
+    "token": 500,
+    "draft_n": 369,
+    "draft_ok": 205,
+    "wiederholung": false,
+    "takt_mhz": 2853.0,
+    "watt": 221.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 70.1,
+    "token": 500,
+    "draft_n": 376,
+    "draft_ok": 219,
+    "wiederholung": false,
+    "takt_mhz": 2851.0,
+    "watt": 220.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 68.7,
+    "token": 500,
+    "draft_n": 366,
+    "draft_ok": 203,
+    "wiederholung": false,
+    "takt_mhz": 2852,
+    "watt": 222.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 72.3,
+    "token": 500,
+    "draft_n": 370,
+    "draft_ok": 220,
+    "wiederholung": false,
+    "takt_mhz": 2852,
+    "watt": 220.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1654846",
+    "strata-host",
+    0,
+    81
+   ],
+   [
+    "1654849",
+    "strata",
+    13,
+    80
+   ],
+   [
+    "1657030",
+    "strata-pool-0",
+    1,
+    90
+   ],
+   [
+    "1657031",
+    "strata-pool-1",
+    2,
+    90
+   ],
+   [
+    "1657032",
+    "strata-pool-2",
+    3,
+    90
+   ],
+   [
+    "1657033",
+    "strata-pool-3",
+    4,
+    90
+   ],
+   [
+    "1657034",
+    "strata-pool-4",
+    5,
+    90
+   ],
+   [
+    "1657035",
+    "strata-pool-5",
+    6,
+    90
+   ],
+   [
+    "1657036",
+    "strata-pool-6",
+    7,
+    90
+   ],
+   [
+    "1657037",
+    "strata-pool-7",
+    8,
+    90
+   ],
+   [
+    "1657038",
+    "strata-pool-8",
+    9,
+    90
+   ],
+   [
+    "1657039",
+    "strata-pool-9",
+    10,
+    90
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 72.2,
+    "pps": 964.0,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2849,
+    "watt": 207.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 81.2,
+    "pps": 1025.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2845.0,
+    "watt": 213.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2384.8,
+     "prompt_token": 16088,
+     "s": 6.9,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2401.7,
+     "prompt_token": 16089,
+     "s": 6.8,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 3242.4,
+     "prompt_token": 32121,
+     "s": 10.0,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 3183.8,
+     "prompt_token": 32122,
+     "s": 10.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.46,
+  "modus": "leise",
+  "runde": 3
+ },
+ {
+  "modell": "neu-liber",
+  "laden_s": 18.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 61.6,
+    "token": 500,
+    "draft_n": 366,
+    "draft_ok": 213,
+    "wiederholung": false,
+    "takt_mhz": 2853.0,
+    "watt": 208.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 64.8,
+    "token": 500,
+    "draft_n": 383,
+    "draft_ok": 213,
+    "wiederholung": false,
+    "takt_mhz": 2851,
+    "watt": 214.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 65.0,
+    "token": 500,
+    "draft_n": 389,
+    "draft_ok": 216,
+    "wiederholung": false,
+    "takt_mhz": 2851.0,
+    "watt": 216.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 68.1,
+    "token": 500,
+    "draft_n": 376,
+    "draft_ok": 217,
+    "wiederholung": false,
+    "takt_mhz": 2851.0,
+    "watt": 220.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1662328",
+    "strata-host",
+    0,
+    92
+   ],
+   [
+    "1662331",
+    "strata",
+    14,
+    87
+   ],
+   [
+    "1664297",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1664298",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1664299",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1664300",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1664301",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1664302",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1664303",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1664304",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1664305",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1664306",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 67.5,
+    "pps": 765.1,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2849.0,
+    "watt": 190.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 72.7,
+    "pps": 767.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2843,
+    "watt": 203.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 1990.0,
+     "prompt_token": 16088,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1988.2,
+     "prompt_token": 16087,
+     "s": 8.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2540.5,
+     "prompt_token": 32122,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2472.6,
+     "prompt_token": 32119,
+     "s": 13.1,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.35,
+  "modus": "leise",
+  "runde": 3
+ },
+ {
+  "modell": "alt-liber",
+  "laden_s": 18.7,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 64.6,
+    "token": 500,
+    "draft_n": 379,
+    "draft_ok": 219,
+    "wiederholung": false,
+    "takt_mhz": 2852,
+    "watt": 210.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 61.7,
+    "token": 500,
+    "draft_n": 379,
+    "draft_ok": 218,
+    "wiederholung": false,
+    "takt_mhz": 2853,
+    "watt": 208.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 62.3,
+    "token": 500,
+    "draft_n": 368,
+    "draft_ok": 204,
+    "wiederholung": false,
+    "takt_mhz": 2852,
+    "watt": 216.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 65.2,
+    "token": 500,
+    "draft_n": 373,
+    "draft_ok": 220,
+    "wiederholung": false,
+    "takt_mhz": 2853,
+    "watt": 214.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1669815",
+    "strata-host",
+    0,
+    87
+   ],
+   [
+    "1669818",
+    "strata",
+    15,
+    83
+   ],
+   [
+    "1671800",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1671801",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1671802",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1671803",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1671804",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1671805",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1671806",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1671807",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1671808",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1671809",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 66.5,
+    "pps": 772.3,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2848.5,
+    "watt": 199.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 68.7,
+    "pps": 770.3,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2844.5,
+    "watt": 203.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 1998.9,
+     "prompt_token": 16088,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1976.7,
+     "prompt_token": 16089,
+     "s": 8.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2538.3,
+     "prompt_token": 32121,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2527.6,
+     "prompt_token": 32122,
+     "s": 12.9,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.59,
+  "modus": "leise",
+  "runde": 4
+ },
+ {
+  "modell": "neu-liber",
+  "laden_s": 18.7,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 66.3,
+    "token": 500,
+    "draft_n": 366,
+    "draft_ok": 213,
+    "wiederholung": false,
+    "takt_mhz": 2852.0,
+    "watt": 214.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 64.8,
+    "token": 500,
+    "draft_n": 368,
+    "draft_ok": 203,
+    "wiederholung": false,
+    "takt_mhz": 2851.0,
+    "watt": 216.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 64.1,
+    "token": 500,
+    "draft_n": 354,
+    "draft_ok": 206,
+    "wiederholung": false,
+    "takt_mhz": 2851,
+    "watt": 219.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 65.9,
+    "token": 500,
+    "draft_n": 377,
+    "draft_ok": 208,
+    "wiederholung": false,
+    "takt_mhz": 2850,
+    "watt": 223.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1677468",
+    "strata-host",
+    0,
+    96
+   ],
+   [
+    "1677478",
+    "strata",
+    13,
+    90
+   ],
+   [
+    "1679474",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1679475",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1679476",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1679477",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1679478",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1679479",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1679480",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1679481",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1679482",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1679483",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 67.7,
+    "pps": 753.2,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2841.5,
+    "watt": 197.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 70.0,
+    "pps": 767.9,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2846.0,
+    "watt": 204.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2012.6,
+     "prompt_token": 16088,
+     "s": 8.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1985.7,
+     "prompt_token": 16087,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2538.2,
+     "prompt_token": 32122,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2509.3,
+     "prompt_token": 32119,
+     "s": 12.9,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.37,
+  "modus": "leise",
+  "runde": 4
+ },
+ {
+  "modell": "xtx-liber",
+  "laden_s": 19.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 70.0,
+    "token": 500,
+    "draft_n": 363,
+    "draft_ok": 213,
+    "wiederholung": false,
+    "takt_mhz": 2850,
+    "watt": 218.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 65.4,
+    "token": 500,
+    "draft_n": 359,
+    "draft_ok": 199,
+    "wiederholung": false,
+    "takt_mhz": 2850,
+    "watt": 217.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 67.0,
+    "token": 500,
+    "draft_n": 387,
+    "draft_ok": 206,
+    "wiederholung": false,
+    "takt_mhz": 2850,
+    "watt": 216.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 68.2,
+    "token": 500,
+    "draft_n": 383,
+    "draft_ok": 202,
+    "wiederholung": false,
+    "takt_mhz": 2850.5,
+    "watt": 224.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1684987",
+    "strata-host",
+    0,
+    90
+   ],
+   [
+    "1685093",
+    "strata",
+    13,
+    90
+   ],
+   [
+    "1687105",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1687106",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1687107",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1687108",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1687109",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1687110",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1687111",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1687112",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1687113",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1687114",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 66.3,
+    "pps": 957.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2849.0,
+    "watt": 207.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 79.3,
+    "pps": 1024.9,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2838.0,
+    "watt": 208.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2390.8,
+     "prompt_token": 16087,
+     "s": 6.9,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2375.2,
+     "prompt_token": 16086,
+     "s": 6.9,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 3226.7,
+     "prompt_token": 32120,
+     "s": 10.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 3214.1,
+     "prompt_token": 32121,
+     "s": 10.1,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.42,
+  "modus": "leise",
+  "runde": 4
+ },
+ {
+  "modell": "alt-faber",
+  "laden_s": 19.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 66.4,
+    "token": 500,
+    "draft_n": 363,
+    "draft_ok": 210,
+    "wiederholung": false,
+    "takt_mhz": 2849.5,
+    "watt": 214.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 68.3,
+    "token": 500,
+    "draft_n": 365,
+    "draft_ok": 206,
+    "wiederholung": false,
+    "takt_mhz": 2848.5,
+    "watt": 220.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 69.0,
+    "token": 500,
+    "draft_n": 369,
+    "draft_ok": 218,
+    "wiederholung": false,
+    "takt_mhz": 2849,
+    "watt": 223.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 70.2,
+    "token": 500,
+    "draft_n": 372,
+    "draft_ok": 219,
+    "wiederholung": false,
+    "takt_mhz": 2848,
+    "watt": 221.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1692310",
+    "strata-host",
+    0,
+    84
+   ],
+   [
+    "1692313",
+    "strata",
+    11,
+    84
+   ],
+   [
+    "1694329",
+    "strata-pool-0",
+    1,
+    92
+   ],
+   [
+    "1694330",
+    "strata-pool-1",
+    2,
+    92
+   ],
+   [
+    "1694331",
+    "strata-pool-2",
+    3,
+    92
+   ],
+   [
+    "1694332",
+    "strata-pool-3",
+    4,
+    92
+   ],
+   [
+    "1694333",
+    "strata-pool-4",
+    5,
+    92
+   ],
+   [
+    "1694334",
+    "strata-pool-5",
+    6,
+    92
+   ],
+   [
+    "1694335",
+    "strata-pool-6",
+    7,
+    92
+   ],
+   [
+    "1694336",
+    "strata-pool-7",
+    8,
+    92
+   ],
+   [
+    "1694337",
+    "strata-pool-8",
+    9,
+    92
+   ],
+   [
+    "1694338",
+    "strata-pool-9",
+    10,
+    92
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 70.2,
+    "pps": 826.7,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2846,
+    "watt": 207.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 79.8,
+    "pps": 822.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2842.0,
+    "watt": 216.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2029.5,
+     "prompt_token": 16088,
+     "s": 8.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1999.8,
+     "prompt_token": 16089,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2430.5,
+     "prompt_token": 32121,
+     "s": 13.3,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2437.1,
+     "prompt_token": 32122,
+     "s": 13.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 4.05,
+  "modus": "leise",
+  "runde": 4
+ },
+ {
+  "modell": "neu-faber",
+  "laden_s": 22.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 65.6,
+    "token": 500,
+    "draft_n": 376,
+    "draft_ok": 198,
+    "wiederholung": false,
+    "takt_mhz": 2850.5,
+    "watt": 222.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 67.8,
+    "token": 500,
+    "draft_n": 385,
+    "draft_ok": 210,
+    "wiederholung": false,
+    "takt_mhz": 2849.0,
+    "watt": 222.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 69.5,
+    "token": 500,
+    "draft_n": 370,
+    "draft_ok": 209,
+    "wiederholung": false,
+    "takt_mhz": 2848,
+    "watt": 223.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 72.2,
+    "token": 500,
+    "draft_n": 382,
+    "draft_ok": 224,
+    "wiederholung": false,
+    "takt_mhz": 2848,
+    "watt": 226.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1699816",
+    "strata-host",
+    0,
+    84
+   ],
+   [
+    "1699819",
+    "strata",
+    13,
+    84
+   ],
+   [
+    "1702192",
+    "strata-pool-0",
+    1,
+    93
+   ],
+   [
+    "1702193",
+    "strata-pool-1",
+    2,
+    92
+   ],
+   [
+    "1702194",
+    "strata-pool-2",
+    3,
+    93
+   ],
+   [
+    "1702195",
+    "strata-pool-3",
+    4,
+    93
+   ],
+   [
+    "1702196",
+    "strata-pool-4",
+    5,
+    93
+   ],
+   [
+    "1702197",
+    "strata-pool-5",
+    6,
+    93
+   ],
+   [
+    "1702198",
+    "strata-pool-6",
+    7,
+    93
+   ],
+   [
+    "1702199",
+    "strata-pool-7",
+    8,
+    93
+   ],
+   [
+    "1702200",
+    "strata-pool-8",
+    9,
+    93
+   ],
+   [
+    "1702201",
+    "strata-pool-9",
+    10,
+    93
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 67.9,
+    "pps": 826.1,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2847.0,
+    "watt": 208.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 74.1,
+    "pps": 833.4,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2842.5,
+    "watt": 211.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2009.0,
+     "prompt_token": 16088,
+     "s": 8.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1987.3,
+     "prompt_token": 16087,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2437.0,
+     "prompt_token": 32122,
+     "s": 13.3,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2413.5,
+     "prompt_token": 32119,
+     "s": 13.4,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 3.71,
+  "modus": "leise",
+  "runde": 4
+ },
+ {
+  "modell": "xtx-faber",
+  "laden_s": 19.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 70.8,
+    "token": 500,
+    "draft_n": 362,
+    "draft_ok": 214,
+    "wiederholung": false,
+    "takt_mhz": 2851.0,
+    "watt": 216.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 67.1,
+    "token": 500,
+    "draft_n": 380,
+    "draft_ok": 212,
+    "wiederholung": false,
+    "takt_mhz": 2850.0,
+    "watt": 216.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 71.7,
+    "token": 500,
+    "draft_n": 355,
+    "draft_ok": 216,
+    "wiederholung": false,
+    "takt_mhz": 2850.5,
+    "watt": 222.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 67.5,
+    "token": 500,
+    "draft_n": 367,
+    "draft_ok": 197,
+    "wiederholung": false,
+    "takt_mhz": 2851.5,
+    "watt": 221.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1707463",
+    "strata-host",
+    0,
+    86
+   ],
+   [
+    "1707466",
+    "strata",
+    11,
+    85
+   ],
+   [
+    "1709692",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1709693",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1709694",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1709695",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1709696",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1709697",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1709698",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1709699",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1709700",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1709701",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 66.2,
+    "pps": 1042.2,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2846,
+    "watt": 209.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 80.0,
+    "pps": 1097.3,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2836.0,
+    "watt": 215.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2538.6,
+     "prompt_token": 16087,
+     "s": 6.5,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2512.7,
+     "prompt_token": 16086,
+     "s": 6.5,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 3255.6,
+     "prompt_token": 32120,
+     "s": 10.0,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 3237.4,
+     "prompt_token": 32121,
+     "s": 10.1,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 3.7,
+  "modus": "leise",
+  "runde": 4
+ },
+ {
+  "modell": "neu-faber",
+  "laden_s": 19.6,
+  "ok": true,
+  "bench": {
+   "exit": 0,
+   "ordner": "<pfad>",
+   "s": 176
+  },
+  "prosa": [
+   {
+    "tps": 69.6,
+    "token": 500,
+    "draft_n": 359,
+    "draft_ok": 201,
+    "wiederholung": false,
+    "takt_mhz": 3047.0,
+    "watt": 264.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 72.4,
+    "token": 500,
+    "draft_n": 376,
+    "draft_ok": 214,
+    "wiederholung": false,
+    "takt_mhz": 3036.5,
+    "watt": 268.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 83.6,
+    "token": 500,
+    "draft_n": 372,
+    "draft_ok": 277,
+    "wiederholung": false,
+    "takt_mhz": 3020,
+    "watt": 263.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 71.5,
+    "token": 500,
+    "draft_n": 376,
+    "draft_ok": 223,
+    "wiederholung": false,
+    "takt_mhz": 3029,
+    "watt": 260.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1714674",
+    "strata-host",
+    0,
+    66
+   ],
+   [
+    "1714678",
+    "strata",
+    11,
+    64
+   ],
+   [
+    "1717027",
+    "strata-pool-0",
+    1,
+    69
+   ],
+   [
+    "1717028",
+    "strata-pool-1",
+    2,
+    68
+   ],
+   [
+    "1717029",
+    "strata-pool-2",
+    3,
+    69
+   ],
+   [
+    "1717030",
+    "strata-pool-3",
+    4,
+    69
+   ],
+   [
+    "1717031",
+    "strata-pool-4",
+    5,
+    69
+   ],
+   [
+    "1717032",
+    "strata-pool-5",
+    6,
+    69
+   ],
+   [
+    "1717033",
+    "strata-pool-6",
+    7,
+    69
+   ],
+   [
+    "1717034",
+    "strata-pool-7",
+    8,
+    69
+   ],
+   [
+    "1717035",
+    "strata-pool-8",
+    9,
+    69
+   ],
+   [
+    "1717036",
+    "strata-pool-9",
+    10,
+    69
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 71.6,
+    "pps": 833.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 3001.0,
+    "watt": 227.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 78.3,
+    "pps": 827.6,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2997.0,
+    "watt": 251.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2007.4,
+     "prompt_token": 16088,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1995.2,
+     "prompt_token": 16087,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2416.5,
+     "prompt_token": 32122,
+     "s": 13.4,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2432.2,
+     "prompt_token": 32119,
+     "s": 13.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 2.39,
+  "modus": "max",
+  "runde": 5
+ },
+ {
+  "modell": "alt-faber",
+  "laden_s": 21.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 69.5,
+    "token": 500,
+    "draft_n": 362,
+    "draft_ok": 206,
+    "wiederholung": false,
+    "takt_mhz": 3041,
+    "watt": 261.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 73.2,
+    "token": 500,
+    "draft_n": 346,
+    "draft_ok": 215,
+    "wiederholung": false,
+    "takt_mhz": 3041,
+    "watt": 266.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 74.5,
+    "token": 500,
+    "draft_n": 390,
+    "draft_ok": 220,
+    "wiederholung": false,
+    "takt_mhz": 3029,
+    "watt": 268.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 73.1,
+    "token": 500,
+    "draft_n": 367,
+    "draft_ok": 218,
+    "wiederholung": false,
+    "takt_mhz": 3045.5,
+    "watt": 267.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1730212",
+    "strata-host",
+    0,
+    62
+   ],
+   [
+    "1730215",
+    "strata",
+    13,
+    64
+   ],
+   [
+    "1732575",
+    "strata-pool-0",
+    1,
+    69
+   ],
+   [
+    "1732576",
+    "strata-pool-1",
+    2,
+    69
+   ],
+   [
+    "1732577",
+    "strata-pool-2",
+    3,
+    69
+   ],
+   [
+    "1732578",
+    "strata-pool-3",
+    4,
+    69
+   ],
+   [
+    "1732579",
+    "strata-pool-4",
+    5,
+    68
+   ],
+   [
+    "1732580",
+    "strata-pool-5",
+    6,
+    68
+   ],
+   [
+    "1732581",
+    "strata-pool-6",
+    7,
+    69
+   ],
+   [
+    "1732582",
+    "strata-pool-7",
+    8,
+    68
+   ],
+   [
+    "1732583",
+    "strata-pool-8",
+    9,
+    69
+   ],
+   [
+    "1732584",
+    "strata-pool-9",
+    10,
+    69
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 69.7,
+    "pps": 830.4,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 3012,
+    "watt": 238.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 77.1,
+    "pps": 822.9,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 2999.5,
+    "watt": 242.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2013.5,
+     "prompt_token": 16087,
+     "s": 8.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1988.8,
+     "prompt_token": 16086,
+     "s": 8.2,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2423.5,
+     "prompt_token": 32120,
+     "s": 13.4,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2402.8,
+     "prompt_token": 32121,
+     "s": 13.5,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 4.01,
+  "modus": "max",
+  "runde": 5
+ },
+ {
+  "modell": "xtx-liber",
+  "laden_s": 21.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 69.3,
+    "token": 500,
+    "draft_n": 359,
+    "draft_ok": 207,
+    "wiederholung": false,
+    "takt_mhz": 3054.5,
+    "watt": 257.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 70.1,
+    "token": 500,
+    "draft_n": 382,
+    "draft_ok": 218,
+    "wiederholung": false,
+    "takt_mhz": 3034.5,
+    "watt": 257.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 70.1,
+    "token": 500,
+    "draft_n": 395,
+    "draft_ok": 216,
+    "wiederholung": false,
+    "takt_mhz": 3042.5,
+    "watt": 262.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 70.6,
+    "token": 500,
+    "draft_n": 353,
+    "draft_ok": 207,
+    "wiederholung": false,
+    "takt_mhz": 3053,
+    "watt": 266.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1737799",
+    "strata-host",
+    0,
+    83
+   ],
+   [
+    "1737802",
+    "strata",
+    11,
+    84
+   ],
+   [
+    "1740090",
+    "strata-pool-0",
+    1,
+    88
+   ],
+   [
+    "1740091",
+    "strata-pool-1",
+    2,
+    88
+   ],
+   [
+    "1740092",
+    "strata-pool-2",
+    3,
+    88
+   ],
+   [
+    "1740093",
+    "strata-pool-3",
+    4,
+    88
+   ],
+   [
+    "1740094",
+    "strata-pool-4",
+    5,
+    88
+   ],
+   [
+    "1740095",
+    "strata-pool-5",
+    6,
+    88
+   ],
+   [
+    "1740096",
+    "strata-pool-6",
+    7,
+    88
+   ],
+   [
+    "1740097",
+    "strata-pool-7",
+    8,
+    88
+   ],
+   [
+    "1740098",
+    "strata-pool-8",
+    9,
+    88
+   ],
+   [
+    "1740099",
+    "strata-pool-9",
+    10,
+    88
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 65.4,
+    "pps": 961.8,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 3015,
+    "watt": 230.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 74.0,
+    "pps": 1025.5,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 3012.0,
+    "watt": 246.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2372.7,
+     "prompt_token": 16088,
+     "s": 6.9,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2366.4,
+     "prompt_token": 16089,
+     "s": 6.9,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 3231.2,
+     "prompt_token": 32121,
+     "s": 10.1,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 3209.9,
+     "prompt_token": 32122,
+     "s": 10.1,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.38,
+  "modus": "max",
+  "runde": 5
+ },
+ {
+  "modell": "neu-liber",
+  "laden_s": 19.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 67.9,
+    "token": 500,
+    "draft_n": 365,
+    "draft_ok": 216,
+    "wiederholung": false,
+    "takt_mhz": 3049.0,
+    "watt": 257.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 67.7,
+    "token": 500,
+    "draft_n": 364,
+    "draft_ok": 211,
+    "wiederholung": false,
+    "takt_mhz": 3046.0,
+    "watt": 251.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 67.0,
+    "token": 500,
+    "draft_n": 364,
+    "draft_ok": 211,
+    "wiederholung": false,
+    "takt_mhz": 3044.0,
+    "watt": 253.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 63.6,
+    "token": 500,
+    "draft_n": 370,
+    "draft_ok": 201,
+    "wiederholung": false,
+    "takt_mhz": 3042,
+    "watt": 258.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1745112",
+    "strata-host",
+    0,
+    92
+   ],
+   [
+    "1745116",
+    "strata",
+    12,
+    88
+   ],
+   [
+    "1747353",
+    "strata-pool-0",
+    1,
+    96
+   ],
+   [
+    "1747354",
+    "strata-pool-1",
+    2,
+    97
+   ],
+   [
+    "1747355",
+    "strata-pool-2",
+    3,
+    97
+   ],
+   [
+    "1747356",
+    "strata-pool-3",
+    4,
+    97
+   ],
+   [
+    "1747357",
+    "strata-pool-4",
+    5,
+    97
+   ],
+   [
+    "1747358",
+    "strata-pool-5",
+    6,
+    97
+   ],
+   [
+    "1747359",
+    "strata-pool-6",
+    7,
+    97
+   ],
+   [
+    "1747360",
+    "strata-pool-7",
+    8,
+    97
+   ],
+   [
+    "1747361",
+    "strata-pool-8",
+    9,
+    97
+   ],
+   [
+    "1747362",
+    "strata-pool-9",
+    10,
+    97
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 59.7,
+    "pps": 768.2,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 3014.0,
+    "watt": 223.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 72.1,
+    "pps": 774.3,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 3011,
+    "watt": 223.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 1979.5,
+     "prompt_token": 16088,
+     "s": 8.3,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1978.0,
+     "prompt_token": 16087,
+     "s": 8.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2538.9,
+     "prompt_token": 32122,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2515.9,
+     "prompt_token": 32119,
+     "s": 12.9,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.52,
+  "modus": "max",
+  "runde": 5
+ },
+ {
+  "modell": "alt-liber",
+  "laden_s": 20.6,
+  "ok": true,
+  "prosa": [
+   {
+    "tps": 66.8,
+    "token": 500,
+    "draft_n": 377,
+    "draft_ok": 216,
+    "wiederholung": false,
+    "takt_mhz": 3047.5,
+    "watt": 247.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 66.8,
+    "token": 500,
+    "draft_n": 370,
+    "draft_ok": 217,
+    "wiederholung": false,
+    "takt_mhz": 3043,
+    "watt": 252.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 68.6,
+    "token": 500,
+    "draft_n": 373,
+    "draft_ok": 224,
+    "wiederholung": false,
+    "takt_mhz": 3035,
+    "watt": 250.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 67.4,
+    "token": 500,
+    "draft_n": 363,
+    "draft_ok": 215,
+    "wiederholung": false,
+    "takt_mhz": 3037.0,
+    "watt": 252.0,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "threads": [
+   [
+    "1752877",
+    "strata-host",
+    0,
+    95
+   ],
+   [
+    "1752880",
+    "strata",
+    13,
+    90
+   ],
+   [
+    "1754999",
+    "strata-pool-0",
+    1,
+    100
+   ],
+   [
+    "1755000",
+    "strata-pool-1",
+    2,
+    100
+   ],
+   [
+    "1755001",
+    "strata-pool-2",
+    3,
+    100
+   ],
+   [
+    "1755003",
+    "strata-pool-3",
+    4,
+    100
+   ],
+   [
+    "1755004",
+    "strata-pool-4",
+    5,
+    100
+   ],
+   [
+    "1755005",
+    "strata-pool-5",
+    6,
+    100
+   ],
+   [
+    "1755006",
+    "strata-pool-6",
+    7,
+    100
+   ],
+   [
+    "1755007",
+    "strata-pool-7",
+    8,
+    100
+   ],
+   [
+    "1755008",
+    "strata-pool-8",
+    9,
+    100
+   ],
+   [
+    "1755009",
+    "strata-pool-9",
+    10,
+    100
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 64.0,
+    "pps": 777.5,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 3017,
+    "watt": 224.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 66.7,
+    "pps": 770.3,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 3004.0,
+    "watt": 221.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 1972.3,
+     "prompt_token": 16087,
+     "s": 8.3,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 1972.5,
+     "prompt_token": 16086,
+     "s": 8.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 2531.0,
+     "prompt_token": 32120,
+     "s": 12.8,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2444.9,
+     "prompt_token": 32121,
+     "s": 13.3,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 7.67,
+  "modus": "max",
+  "runde": 5
+ },
+ {
+  "modell": "xtx-faber",
+  "laden_s": 19.6,
+  "ok": true,
+  "bench": {
+   "exit": 0,
+   "ordner": "<pfad>",
+   "s": 144
+  },
+  "prosa": [
+   {
+    "tps": 67.3,
+    "token": 500,
+    "draft_n": 385,
+    "draft_ok": 200,
+    "wiederholung": false,
+    "takt_mhz": 3034.5,
+    "watt": 257.5,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 74.6,
+    "token": 500,
+    "draft_n": 383,
+    "draft_ok": 218,
+    "wiederholung": false,
+    "takt_mhz": 3049,
+    "watt": 272.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 73.2,
+    "token": 500,
+    "draft_n": 371,
+    "draft_ok": 212,
+    "wiederholung": false,
+    "takt_mhz": 3042,
+    "watt": 268.0,
+    "speichertakt_mhz": 1249
+   },
+   {
+    "tps": 74.7,
+    "token": 500,
+    "draft_n": 414,
+    "draft_ok": 221,
+    "wiederholung": false,
+    "takt_mhz": 3034,
+    "watt": 267.0,
+    "speichertakt_mhz": 1249
+   }
+  ],
+  "threads": [
+   [
+    "1760590",
+    "strata-host",
+    0,
+    62
+   ],
+   [
+    "1760593",
+    "strata",
+    12,
+    61
+   ],
+   [
+    "1762528",
+    "strata-pool-0",
+    1,
+    68
+   ],
+   [
+    "1762529",
+    "strata-pool-1",
+    2,
+    68
+   ],
+   [
+    "1762530",
+    "strata-pool-2",
+    3,
+    68
+   ],
+   [
+    "1762531",
+    "strata-pool-3",
+    4,
+    68
+   ],
+   [
+    "1762532",
+    "strata-pool-4",
+    5,
+    69
+   ],
+   [
+    "1762533",
+    "strata-pool-5",
+    6,
+    68
+   ],
+   [
+    "1762534",
+    "strata-pool-6",
+    7,
+    69
+   ],
+   [
+    "1762535",
+    "strata-pool-7",
+    8,
+    68
+   ],
+   [
+    "1762536",
+    "strata-pool-8",
+    9,
+    69
+   ],
+   [
+    "1762537",
+    "strata-pool-9",
+    10,
+    69
+   ]
+  ],
+  "dokument": [
+   {
+    "tps": 75.2,
+    "pps": 1052.6,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 3009.0,
+    "watt": 252.0,
+    "speichertakt_mhz": 1249.0
+   },
+   {
+    "tps": 79.1,
+    "pps": 1089.9,
+    "prompt_token": 3930,
+    "token": 400,
+    "wiederholung": false,
+    "takt_mhz": 3008.0,
+    "watt": 266.5,
+    "speichertakt_mhz": 1249.0
+   }
+  ],
+  "einlesen": {
+   "16K": [
+    {
+     "pps": 2549.4,
+     "prompt_token": 16088,
+     "s": 6.4,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 2544.5,
+     "prompt_token": 16089,
+     "s": 6.4,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ],
+   "32K": [
+    {
+     "pps": 3256.1,
+     "prompt_token": 32121,
+     "s": 10.0,
+     "nadel": true,
+     "wiederholung": false
+    },
+    {
+     "pps": 3235.9,
+     "prompt_token": 32122,
+     "s": 10.1,
+     "nadel": true,
+     "wiederholung": false
+    }
+   ]
+  },
+  "ram_min_gib": 2.51,
+  "modus": "max",
+  "runde": 5
+ }
+]
