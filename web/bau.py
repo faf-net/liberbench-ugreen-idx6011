@@ -173,16 +173,16 @@ def seite(sp):
             ("alltag", T("Verschlüsselt", "Encrypted"), T("Jede Kommunikation erfolgt verschlüsselt, sowohl E-Mails, Messaging als auch Anfragen an Suchmaschinen oder das Abrufen von Internetseiten.", "All communication is encrypted: e-mail, messaging, search engine queries and fetching web pages."))])]
     nr, ziele_html = 0, ""
     for kopf, eintraege in ziele:
-        ziele_html += f'<p class="term-kommentar"># {kopf.lower()}</p><ol class="term-ziele" start="{nr + 1}">'
+        ziele_html += f'<p class="term-kommentar term-kopf"># {kopf.lower()}</p><ol class="term-ziele" start="{nr + 1}">'
         for anker_, titel, text in eintraege:
             nr += 1
             ziele_html += (f'<li><a class="tz-nr" href="#{anker_}" aria-label="{T("Ziel", "Goal")} {nr}">[{nr}]</a>'
                            f'<a class="tz-titel" href="#{anker_}">{titel.lower()}</a><span class="tz-text">{text}</span></li>')
         ziele_html += '</ol>'
     steckbrief = ('  <div class="term" role="group" aria-label="' + T("Steckbrief", "Fact sheet") + '"><div class="term-leiste" aria-hidden="true"><i></i><i></i><i></i><span>~/liberbench</span></div><div class="term-inhalt">'
-                  '<p class="term-cmd" aria-hidden="true"><span class="term-prompt">$</span> cat ' + T("steckbrief", "factsheet") + '.txt</p><dl>'
+                  '<p class="term-cmd term-kopf" aria-hidden="true"><span class="term-prompt">$</span> cat ' + T("steckbrief", "factsheet") + '.txt</p><dl>'
                   + "".join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in sb_zeilen)
-                  + '</dl><p class="term-cmd" aria-hidden="true"><span class="term-prompt">$</span> cat ' + T("ziele", "goals") + '.txt</p>' + ziele_html
+                  + '</dl><p class="term-cmd term-kopf" aria-hidden="true"><span class="term-prompt">$</span> cat ' + T("ziele", "goals") + '.txt</p>' + ziele_html
                   + '<p class="term-cmd" aria-hidden="true"><span class="term-prompt">$</span> <span class="term-cursor">▌</span></p></div></div>')
     LB = lambda n: json.load(open(D.betriebsdatei(DATEN, n), encoding="utf-8"))   # Nachmessung auf dem Eigenbau, wo es sie gibt
     strom = LB("strom-faber.json")["phasen"]
