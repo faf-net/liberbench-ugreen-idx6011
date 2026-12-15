@@ -255,6 +255,10 @@ main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;bord
 .term-block .term-ziele{margin:8px 0 6px}
 .term-block .tz-text{font-size:15.5px}
 @media (max-width:640px){.term-titel{display:none}}
+.term .term-kopf{margin-top:24px;color:var(--fett);font-weight:700}
+.term-inhalt>.term-kopf:first-child{margin-top:4px}
+@media (max-width:640px){.term .term-kopf{margin-top:20px}}
+.term .term-cmd.term-kopf+.term-kopf{margin-top:14px}
 section.mit-trenner{padding-top:32px;margin-top:80px}
 @media (max-width:640px){section.mit-trenner{margin-top:56px}}
 .ktr{display:flex;align-items:baseline;gap:12px;margin:0 0 28px;font:500 12px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--gedaempft);white-space:nowrap}
