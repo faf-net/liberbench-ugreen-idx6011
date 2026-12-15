@@ -259,6 +259,18 @@ main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;bord
 .term-inhalt>.term-kopf:first-child{margin-top:4px}
 @media (max-width:640px){.term .term-kopf{margin-top:20px}}
 .term .term-cmd.term-kopf+.term-kopf{margin-top:14px}
+/* Aufgeräumt (Frank, 15.12.2026): Gruppenkopf als Linie, Titel tragen, Text tritt zurück, feine Trennlinien */
+.term dt{color:var(--gedaempft)}
+.term .term-gruppe{display:flex;align-items:center;gap:12px}
+.tg-linie{flex:1;height:1px;background:var(--linie)}
+.tg-zahl{font-weight:400;color:var(--schwach);font-size:12px;letter-spacing:.08em}
+.term-inhalt>.term-ziele{margin:2px 0 0}
+.term-inhalt>.term-ziele li{padding:9px 0}
+.term-inhalt>.term-ziele li+li{border-top:1px dashed color-mix(in srgb,var(--linie) 70%,transparent)}
+.term-inhalt>.term-ziele .tz-titel{color:var(--bernstein);font-weight:700}
+.term-inhalt>.term-ziele .tz-text{color:var(--schrift);font-size:15px}
+.term-inhalt>.term-cmd:last-child{margin-top:14px}
+@media (max-width:640px){.term-inhalt>.term-ziele li{padding:8px 0}.term-inhalt>.term-ziele .tz-text{font-size:14.5px}}
 section.mit-trenner{padding-top:32px;margin-top:80px}
 @media (max-width:640px){section.mit-trenner{margin-top:56px}}
 .ktr{display:flex;align-items:baseline;gap:12px;margin:0 0 28px;font:500 12px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--gedaempft);white-space:nowrap}

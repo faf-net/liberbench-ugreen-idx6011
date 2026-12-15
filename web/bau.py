@@ -173,7 +173,9 @@ def seite(sp):
             ("alltag", T("Verschlüsselt", "Encrypted"), T("Jede Kommunikation erfolgt verschlüsselt, sowohl E-Mails, Messaging als auch Anfragen an Suchmaschinen oder das Abrufen von Internetseiten.", "All communication is encrypted: e-mail, messaging, search engine queries and fetching web pages."))])]
     nr, ziele_html = 0, ""
     for kopf, eintraege in ziele:
-        ziele_html += f'<p class="term-kommentar term-kopf"># {kopf.lower()}</p><ol class="term-ziele" start="{nr + 1}">'
+        # Gruppenkopf als Linie mit Bereich rechts (Frank, 15.12.2026: auf einen Blick verständlich)
+        ziele_html += (f'<p class="term-kommentar term-kopf term-gruppe"><span># {kopf.lower()}</span><span class="tg-linie" aria-hidden="true"></span>'
+                       f'<span class="tg-zahl">{nr + 1}–{nr + len(eintraege)}</span></p><ol class="term-ziele" start="{nr + 1}">')
         for anker_, titel, text in eintraege:
             nr += 1
             ziele_html += (f'<li><a class="tz-nr" href="#{anker_}" aria-label="{T("Ziel", "Goal")} {nr}">[{nr}]</a>'
