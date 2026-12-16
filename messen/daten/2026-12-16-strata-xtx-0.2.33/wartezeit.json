@@ -1,0 +1,147 @@
+{
+ "model": "faber",
+ "beginn": "2026-12-16T20:51:02",
+ "faelle": {
+  "kurze_frage": [
+   {
+    "prompt_token": 33,
+    "erste_anfrage_s": 0.29,
+    "folgefrage_s": 0.21,
+    "folge_prompt_token": 61
+   },
+   {
+    "prompt_token": 33,
+    "erste_anfrage_s": 0.27,
+    "folgefrage_s": 0.19,
+    "folge_prompt_token": 61
+   },
+   {
+    "prompt_token": 33,
+    "erste_anfrage_s": 0.27,
+    "folgefrage_s": 0.2,
+    "folge_prompt_token": 61
+   }
+  ],
+  "eine_seite": [
+   {
+    "prompt_token": 691,
+    "erste_anfrage_s": 1.7,
+    "folgefrage_s": 0.2,
+    "folge_prompt_token": 729
+   },
+   {
+    "prompt_token": 672,
+    "erste_anfrage_s": 1.6,
+    "folgefrage_s": 0.19,
+    "folge_prompt_token": 709
+   },
+   {
+    "prompt_token": 669,
+    "erste_anfrage_s": 1.57,
+    "folgefrage_s": 0.18,
+    "folge_prompt_token": 707
+   }
+  ],
+  "artikel_10_seiten": [
+   {
+    "prompt_token": 6654,
+    "erste_anfrage_s": 5.26,
+    "folgefrage_s": 0.2,
+    "folge_prompt_token": 6690
+   },
+   {
+    "prompt_token": 6857,
+    "erste_anfrage_s": 5.28,
+    "folgefrage_s": 0.2,
+    "folge_prompt_token": 6903
+   },
+   {
+    "prompt_token": 7083,
+    "erste_anfrage_s": 5.24,
+    "folgefrage_s": 0.2,
+    "folge_prompt_token": 7130
+   }
+  ],
+  "bericht_50_seiten": [
+   {
+    "prompt_token": 34918,
+    "erste_anfrage_s": 12.05,
+    "folgefrage_s": 0.24,
+    "folge_prompt_token": 34954
+   },
+   {
+    "prompt_token": 36101,
+    "erste_anfrage_s": 12.48,
+    "folgefrage_s": 0.24,
+    "folge_prompt_token": 36138
+   }
+  ],
+  "buch_300_seiten": [
+   {
+    "prompt_token": 211318,
+    "erste_anfrage_s": 61.69,
+    "folgefrage_s": 0.23,
+    "folge_prompt_token": 211355
+   }
+  ]
+ },
+ "faelle_ausreisser": {
+  "kurze_frage": [],
+  "eine_seite": [],
+  "artikel_10_seiten": [],
+  "bericht_50_seiten": [],
+  "buch_300_seiten": []
+ },
+ "mediane": {
+  "kurze_frage": {
+   "erste_anfrage_s": {
+    "ohne_ausreisser": 0.27,
+    "mit_ausreissern": 0.27
+   },
+   "folgefrage_s": {
+    "ohne_ausreisser": 0.2,
+    "mit_ausreissern": 0.2
+   }
+  },
+  "eine_seite": {
+   "erste_anfrage_s": {
+    "ohne_ausreisser": 1.6,
+    "mit_ausreissern": 1.6
+   },
+   "folgefrage_s": {
+    "ohne_ausreisser": 0.19,
+    "mit_ausreissern": 0.19
+   }
+  },
+  "artikel_10_seiten": {
+   "erste_anfrage_s": {
+    "ohne_ausreisser": 5.26,
+    "mit_ausreissern": 5.26
+   },
+   "folgefrage_s": {
+    "ohne_ausreisser": 0.2,
+    "mit_ausreissern": 0.2
+   }
+  },
+  "bericht_50_seiten": {
+   "erste_anfrage_s": {
+    "ohne_ausreisser": 12.27,
+    "mit_ausreissern": 12.27
+   },
+   "folgefrage_s": {
+    "ohne_ausreisser": 0.24,
+    "mit_ausreissern": 0.24
+   }
+  },
+  "buch_300_seiten": {
+   "erste_anfrage_s": {
+    "ohne_ausreisser": 61.69,
+    "mit_ausreissern": 61.69
+   },
+   "folgefrage_s": {
+    "ohne_ausreisser": 0.23,
+    "mit_ausreissern": 0.23
+   }
+  }
+ }
+}

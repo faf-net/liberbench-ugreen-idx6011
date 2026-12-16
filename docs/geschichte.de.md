@@ -96,6 +96,7 @@ Die Gegenmaßnahme bleibt dieselbe.
   konfig/strata-0.2.8/          Startkonfigurationen und llama-swap-Makro für 0.2.8 (Konfigurationen wie bei 0.2.3.1)
   konfig/strata-0.2.11/         Startkonfigurationen und llama-swap-Makro für 0.2.11 (Konfigurationen wie seit 0.2.3.1)
   konfig/strata-0.2.12/         Startkonfigurationen und llama-swap-Makro für 0.2.12, dazu die DFlash2-Testkonfiguration, dazu liber.json (das unzensierte Modell)
+  konfig/strata-xtx-0.2.31/     dasselbe für 0.2.31-xtx3 (in Betrieb vom 14.12., 16:41, bis 16.12.2026, 03:48)
   konfig/strata-xtx-0.2.30/     dasselbe für 0.2.30-xtx3 (in Betrieb vom 13.12., 02:10, bis 14.12.2026, 16:41)
   konfig/strata-xtx-0.2.29/     dasselbe für 0.2.29-xtx3 (in Betrieb vom 08.12., 13:00, bis 13.12.2026, 02:10)
   konfig/strata-xtx-0.2.28/     dasselbe für 0.2.28-xtx3 (in Betrieb vom 05.12., 17:40, bis 08.12.2026, 13:00)
