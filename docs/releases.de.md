@@ -6,6 +6,24 @@ In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modell
 
 Die neueste zuerst. Jede Version ist gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Übersichtstabelle und Diagramm: [README](../README.de.md#strata-versionen-auf-dieser-karte).
 
+## Nachtrag 16.12.2026: Strata 0.2.32 mit neuer Engine für dieses Modell, der Eigenbau läuft jetzt als `0.2.32-xtx3`
+
+Erstmals seit 0.2.25 gibt es ein neues Engine-Paket für die Karte: Engine 0.1.81, neu ist auch Control 0.1.82. Laut Release-Notes sind alle Engines aus dem Quelltext von 0.2.32 neu gebaut; für Flash-Next nennen sie gleiche Antworten und gleiches oder etwas höheres Tempo. Daneben bringt 0.2.32 vier K-Quant-Fassungen von Qwen4-35B-A3B, Qwen4 auf der Haupt-Engine (NVIDIA, Intel, Mac), eigene Kernels für die R9700 und Einstellungen für RX-6000-Karten. Mein Patch passte unverändert auf den Quelltext von 0.2.32. Auf dieser Karte liest und schreibt die neue Engine so schnell wie die alte. Die Release-Kette hat alles allein geprüft und am 16.12. um 03:48 Uhr umgestellt.
+
+| Median | Release 0.2.32 | Vergleich |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 Läufe im Wechsel: Prompt 4K / 16K / 32K, Token/s | 844 / 2.001 / 2.327 | **1.678 / 2.531 / 3.041** (`0.2.32-xtx3`); Release 0.2.31 am 14.12.: 844 / 1.999 / 2.375 |
+| dieselben Läufe: Schreiben Chat / Agent, Token/s | 71,6 / 77,9 | 78,4 / 85,0 (`0.2.32-xtx3`) |
+| eine Runde mit voller Leistung: Prompt 4K / 16K / 32K | 841 / 1.995 / 2.296 | 1.689 / 2.532 / 3.070 |
+| im Format der Release-Notes, unzensierte Fassung: Prosa / Dokument 4K, Token/s | 66,0 / 69,5 | Release 0.2.31: 64,7 / 67,5 · `0.2.32-xtx3`: 68,5 / 77,6 |
+| dasselbe mit dem Original | 70,0 / 71,9 | Release 0.2.31: 68,6 / 72,0 · `0.2.32-xtx3`: 70,8 / 76,0 |
+| Aufgabensatz, bestanden von 102 | nicht bewertet | unzensierte Fassung 97, Original 97 (`0.2.32-xtx3`; `0.2.31-xtx3`: 97 / 97) |
+
+- **Gegen den laufenden Bau `0.2.31-xtx3`:** Einlesen (unzensierte Fassung 16K / 58K / 128K: 2.378 / 3.416 / 3.540 gegen 2.383 / 3.433 / 3.557 Token/s, Median zweier Runden), Tool-Call, Bildeingang und Steuervektor wie bisher, versteckte Zahlen 26 von 26; 250.000 Token in 72,9 bis 73,7 s; Selbstrettung mit der unzensierten Fassung geprüft; 90 Minuten Dauerlast mit 1.323 Anfragen ohne Fehler, 189 von 189 versteckten Zahlen.
+- **Übernommen** am 16.12.2026 um 03:48 Uhr von der Release-Kette; die Abnahme danach bestanden beide Fassungen.
+- **Strom und Kaltstart:** Die Strommessung des Tages ergab 1,5 Wh je 1.000 geschriebene Token (unzensierte Fassung) und 1,4 Wh (Original). Kaltstart (Median): unzensierte Fassung 21,5 s, Original 19,5 s.
+- Daten: [`messen/daten/2026-12-16-strata-xtx-0.2.32/`](../messen/daten/2026-12-16-strata-xtx-0.2.32/) (README darin).
+
 ## Nachtrag 14.12.2026: Strata 0.2.31 ohne neue Engine für dieses Modell, der Eigenbau läuft jetzt als `0.2.31-xtx3`
 
 Engine 0.1.73 wie seit 0.2.25, neu ist Control 0.1.80. Die Release-Notes bringen eine Korrektur für das Update auf die Modelldateien v3 von einer 0.2.29-Installation aus, „Load model“ ohne erneutes Setup, Engine-Downloads über 16 Verbindungen, ModelScope als zweite Download-Quelle für Qwen4-35B-A3B, weitere Qwen4-Fassungen und Korrekturen am Bildeingang der schlanken Qwen4-Engine, für Flash-Next auf dieser Karte nichts. Mein Patch passte unverändert auf den Quelltext von 0.2.31. Die Release-Kette startete am 14.12. um 12:13 Uhr, hat alles allein geprüft und um 16:41 Uhr umgestellt.

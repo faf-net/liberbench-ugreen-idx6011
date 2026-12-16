@@ -13,7 +13,7 @@ Ein großes Sprachmodell „Qwen3.8-Flash-Next“ mit 125 Milliarden Parametern,
 Alle Werte sind auf meiner Maschine gemessen, sofern nicht anders vermerkt. Das Repo enthält **keinen
 Strata-Code**, nur Bauweg, Startkonfigurationen, UGOS-Anpassungen, Hilfsskripte und Messprogramme.
 
-**Stand 14.12.2026:** In Betrieb ist [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.31-xtx3`, mein eigener Bau von Strata 0.2.31, der die [Schalter für das Einlesen](docs/schalter.de.md) schon im Code trägt, auf UGOS Pro 1.21 mit Kernel 6.18.15. Für dieses Modell behält auch 0.2.31 die Engine von 0.2.25, die Messwerte sind entsprechend gleich geblieben. Was jede Version gebracht hat, steht in [docs/releases.de.md](docs/releases.de.md).
+**Stand 16.12.2026:** In Betrieb ist [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.32-xtx3`, mein eigener Bau von Strata 0.2.32, der die [Schalter für das Einlesen](docs/schalter.de.md) schon im Code trägt, auf UGOS Pro 1.21 mit Kernel 6.18.15. 0.2.32 bringt für dieses Modell erstmals seit 0.2.25 eine neue Engine (0.1.81); sie liest und schreibt hier so schnell wie die alte. Was jede Version gebracht hat, steht in [docs/releases.de.md](docs/releases.de.md).
 
 „Eigenbau“ heißt in diesem Bericht immer strata-xtx, „Release“ das unveränderte Strata. Die Bauten heißen `<Strata-Version>-xtx<Patchstand>`; die Zahl hinter xtx steigt nur, wenn sich mein Patch ändert. In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modells Kurznamen:
 
@@ -33,19 +33,19 @@ Ein Sprachmodell mit 125 Milliarden Parametern läuft auf einer außen angeschlo
 | | Ziel | gemessen | kurz erklärt | ausführlich |
 |---|---|---|---|---|
 | 1 | **Klug** | **96–98** von 102 Aufgaben bestanden, in je 6 Läufen, beide Fassungen | eigener Aufgabensatz aus Code, Logik, Fakten und Anweisungen | [Wie genau sind die Zahlen?](#wie-genau-sind-die-zahlen) |
-| 2 | **Schnell** | **0,3 s** bis zum ersten Wort, danach bis **83 Token/s** | eine Seite Text in 1,6 s, zehn Seiten in 5–6 s | [Auf einen Blick](#auf-einen-blick), [Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig) |
+| 2 | **Schnell** | **0,3 s** bis zum ersten Wort, danach bis **85 Token/s** | eine Seite Text in 1,6–1,7 s, zehn Seiten in 5–6 s | [Auf einen Blick](#auf-einen-blick), [Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig) |
 | 3 | **Großer Kontext** | **256K** Token; die versteckte Zahl bis 250K 7 von 7 Mal gefunden | ein Buch mit über 300 Seiten passt auf einmal hinein | [Tempo über die Kontexttiefe](#tempo-über-die-kontexttiefe-1k-bis-248k) |
 | 4 | **Gutes Deutsch** | **56** von 60 Punkten, blind benotet | Qwen4 kam im selben Test nur auf 38 bis 44 und schied deshalb aus | [Sechs Alternativen](#sechs-alternativen-die-es-nicht-geworden-sind) |
 | 5 | **Unzensiert** | **15** von 15 heiklen Fragen beantwortet (das Original: 11, dazu 3-mal ausgewichen, 1 abgelehnt) | dieselben Gewichte ohne die eingebauten Ablehnungen; im Alltag läuft diese Fassung | [docs/steuervektor.de.md](docs/steuervektor.de.md) |
-| 6 | **Stetig geprüft und gemessen, mit unserem Bau verbessert** | **24** Strata-Versionen, jede am Erscheinungstag; strata-xtx liest kurze Texte 2,0-mal so schnell ein wie das Original, mittlere +27 %, lange +30 % | in Betrieb geht nur, was alle Prüfungen besteht | [Strata-Versionen auf dieser Karte](#strata-versionen-auf-dieser-karte), [strata-xtx gegen das Standard-Release](#strata-xtx-gegen-das-standard-release) |
+| 6 | **Stetig geprüft und gemessen, mit unserem Bau verbessert** | **25** Strata-Versionen, jede am Erscheinungstag; strata-xtx liest kurze Texte 2,0-mal so schnell ein wie das Original, mittlere +26 %, lange +31 % | in Betrieb geht nur, was alle Prüfungen besteht | [Strata-Versionen auf dieser Karte](#strata-versionen-auf-dieser-karte), [strata-xtx gegen das Standard-Release](#strata-xtx-gegen-das-standard-release) |
 
 **Das NAS bleibt ein NAS:** Während das Modell schreibt, kommen Dateien mit 1.174 statt 1.175 MB/s vom NAS, und ein 4K-Video wird nebenbei mit mindestens 5-facher Echtzeit umgewandelt ([NAS-Betrieb, während das Modell schreibt](#nas-betrieb-während-das-modell-schreibt)).
 <!-- /zahlen:ziele -->
 
 **Drei Grenzen:**
 
-- **Arbeitsspeicher knapp:** 4,5 bis 8,0 GiB frei mit geladenem Modell ([wohin der Speicher geht](#wie-lange-ein-langer-prompt-dauert-und-wohin-der-speicher-geht)).
-- **Warten bei sehr langen Prompts und zu zweit:** 250.000 Token brauchen 77 s bis zum ersten Wort, eine zweite Person wartet im Median 5,2 bis 5,9 s, höchstens 7,4 s ([Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig)).
+- **Arbeitsspeicher knapp:** 4,2 bis 7,7 GiB frei mit geladenem Modell ([wohin der Speicher geht](#wie-lange-ein-langer-prompt-dauert-und-wohin-der-speicher-geht)).
+- **Warten bei sehr langen Prompts und zu zweit:** 250.000 Token brauchen 78 s bis zum ersten Wort, eine zweite Person wartet im Median 6,3 bis 7,3 s, höchstens 8,6 s ([Zwei Personen gleichzeitig](#zwei-personen-gleichzeitig)).
 - **Dock-Abriss:** Bei geladenem Modell startet das NAS neu; entschärft, nicht gelöst ([das größte offene Risiko](#das-größte-offene-risiko-ein-dock-abriss-startet-das-nas-neu)).
 
 ### 1 bis 6 stellen sicher und ermöglichen:
@@ -97,11 +97,11 @@ Dock-Karte greift. Geräte je Container ausdrücklich zuordnen. UGOS (1.21.1) f�
 
 ![Zeit bis zum ersten Token von 4K bis 250K](bilder/kontext-de.png)
 
-Das Einlesen wächst fast linear mit dem Prompt. Im Oktober 2026 (Strata 0.2.2) waren es 5,5 s bei 4K, 26 s bei 32K, 1,8 min bei 128K und 3,6 min bei 250K. **Mit strata-xtx** (`0.2.31-xtx3`) sind es am 14.12.2026 2,6 s bei 4K, 6,5 s bei 16K, 18,4 s bei 65K, 37,3 s bei 130K und 74 s bei 248K. Im Vergleich mit dem unveränderten Release (Nadeltest, derselbe Prompt, die Nadel jedes Mal gefunden; der Eigenbau am 14.12., das Release am 04.12. mit derselben Engine): 34 gegen 45 s bei 128.000 Token und 78 gegen 102 s bei 250.000 Token (mit dem Release 0.2.20 waren es noch 73 und 175 s). Der Gesprächs-Cache von Strata erspart einer Agenten-Sitzung, das in jeder Runde neu zu bezahlen: Im Agentenlauf von `strata_bench.py` werden je Sitzung nur 5 Token doppelt gelesen.
+Das Einlesen wächst fast linear mit dem Prompt. Im Oktober 2026 (Strata 0.2.2) waren es 5,5 s bei 4K, 26 s bei 32K, 1,8 min bei 128K und 3,6 min bei 250K. **Mit strata-xtx** (`0.2.32-xtx3`) sind es am 16.12.2026 2,6 s bei 4K, 6,5 s bei 16K, 18,4 s bei 65K, 39,1 s bei 130K und 75 s bei 248K. Im Vergleich mit dem unveränderten Release (Nadeltest, derselbe Prompt, die Nadel jedes Mal gefunden; der Eigenbau am 16.12., das Release am 04.12. mit der Engine 0.1.73, die beim Einlesen so schnell ist wie die neue): 35 gegen 45 s bei 128.000 Token und 78 gegen 102 s bei 250.000 Token (mit dem Release 0.2.20 waren es noch 73 und 175 s). Der Gesprächs-Cache von Strata erspart einer Agenten-Sitzung, das in jeder Runde neu zu bezahlen: Im Agentenlauf von `strata_bench.py` werden je Sitzung nur 5 Token doppelt gelesen.
 
 ![RAM und VRAM mit geladenem 125B-Modell im Alltag](bilder/speicher-de.png)
 
-Mit geladener, ruhender unzensierter Fassung im täglichen Einsatz (`liber`, mit Bildeingang) belegt die Engine 43,4 der 62,3 GiB RAM (die Experten-Gewichte, die nicht auf die Karte passen, und den Gesprächs-Cache, wie er sich füllt, höchstens 4,5 GiB und nur, solange 1,5 GiB frei bleiben), NAS-Dienste und Kernel 11,1 GiB, 7,9 GiB bleiben verfügbar. Auf der Karte nimmt der Experten-Cache 14,4 von 24 GiB, der MTP-Entwurf 1,3 GiB, alles Übrige 7,6 GiB, 0,7 GiB bleiben frei. Das Original (`faber`) hält die K/V der ersten 32K Token in festgepinntem RAM und hat einen Gesprächs-Cache von 9 statt 4,5 GiB: Seine Engine belegt 47,7 GiB, verfügbar bleiben 4,5 GiB, dafür bekommt sein Experten-Cache auf der Karte 17,4 GiB. Deshalb läuft im Alltag die unzensierte Fassung, nicht das Original. Gemessen am 14.12.2026 auf `0.2.31-xtx3` (`messen/daten/2026-12-14-strata-xtx-0.2.31/`). Seit dem ersten Eigenbau auf 0.2.15 belegt die Engine praktisch gleich viel; wie viel verfügbar bleibt, hängt an den übrigen NAS-Diensten. Die früheren Messungen liegen in den Datenordnern der einzelnen Versionen. Mit 64 GB RAM ist das ungefähr die Grenze: Ein zweiter großer Dienst daneben verlangt einen kleineren Gesprächs-Cache.
+Mit geladener, ruhender unzensierter Fassung im täglichen Einsatz (`liber`, mit Bildeingang) belegt die Engine 43,5 der 62,3 GiB RAM (die Experten-Gewichte, die nicht auf die Karte passen, und den Gesprächs-Cache, wie er sich füllt, höchstens 4,5 GiB und nur, solange 1,5 GiB frei bleiben), NAS-Dienste und Kernel 11,2 GiB, 7,7 GiB bleiben verfügbar. Auf der Karte nimmt der Experten-Cache 14,4 von 24 GiB, der MTP-Entwurf 1,3 GiB, alles Übrige 7,6 GiB, 0,7 GiB bleiben frei. Das Original (`faber`) hält die K/V der ersten 32K Token in festgepinntem RAM und hat einen Gesprächs-Cache von 9 statt 4,5 GiB: Seine Engine belegt 47,8 GiB, verfügbar bleiben 4,2 GiB, dafür bekommt sein Experten-Cache auf der Karte 17,4 GiB. Deshalb läuft im Alltag die unzensierte Fassung, nicht das Original. Gemessen am 16.12.2026 auf `0.2.32-xtx3` (`messen/daten/2026-12-16-strata-xtx-0.2.32/`). Seit dem ersten Eigenbau auf 0.2.15 belegt die Engine praktisch gleich viel; wie viel verfügbar bleibt, hängt an den übrigen NAS-Diensten. Die früheren Messungen liegen in den Datenordnern der einzelnen Versionen. Mit 64 GB RAM ist das ungefähr die Grenze: Ein zweiter großer Dienst daneben verlangt einen kleineren Gesprächs-Cache.
 
 ### Ein dichtes 70B-Modell auf derselben Karte: 2,7 Token/s
 
@@ -137,21 +137,21 @@ Auf der Karte schreibt das eingebaute Modell 11-mal so schnell und liest fünfma
 
 ![Leistung je Phase, und das MoE-Modell gegen ein dichtes 70B](bilder/betrieb-de.png)
 
-Gemessen am Original (`faber`) auf `0.2.31-xtx3` am 14.12.2026, an der USV, an der nur NAS und Dock hängen (über NUT gelesen, die ersten 45 s jeder Phase verworfen), daneben der Wert der Karte aus sysfs.
+Gemessen am Original (`faber`) auf `0.2.32-xtx3` am 16.12.2026, an der USV, an der nur NAS und Dock hängen (über NUT gelesen, die ersten 45 s jeder Phase verworfen), daneben der Wert der Karte aus sysfs.
 
-| Phase (`0.2.31-xtx3`) | NAS und Dock | Karte allein |
+| Phase (`0.2.32-xtx3`) | NAS und Dock | Karte allein |
 |---|---:|---:|
-| Leerlauf, kein Modell geladen | 60 W | 18 W |
-| Modell geladen, ruhend | 58 W | 17 W |
-| Schreiben, 72,4 Token/s | 383 W | 231 W |
-| frische 82K-Prompts einlesen, 3.351 Token/s | 453 W | 294 W |
+| Leerlauf, kein Modell geladen | 60 W | 21 W |
+| Modell geladen, ruhend | 59 W | 19 W |
+| Schreiben, 72,2 Token/s | 365 W | 232 W |
+| frische 82K-Prompts einlesen, 3.323 Token/s | 486 W | 287 W |
 
-Das sind **1,5 Wh je 1.000 geschriebene Token** für NAS und Dock (1,2 Wh über Leerlauf) und 0,04 Wh je 1.000 gelesene Token (das Release ohne die Schalter: 0,07 bis 0,09 Wh, siehe die [Vergleichstabelle vom 18.11.](docs/geschichte.de.md#was-das-schnellere-einlesen-an-strom-kostet-die-messung-vom-18112026)). Seit dem 03.12. hängen an dieser USV nur noch das NAS und das Dock der Karte. Ein geladenes, ruhendes Modell kostet nichts Messbares gegenüber der leeren Karte. Beim Einlesen schwankt der USV-Wert von Lauf zu Lauf: 430 W in diesem Lauf, 462 W mit der unzensierten Fassung, am 08.12. waren es 447 und 434 W; die Karte allein zog an beiden Tagen 284 bis 301 W. Beim Schreiben zog die Karte etwa so viel wie am 08.12. (231 gegen 230 W beim Original, 227 gegen 222 W bei der unzensierten Fassung).
+Das sind **1,4 Wh je 1.000 geschriebene Token** für NAS und Dock (1,2 Wh über Leerlauf) und 0,04 Wh je 1.000 gelesene Token (das Release ohne die Schalter: 0,07 bis 0,09 Wh, siehe die [Vergleichstabelle vom 18.11.](docs/geschichte.de.md#was-das-schnellere-einlesen-an-strom-kostet-die-messung-vom-18112026)). Seit dem 03.12. hängen an dieser USV nur noch das NAS und das Dock der Karte. Ein geladenes, ruhendes Modell kostet nichts Messbares gegenüber der leeren Karte. Beim Einlesen zogen NAS und Dock 486 W mit dem Original und 485 W mit der unzensierten Fassung, die Karte allein 287 und 302 W; der USV-Wert schwankt von Lauf zu Lauf stärker als der Wert der Karte. Beim Schreiben zog die Karte 232 W (Original) und 230 W (unzensierte Fassung).
 
 | Fassung des 125B-Modells | Stand | Schreiben T/s | NAS und Dock | je 1.000 geschriebene Token |
 |---|---|---:|---:|---:|
-| IQ3_XXS (`faber`) | `0.2.31-xtx3`, 14.12. | 72,4 | 383 W | 1,5 Wh |
-| IQ3_XXS, unzensiert (`liber`) | `0.2.31-xtx3`, 14.12. | 71,1 | 370 W | 1,4 Wh |
+| IQ3_XXS (`faber`) | `0.2.32-xtx3`, 16.12. | 72,2 | 365 W | 1,4 Wh |
+| IQ3_XXS, unzensiert (`liber`) | `0.2.32-xtx3`, 16.12. | 71,0 | 372 W | 1,5 Wh |
 | IQ2_XS (`velox`) | Release 0.2.14, 16.11. | 71,9 | 341 W | 1,3 Wh |
 
 Die Werte jedes früheren Baus liegen in seinem Datenordner (`messen/daten/<Datum>-strata-xtx-<Version>/strom-*.json`): Von 0.2.15 bis 0.2.23 schrieben die beiden Fassungen mit 64 bis 75 Token/s und zogen 370 bis 405 W. Läufe, die aus der Reihe fielen, habe ich wiederholt; die ersten Läufe liegen neben den Wiederholungen.
@@ -233,11 +233,11 @@ Wie lange man auf das erste Wort wartet und wie schnell das Modell schreibt.
 <!-- zahlen:blick -->
 | | |
 |---|---|
-| Schreiben | 61 bis 83 Token/s, je nach Text: 83,4 im Agentenlauf, 78,5 bei kurzen Chat-Antworten, 71–72 bei langen Antworten, 61–67 direkt nach einem frischen langen Prompt |
-| Prompt einlesen | **2.350–3.550 Token/s ab 16K**: 18 s für 65K Token, 1,2 min für 248K |
+| Schreiben | 59 bis 85 Token/s, je nach Text: 85,0 im Agentenlauf, 78,4 bei kurzen Chat-Antworten, 71–72 bei langen Antworten, 59–65 direkt nach einem frischen langen Prompt |
+| Prompt einlesen | **2.300–3.550 Token/s ab 16K**: 18 s für 65K Token, 1,2 min für 248K |
 | Kontext | 256K, die Nadel wurde bis 250K mit beiden Fassungen in 7 von 7 Fällen gefunden |
-| Speicher | 54–58 GiB der 64 GB RAM belegt, die 24-GB-Karte ist voll |
-| Strom | 1,4 bis 1,5 Wh je 1.000 geschriebene Token; NAS und Dock ziehen beim Schreiben 370 bis 383 W, im Leerlauf 60–65 W |
+| Speicher | 55–58 GiB der 64 GB RAM belegt, die 24-GB-Karte ist voll |
+| Strom | 1,4 bis 1,5 Wh je 1.000 geschriebene Token; NAS und Dock ziehen beim Schreiben 365 bis 372 W, im Leerlauf 59–60 W |
 | Größtes Risiko | ein Dock-Abriss bei geladenem Modell startet das NAS neu (Kernel-Fehler, entschärft) |
 <!-- /zahlen:blick -->
 
@@ -245,7 +245,7 @@ Alle Werte dieser Tabelle sind mit strata-xtx gemessen. Was das unveränderte Re
 
 ### Kaltstart
 
-Von der leeren Karte bis zum ersten Token: Median 19,5 s in fünf Läufen auf `0.2.31-xtx3` am 14.12. (19,5 s warm, 24,5 s mit kalter Platte). Die unzensierte Fassung: Median 18,5 s, 18,5–19,5 s. Auf meinen früheren Bauten ab 0.2.16 waren es 18,5 bis 25,5 s, mit einzelnen Ausreißern bis 58,6 s, praktisch so lang wie auf dem Release 0.2.14 (18,5–19,5 s). Den Seitencache vor dem ersten Lauf zu leeren, machte kaum einen Unterschied (21,6 s am 19.11.).
+Von der leeren Karte bis zum ersten Token: Median 19,5 s in fünf Läufen auf `0.2.32-xtx3` am 16.12. (19,5 s warm, 20,5 s mit kalter Platte). Die unzensierte Fassung: Median 21,5 s. Auf meinen früheren Bauten ab 0.2.16 waren es 18,5 bis 25,5 s, mit einzelnen Ausreißern bis 58,6 s, praktisch so lang wie auf dem Release 0.2.14 (18,5–19,5 s). Den Seitencache vor dem ersten Lauf zu leeren, machte kaum einen Unterschied (21,6 s am 19.11.).
 
 ![Das NAS arbeitet weiter, während das Modell schreibt](bilder/parallel-de.png)
 
@@ -255,14 +255,14 @@ Von der leeren Karte bis zum ersten Token: Median 19,5 s in fünf Läufen auf `0
 
 | | Warten bis zum ersten Wort (Median) | Schreiben T/s (Median) |
 |---|---:|---:|
-| eine Person allein | 0,3 s | 75,0 |
-| zwei zugleich, Person A | 6,9 s | 76,5 |
-| zwei zugleich, Person B | 7,1 s | 81,3 |
+| eine Person allein | 0,2 s | 65,0 |
+| zwei zugleich, Person A | 7,3 s | 67,2 |
+| zwei zugleich, Person B | 6,3 s | 73,4 |
 | abwechselnd an zwei Modellen | 18 s | – |
 
-Strata beantwortet eine Anfrage nach der anderen: Die zweite Person wartet, bis die erste Antwort fertig ist, bei Antworten bis 400 Token im Median 6,9 bis 7,1 s, höchstens 8,3 s (gemessen auf faber), und bekommt dann das volle Tempo. Nutzen zwei Personen zwei verschiedene Modelle, lädt die Karte bei jedem Wechsel um, rund 20 s jedes Mal. Für gemeinsame Nutzung also ein Modell für alle. Gemessen am 14.12.2026 auf `0.2.31-xtx3`: Die beiden warteten im Median 6,9 und 7,1 s; ein Modellwechsel dauerte 17,2 bis 20,4 s. Am 29.11. dauerte ein Modellwechsel einmal 49 und einmal 69 s: Dann las die Engine die 40 GiB des Modells mit 1,5 statt 8,4 GiB/s von der Platte, weil das andere Modell sie aus dem Seitencache verdrängt hatte – 62 GiB RAM fassen nicht beide. Auf dem Release 0.2.14 wartete die zweite Person 9,5 s.
+Strata beantwortet eine Anfrage nach der anderen: Die zweite Person wartet, bis die erste Antwort fertig ist, bei Antworten bis 400 Token im Median 6,3 bis 7,3 s, höchstens 8,6 s (gemessen auf faber), und bekommt dann das volle Tempo. Nutzen zwei Personen zwei verschiedene Modelle, lädt die Karte bei jedem Wechsel um, rund 20 s jedes Mal. Für gemeinsame Nutzung also ein Modell für alle. Gemessen am 16.12.2026 auf `0.2.32-xtx3`: Die beiden warteten im Median 7,3 und 6,3 s; ein Modellwechsel dauerte 17,6 bis 22,2 s. Am 29.11. dauerte ein Modellwechsel einmal 49 und einmal 69 s: Dann las die Engine die 40 GiB des Modells mit 1,5 statt 8,4 GiB/s von der Platte, weil das andere Modell sie aus dem Seitencache verdrängt hatte – 62 GiB RAM fassen nicht beide. Auf dem Release 0.2.14 wartete die zweite Person 9,5 s.
 
-Skripte: `messen/betrieb.py`, `messen/dicht70.py`, `messen/werksmodell.py`, `messen/transkodieren.sh`, `messen/zwei.py`. Rohdaten: `messen/daten/2026-12-14-strata-xtx-0.2.31/` (`0.2.31-xtx3`), `messen/daten/2026-12-13-strata-xtx-0.2.30/` (`0.2.30-xtx3`), `messen/daten/2026-12-08-strata-xtx-0.2.29/` (`0.2.29-xtx3`), `messen/daten/2026-12-05-strata-xtx-0.2.28/` (`0.2.28-xtx3`), `messen/daten/2026-12-04-strata-xtx-0.2.25/` (`0.2.25-xtx3`), `messen/daten/2026-11-29-strata-xtx-0.2.23/` (`0.2.23-xtx3`), `messen/daten/2026-11-26-strata-xtx-0.2.22/` (`0.2.22-xtx3`), `messen/daten/2026-11-24-strata-xtx-0.2.21/` (`0.2.21-xtx3`), `messen/daten/2026-11-23-strata-xtx-0.2.20/` (`0.2.20-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.19/` (`0.2.19-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.18/` (Eigenbau auf 0.2.18), `messen/daten/2026-11-21-strata-xtx-0.2.17/` (Eigenbau auf 0.2.17), `messen/daten/2026-11-19-strata-xtx-0.2.16/` (Eigenbau auf 0.2.16, mit dem Lasttest), `messen/daten/2026-11-18-strata-xtx/` (Eigenbau auf 0.2.15), `messen/daten/2026-11-16-betrieb/` (Release 0.2.14) und `messen/daten/2026-11-15-betrieb/`.
+Skripte: `messen/betrieb.py`, `messen/dicht70.py`, `messen/werksmodell.py`, `messen/transkodieren.sh`, `messen/zwei.py`. Rohdaten: `messen/daten/2026-12-16-strata-xtx-0.2.32/` (`0.2.32-xtx3`), `messen/daten/2026-12-14-strata-xtx-0.2.31/` (`0.2.31-xtx3`), `messen/daten/2026-12-13-strata-xtx-0.2.30/` (`0.2.30-xtx3`), `messen/daten/2026-12-08-strata-xtx-0.2.29/` (`0.2.29-xtx3`), `messen/daten/2026-12-05-strata-xtx-0.2.28/` (`0.2.28-xtx3`), `messen/daten/2026-12-04-strata-xtx-0.2.25/` (`0.2.25-xtx3`), `messen/daten/2026-11-29-strata-xtx-0.2.23/` (`0.2.23-xtx3`), `messen/daten/2026-11-26-strata-xtx-0.2.22/` (`0.2.22-xtx3`), `messen/daten/2026-11-24-strata-xtx-0.2.21/` (`0.2.21-xtx3`), `messen/daten/2026-11-23-strata-xtx-0.2.20/` (`0.2.20-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.19/` (`0.2.19-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.18/` (Eigenbau auf 0.2.18), `messen/daten/2026-11-21-strata-xtx-0.2.17/` (Eigenbau auf 0.2.17), `messen/daten/2026-11-19-strata-xtx-0.2.16/` (Eigenbau auf 0.2.16, mit dem Lasttest), `messen/daten/2026-11-18-strata-xtx/` (Eigenbau auf 0.2.15), `messen/daten/2026-11-16-betrieb/` (Release 0.2.14) und `messen/daten/2026-11-15-betrieb/`.
 
 ## Ziel 3: Großer Kontext
 
@@ -271,7 +271,7 @@ Skripte: `messen/betrieb.py`, `messen/dicht70.py`, `messen/werksmodell.py`, `mes
 ### Tempo über die Kontexttiefe (1K bis 248K)
 
 Je Lauf ein frischer Prompt, danach 256 neue Token; Zeiten der Engine, Median aus 2–3 Läufen. Der Eigenbau
-`0.2.31-xtx3` ist am 14.12.2026 gemessen (`messen/daten/tiefe-20261214-0.2.31.jsonl`), das Release 0.2.14 am 16.11.2026 mit derselben
+`0.2.32-xtx3` ist am 16.12.2026 gemessen (`messen/daten/tiefe-20261216-0.2.32.jsonl`), das Release 0.2.14 am 16.11.2026 mit derselben
 Betriebskonfiguration (`messen/daten/tiefe-20261116.jsonl`). „Ohne MTP-Kopf“ ist das Release ohne `--mtp`
 (ein natives Pack braucht weiter `--spec`, bekommt aber kaum Vorschläge).
 
@@ -279,18 +279,18 @@ Betriebskonfiguration (`messen/daten/tiefe-20261116.jsonl`). „Ohne MTP-Kopf“
 
 | Prompt-Token | Schreiben **strata-xtx** | Schreiben Release 0.2.14 | Schreiben Release 0.2.14 ohne MTP-Kopf | Einlesen **strata-xtx** | Einlesen Release 0.2.14 | Einlesen Release 0.2.14 ohne MTP-Kopf | MTP-Annahme (Release 0.2.14) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 995 | 67,1 | 58,3 | 43,3 | 770 | 468 | 486 | 41 % |
-| 4.077 | 65,4 | 59,4 | 45,1 | 1.549 | 803 | 841 | 45 % |
-| 16.254 | 64,1 | 58,5 | 44,2 | 2.512 | 1.365 | 1.468 | 47 % |
-| 65.025 | 64,3 | 57,2 | 45,4 | **3.542** | 1.362 | 1.431 | 50 % |
-| 130.027 | 61,2 | 54,9 | 45,0 | **3.485** | 1.324 | 1.373 | 52 % |
-| 248.117 | 64,4 | 51,2 | 42,6 | **3.334** | 1.216 | 1.234 | 41 % |
+| 995 | 65,3 | 58,3 | 43,3 | 775 | 468 | 486 | 41 % |
+| 4.077 | 65,4 | 59,4 | 45,1 | 1.543 | 803 | 841 | 45 % |
+| 16.254 | 63,6 | 58,5 | 44,2 | 2.516 | 1.365 | 1.468 | 47 % |
+| 65.025 | 62,8 | 57,2 | 45,4 | **3.530** | 1.362 | 1.431 | 50 % |
+| 129.849 | 61,3 | 54,9 | 45,0 | **3.325** | 1.324 | 1.373 | 52 % |
+| 248.156 | 59,0 | 51,2 | 42,6 | **3.328** | 1.216 | 1.234 | 41 % |
 
-strata-xtx ist als `0.2.31-xtx3` am 14.12. gemessen, das Release ist hier 0.2.14 vom 16.11.: Eine Tiefenreihe mit dem Release 0.2.31 gibt es nicht, den Vergleich auf derselben Basis und am selben Tag zeigt die [Tabelle oben](#strata-xtx-gegen-das-standard-release). Die Prompt-Token nennen den Lauf des Eigenbaus. Die unzensierte Fassung (`liber`) liest auf dem Eigenbau 735 / 1.486 / 2.368 / 3.452 / 3.522 / 3.380 Token/s und schreibt 65,2 / 66,5 / 64,4 / 62,7 / 61,2 / 61,0 Token/s in denselben sechs Tiefen. Ohne MTP-Kopf liest der Eigenbau gleich schnell (804 bis 3.573 Token/s) und schreibt 54,5 / 53,7 / 51,2 / 51,5 / 50,9 / 48,6 Token/s; der Kopf bringt ab 4K also 20 bis 33 % beim Schreiben, seine Vorschläge werden zu 47–55 % angenommen. Gegenüber den Tiefenreihen meiner früheren Bauten (je Version eine Datei `messen/daten/tiefe-*.jsonl`) bleibt das Einlesen innerhalb weniger Prozent; das Schreiben schwankt zwischen den Tagen stärker als zwischen den Versionen.
+strata-xtx ist als `0.2.32-xtx3` am 16.12. gemessen, das Release ist hier 0.2.14 vom 16.11.: Eine Tiefenreihe mit dem Release 0.2.32 gibt es nicht, den Vergleich auf derselben Basis und am selben Tag zeigt die [Tabelle oben](#strata-xtx-gegen-das-standard-release). Die Prompt-Token nennen den Lauf des Eigenbaus. Die unzensierte Fassung (`liber`) liest auf dem Eigenbau 731 / 1.485 / 2.335 / 3.469 / 3.524 / 3.390 Token/s und schreibt 65,0 / 63,6 / 62,9 / 62,7 / 63,8 / 58,9 Token/s in denselben sechs Tiefen. Ohne MTP-Kopf liest der Eigenbau gleich schnell (806 bis 3.582 Token/s) und schreibt 54,7 / 54,0 / 53,0 / 52,2 / 50,4 / 49,5 Token/s; der Kopf bringt ab 4K also 19 bis 22 % beim Schreiben, seine Vorschläge werden zu 47–54 % angenommen. Gegenüber den Tiefenreihen meiner früheren Bauten (je Version eine Datei `messen/daten/tiefe-*.jsonl`) bleibt das Einlesen innerhalb weniger Prozent; das Schreiben schwankt zwischen den Tagen stärker als zwischen den Versionen.
 
-Der Eigenbau liest in jeder Tiefe 1,6- bis 2,7-mal so schnell wie das Release, ab 16K mit 2.500–3.550 T/s. Beim Schreiben liegt er in dieser Reihe bei 61–67 T/s, das Release am 16.11. bei 51–59 T/s; das ist vor allem die Streuung zwischen den Tagen: Im direkten Wechsel am 14.12. schreiben Release und Eigenbau mit 74,8 und 78,5 T/s im Chat und mit 78,9 und 83,4 T/s im Agentenlauf (siehe [Strata-Versionen](#strata-versionen-auf-dieser-karte)). Auf dem Release fällt das Schreibtempo mit der Tiefe kaum
-(mit MTP 58 → 51 T/s), MTP bringt dort in jeder Tiefe 20–35 %, das Einlesen bleibt ab 16K bei 1.210–1.470 T/s, über die x4-Strecke. Den Vergleich mit dem ersten Lauf vom 17.10. auf 0.1.44.1 zeigt [docs/geschichte.de.md](docs/geschichte.de.md#tempo-über-die-kontexttiefe-der-erste-lauf-vom-17102026). **Recall** (Stratas `needle_bench.py`, 14.12.2026 auf `0.2.31-xtx3`): Das
-Codewort wurde bei 32K und 128K in 10, 50 und 90 % Tiefe und bei 250K in 50 % Tiefe jedes Mal gefunden, vom Original und von der unzensierten Fassung, je 7 von 7 (`messen/daten/2026-12-14-strata-xtx-0.2.31/needles-*.json`).
+Der Eigenbau liest in jeder Tiefe 1,7- bis 2,7-mal so schnell wie das Release, ab 16K mit 2.500–3.550 T/s. Beim Schreiben liegt er in dieser Reihe bei 59–65 T/s, das Release am 16.11. bei 51–59 T/s; das ist vor allem die Streuung zwischen den Tagen: Im direkten Wechsel am 16.12. schreiben Release und Eigenbau mit 71,6 und 78,4 T/s im Chat und mit 77,9 und 85,0 T/s im Agentenlauf (siehe [Strata-Versionen](#strata-versionen-auf-dieser-karte)). Auf dem Release fällt das Schreibtempo mit der Tiefe kaum
+(mit MTP 58 → 51 T/s), MTP bringt dort in jeder Tiefe 20–35 %, das Einlesen bleibt ab 16K bei 1.210–1.470 T/s, über die x4-Strecke. Den Vergleich mit dem ersten Lauf vom 17.10. auf 0.1.44.1 zeigt [docs/geschichte.de.md](docs/geschichte.de.md#tempo-über-die-kontexttiefe-der-erste-lauf-vom-17102026). **Recall** (Stratas `needle_bench.py`, 16.12.2026 auf `0.2.32-xtx3`): Das
+Codewort wurde bei 32K und 128K in 10, 50 und 90 % Tiefe und bei 250K in 50 % Tiefe jedes Mal gefunden, vom Original und von der unzensierten Fassung, je 7 von 7 (`messen/daten/2026-12-16-strata-xtx-0.2.32/needles-*.json`).
 
 ![MTP-Annahmequote über die Kontexttiefe](bilder/mtp-annahme-de.png)
 
@@ -329,7 +329,7 @@ Jede neue Strata-Version wird am Tag ihres Erscheinens gemessen; der eigene Bau 
 
 ### Strata-Versionen auf dieser Karte
 
-**Jede Strata-Version seit 0.2.0-beta ist hier getestet, 24 Versionen bis 0.2.31.** Seit dem 03.12.2026 läuft jede neue Version am Tag ihres Erscheinens durch meine Prüfkette, ohne dass ich eingreife, und geht nur bei Grün in Betrieb:
+**Jede Strata-Version seit 0.2.0-beta ist hier getestet, 25 Versionen bis 0.2.32.** Seit dem 03.12.2026 läuft jede neue Version am Tag ihres Erscheinens durch meine Prüfkette, ohne dass ich eingreife, und geht nur bei Grün in Betrieb:
 
 | Stufe | Was geprüft wird |
 |---|---|
@@ -350,35 +350,35 @@ Die beiden jüngsten Versionen; alle früheren mit Tabellen und Rohdaten in [doc
 
 | Version | Datum | Ergebnis auf dieser Karte | An Strata gemeldet |
 |---|---|---|---|
-| 0.2.30 | 13.12. | als Release geprüft (Engine 0.1.73, Control 0.1.79); Einlesen 846 / 1.988 / 2.332 Token/s bei 4K / 16K / 32K (Release 0.2.29: 843 / 1.994 / 2.263); im Format der Release-Notes Prosa 64,4 gegen 63,0, Dokument 67,2 gegen 63,9 Token/s für 0.2.29 (unzensierte Fassung); kein neues Paket der Haupt-Engine für die Karte; neu sind Modelldateien v3 für Qwen4-35B-A3B, Engine-Pakete 0.1.79 der schlanken Qwen4-Engine, eine Start-Korrektur für AMD bei `--kv-grow` und Korrekturen an App und Terminal, für dieses Modell nichts | – |
-| Eigenbau strata-xtx `0.2.30-xtx3` | 13.12. | **in Betrieb** vom 13.12., 02:10, bis 14.12., 16:41, von meiner Release-Kette selbst umgestellt; liest **1.682 / 2.537 / 3.138** Token/s bei 4K / 16K / 32K (Release 0.2.30 in denselben Läufen: 846 / 1.988 / 2.332), 250.000 Token in 77 statt 102 s (das Release am 04.12. gemessen, dieselbe Engine; der Prompt des Aufgabensatzes mit 247.954 Token in 71 bis 72 s), schreibt im Chat mit 79,5 statt 69,2 Token/s; Aufgabensatz 97 (Original) und 97 (unzensierte Fassung); 90 Minuten Dauerlast ohne Fehler; Selbstrettung mit der unzensierten Fassung geprüft ([docs/releases.de.md](docs/releases.de.md)) | – |
 | 0.2.31 | 14.12. | als Release geprüft (Engine 0.1.73, Control 0.1.80); Einlesen 844 / 1.999 / 2.375 Token/s bei 4K / 16K / 32K (Release 0.2.30: 846 / 1.988 / 2.332); im Format der Release-Notes Prosa 64,9 gegen 64,8, Dokument 67,6 gegen 67,8 Token/s für 0.2.30 (unzensierte Fassung); kein neues Paket der Haupt-Engine für die Karte; neu sind eine Korrektur für das Update auf die Modelldateien v3, schnellere Engine-Downloads, ModelScope als zweite Download-Quelle, weitere Qwen4-Fassungen und Korrekturen am Bildeingang der schlanken Qwen4-Engine, für dieses Modell nichts | – |
-| Eigenbau strata-xtx **`0.2.31-xtx3`** | 14.12. | **in Betrieb, aktuell** seit 14.12., 16:41, von meiner Release-Kette selbst umgestellt; liest **1.692 / 2.532 / 3.091** Token/s bei 4K / 16K / 32K (Release 0.2.31 in denselben Läufen: 844 / 1.999 / 2.375), 250.000 Token in 78 statt 102 s (das Release am 04.12. gemessen, dieselbe Engine; der Prompt des Aufgabensatzes mit 247.954 Token in 73 bis 74 s), schreibt im Chat mit 78,5 statt 74,8 Token/s; Aufgabensatz 97 (Original) und 97 (unzensierte Fassung); 90 Minuten Dauerlast ohne Fehler; Selbstrettung mit der unzensierten Fassung geprüft ([docs/releases.de.md](docs/releases.de.md)) | – |
+| Eigenbau strata-xtx `0.2.31-xtx3` | 14.12. | **in Betrieb** vom 14.12., 16:41, bis 16.12., 03:48, von meiner Release-Kette selbst umgestellt; liest **1.692 / 2.532 / 3.091** Token/s bei 4K / 16K / 32K (Release 0.2.31 in denselben Läufen: 844 / 1.999 / 2.375), 250.000 Token in 78 statt 102 s (das Release am 04.12. gemessen, dieselbe Engine; der Prompt des Aufgabensatzes mit 247.954 Token in 73 bis 74 s), schreibt im Chat mit 78,5 statt 74,8 Token/s; Aufgabensatz 97 (Original) und 97 (unzensierte Fassung); 90 Minuten Dauerlast ohne Fehler; Selbstrettung mit der unzensierten Fassung geprüft ([docs/releases.de.md](docs/releases.de.md)) | – |
+| 0.2.32 | 16.12. | als Release geprüft (Engine 0.1.81, Control 0.1.82); Einlesen 844 / 2.001 / 2.327 Token/s bei 4K / 16K / 32K (Release 0.2.31: 844 / 1.999 / 2.375); im Format der Release-Notes Prosa 66,0 gegen 64,7, Dokument 69,5 gegen 67,5 Token/s für 0.2.31 (unzensierte Fassung); erstmals seit 0.2.25 eine neue Engine für die Karte, aus dem Quelltext von 0.2.32 gebaut, hier gleich schnell; daneben K-Quant-Fassungen von Qwen4-35B-A3B, Qwen4 auf der Haupt-Engine (NVIDIA, Intel, Mac), eigene Kernels für die R9700 und Einstellungen für RX-6000-Karten | – |
+| Eigenbau strata-xtx **`0.2.32-xtx3`** | 16.12. | **in Betrieb, aktuell** seit 16.12., 03:48, von meiner Release-Kette selbst umgestellt; liest **1.678 / 2.531 / 3.041** Token/s bei 4K / 16K / 32K (Release 0.2.32 in denselben Läufen: 844 / 2.001 / 2.327), schreibt im Chat mit 78,4 statt 71,6 Token/s; der Prompt des Aufgabensatzes mit 247.954 Token in 73 bis 74 s; Aufgabensatz 97 (Original) und 97 (unzensierte Fassung); 90 Minuten Dauerlast ohne Fehler; Selbstrettung mit der unzensierten Fassung geprüft ([docs/releases.de.md](docs/releases.de.md)) | – |
 
 ### strata-xtx gegen das Standard-Release
 
-Hier läuft nicht das Strata-Release, sondern mein Eigenbau [strata-xtx](https://github.com/faf-net/strata-xtx): dasselbe Strata mit einem kleinen Patch, der auf dieser Karte von selbst einschaltet, was das Einlesen beschleunigt. Was das gegenüber dem unveränderten Release bringt, beide auf Strata 0.2.31 und am 14.12.2026 auf derselben Maschine gemessen:
+Hier läuft nicht das Strata-Release, sondern mein Eigenbau [strata-xtx](https://github.com/faf-net/strata-xtx): dasselbe Strata mit einem kleinen Patch, der auf dieser Karte von selbst einschaltet, was das Einlesen beschleunigt. Was das gegenüber dem unveränderten Release bringt, beide auf Strata 0.2.32 und am 16.12.2026 auf derselben Maschine gemessen:
 
 <!-- zahlen:vergleich -->
-| | Release 0.2.31 | **strata-xtx** `0.2.31-xtx3` |
+| | Release 0.2.32 | **strata-xtx** `0.2.32-xtx3` |
 |---|---:|---:|
-| Prompt einlesen, 4K | 844 Token/s | **1.692 Token/s** (2,0×) |
-| Prompt einlesen, 16K | 1.999 Token/s | **2.532 Token/s** (1,3×) |
-| Prompt einlesen, 32K | 2.375 Token/s | **3.091 Token/s** (1,3×) |
-| Warten auf das erste Wort, Prompt mit 128.000 Token | 45 s | **34 s** |
+| Prompt einlesen, 4K | 844 Token/s | **1.678 Token/s** (2,0×) |
+| Prompt einlesen, 16K | 2.001 Token/s | **2.531 Token/s** (1,3×) |
+| Prompt einlesen, 32K | 2.327 Token/s | **3.041 Token/s** (1,3×) |
+| Warten auf das erste Wort, Prompt mit 128.000 Token | 45 s | **35 s** |
 | Warten auf das erste Wort, Prompt mit 250.000 Token | 102 s | **78 s** |
-| Schreiben im Chat | 74,8 Token/s | 78,5 Token/s |
-| Schreiben im Agentenlauf | 78,9 Token/s | 83,4 Token/s |
+| Schreiben im Chat | 71,6 Token/s | 78,4 Token/s |
+| Schreiben im Agentenlauf | 77,9 Token/s | 85,0 Token/s |
 | Qualität, eigener Aufgabensatz (102 Aufgaben) | gleich (auf 0.2.16 verglichen) | 96–98 in je 6 Läufen, beide Fassungen |
 | Arbeitsspeicher, Kaltstart | gleich | gleich |
 <!-- /zahlen:vergleich -->
 
-- **Einlesen:** `tools/strata_bench.py --long`, Median aus drei Läufen im Wechsel. **Warten:** `tools/needle_bench.py` mit dem Original, die versteckte Zahl jedes Mal gefunden. Das Release 0.2.31 bringt für die Karte kein neues Engine-Paket und läuft mit der Engine 0.1.73 aus 0.2.25 und Control 0.1.80; der Eigenbau ist aus dem Quelltext von 0.2.31 gebaut. Den Nadeltest des Release habe ich deshalb nicht wiederholt: Die 45 und 102 s stammen vom 04.12., mit derselben Engine.
-- **Qualität:** auf 0.2.31 je 97 von 102 mit dem Original und mit der unzensierten Fassung; auf 0.2.30 in je sechs Läufen 96 bis 97 mit dem Original und 96 bis 98 mit der unzensierten Fassung, auf 0.2.29 je 96 bis 98 bei beiden ([Wie genau sind die Zahlen?](#wie-genau-sind-die-zahlen)). Über meine Bauten auf 0.2.15 bis 0.2.31 landen beide je nach Lauf bei 95 bis 98, auf dem unveränderten Release 0.2.16 war es dasselbe. Zählung am 03.12.2026 neu bewertet ([warum](docs/releases.de.md#korrektur-03122026-aufgabensatz-neu-bewertet)).
-- **Arbeitsspeicher und Kaltstart** sind gegen das Release 0.2.14 vom 16.11. verglichen; für das Release 0.2.31 habe ich beides nicht eigens gemessen.
+- **Einlesen:** `tools/strata_bench.py --long`, Median aus drei Läufen im Wechsel. **Warten:** `tools/needle_bench.py` mit dem Original, die versteckte Zahl jedes Mal gefunden. Das Release 0.2.32 bringt für die Karte die neue Engine 0.1.81 mit Control 0.1.82; der Eigenbau ist aus dem Quelltext von 0.2.32 gebaut. Den Nadeltest des Release habe ich nicht wiederholt: Die 45 und 102 s stammen vom 04.12. mit der Engine 0.1.73; die neue liest im Wechsel gleich schnell (844 / 2.001 / 2.327 gegen 844 / 1.999 / 2.375 Token/s mit 0.2.31).
+- **Qualität:** auf 0.2.32 und 0.2.31 je 97 von 102 mit dem Original und mit der unzensierten Fassung; auf 0.2.30 in je sechs Läufen 96 bis 97 mit dem Original und 96 bis 98 mit der unzensierten Fassung, auf 0.2.29 je 96 bis 98 bei beiden ([Wie genau sind die Zahlen?](#wie-genau-sind-die-zahlen)). Über meine Bauten auf 0.2.15 bis 0.2.32 landen beide je nach Lauf bei 95 bis 98, auf dem unveränderten Release 0.2.16 war es dasselbe. Zählung am 03.12.2026 neu bewertet ([warum](docs/releases.de.md#korrektur-03122026-aufgabensatz-neu-bewertet)).
+- **Arbeitsspeicher und Kaltstart** sind gegen das Release 0.2.14 vom 16.11. verglichen; für das Release 0.2.32 habe ich beides nicht eigens gemessen.
 - **Der Preis:** Die Antworten sind nicht Bit für Bit dieselben, und die Karte zieht beim Einlesen 25 bis 30 W mehr. Weil das Einlesen halb so lange dauert, ist die Energie je gelesenem Token trotzdem rund halb so hoch.
 
-![Release 0.2.31 gegen strata-xtx 0.2.31-xtx3: Einlesen bei 4K, 16K und 32K, Wartezeit bei 128K und 250K Token, Schreiben im Chat und im Agentenlauf](bilder/eigenbau-de.png)
+![Release 0.2.32 gegen strata-xtx 0.2.32-xtx3: Einlesen bei 4K, 16K und 32K, Wartezeit bei 128K und 250K Token, Schreiben im Chat und im Agentenlauf](bilder/eigenbau-de.png)
 
 Was der Eigenbau anders macht, wie er geprüft ist und wie er entstand: [Abschnitt unten](#der-eigenbau-strata-xtx-die-schalter-fürs-einlesen-im-code). Weiter unten steht bei jedem Tempowert dabei, ob er mit strata-xtx oder mit einem Release gemessen ist.
 
@@ -389,7 +389,7 @@ Stratas Engine bringt Schalter (Umgebungsvariablen) für das Einlesen des Prompt
 - **Was er einschaltet:** eine Tabelle mit 28 Schaltern. 27 davon setzt die Engine neu, einer ist im Release schon an. Dazu darf ein bloßes `--prefill auto` Stücke bis 32.768 Token nehmen; seit `0.2.19-xtx3` steht dafür auch Stratas eigener Schalter `STRATA_GFX11_CHUNK=1` in der Tabelle, weil 0.2.19 die großen Stücke sonst hinter einem RAM-Wächter zurückhält ([docs/releases.de.md](docs/releases.de.md)). In der Laufkonfiguration steht im `env` nur noch die hipBLASLt-Tabelle (`STRATA_HIPBLASLT_TUNING`), kein Schalter für das Einlesen mehr.
 - **Wer gewinnt:** Ein Schalter, den ich selbst setze, wird nie überschrieben. `STRATA_GFX1100_DEFAULTS=0` schaltet die ganze Tabelle ab; dann liest die Engine wie das Release (gemessen auf 0.2.19: 1.511 statt 2.537 Token/s bei 16K, 1.430 statt 3.433 bei 58K).
 - **Selbstrettung:** Meldet die Engine nicht-endliche Werte und hilft Stratas eigener zweiter Versuch nicht, startet der Server sie einmal ohne die Tabelle neu und läuft im langsameren Modus weiter. Seit `0.2.19-xtx3` schaltet der Neustart auch Stratas eigene RDNA3-Voreinstellungen ab (`STRATA_GFX11_DEFAULTS=0`). Mit Stratas Fehlerinjektion geprüft, auf 0.2.17 mit beiden Fassungen, auf 0.2.18 und 0.2.19 mit der unzensierten: Die auslösende Anfrage selbst endet mit einem Fehler (HTTP 503), dann ein Neustart, die folgenden Anfragen beantwortet, ein 16K-Prompt danach mit rund 1.300 Token/s gelesen, die Zahl gefunden.
-- **Was ich vor der Übernahme geprüft habe (`0.2.31-xtx3`, 14.12.2026):** Tempo gegen den laufenden Bau (`0.2.30-xtx3`: Einlesen gleich; im Vergleichsblock schrieb das Original mit 69 bis 72 Token/s) und vor der Umstellung im Wechsel mit den unveränderten Paketen 0.2.30 und 0.2.31 im Format der Release-Notes; die Zahlen stehen in der [Tabelle oben](#strata-xtx-gegen-das-standard-release) und in [docs/releases.de.md](docs/releases.de.md). Der Aufgabensatz ergibt je 97 von 102 mit dem Original und mit der unzensierten Fassung, auf `0.2.30-xtx3` waren es in sechs Läufen am selben Tag 96 bis 97 und 96 bis 98 (über meine Bauten auf 0.2.15 bis 0.2.31 landen beide je nach Lauf bei 95 bis 98, auf dem unveränderten Release 0.2.16 waren es 97); den Prompt mit 247.954 Token lasen beide in 72,9 bis 74,2 s. Zwei der Aufgaben bestand das Modell auf 0.2.16 in je fünf Wiederholungen auf Eigenbau und Release gleichermaßen mal ja, mal nein, die Punktzahlen schwanken deshalb von Lauf zu Lauf um ein bis zwei. 90 Minuten Dauerlast liefen ohne Fehler durch (1.323 Anfragen, 189 von 189 versteckten Zahlen gefunden, kein einziger nicht-endlicher Wert im Log, verfügbarer RAM nie unter 5,4 GiB). Werkzeugaufruf, Bildeingang und Steuervektor arbeiten wie auf dem Release. Die Selbstrettung ist mit der unzensierten Fassung geprüft.
+- **Was ich vor der Übernahme geprüft habe (`0.2.32-xtx3`, 15./16.12.2026):** Tempo gegen den laufenden Bau (`0.2.31-xtx3`: Einlesen gleich; im Vergleichsblock schrieb das Original mit 70 bis 72 Token/s) und vor der Umstellung im Wechsel mit den unveränderten Paketen 0.2.31 und 0.2.32 im Format der Release-Notes; die Zahlen stehen in der [Tabelle oben](#strata-xtx-gegen-das-standard-release) und in [docs/releases.de.md](docs/releases.de.md). Der Aufgabensatz ergibt je 97 von 102 mit dem Original und mit der unzensierten Fassung, auf `0.2.30-xtx3` waren es in sechs Läufen an einem Tag 96 bis 97 und 96 bis 98 (über meine Bauten auf 0.2.15 bis 0.2.32 landen beide je nach Lauf bei 95 bis 98, auf dem unveränderten Release 0.2.16 waren es 97); den Prompt mit 247.954 Token lasen beide in 72,9 bis 73,7 s. Zwei der Aufgaben bestand das Modell auf 0.2.16 in je fünf Wiederholungen auf Eigenbau und Release gleichermaßen mal ja, mal nein, die Punktzahlen schwanken deshalb von Lauf zu Lauf um ein bis zwei. 90 Minuten Dauerlast liefen ohne Fehler durch (1.323 Anfragen, 189 von 189 versteckten Zahlen gefunden, kein einziger nicht-endlicher Wert im Log, verfügbarer RAM nie unter 5,2 GiB). Werkzeugaufruf, Bildeingang und Steuervektor arbeiten wie auf dem Release. Die Selbstrettung ist mit der unzensierten Fassung geprüft.
 - **Preis:** Die Antworten sind nicht Bit für Bit dieselben wie ohne die Tabelle, und die Karte zieht beim Einlesen 25 bis 30 W mehr (siehe [Strom](#was-das-schnellere-einlesen-an-strom-kostet)).
 
 Jedes neue Strata-Release prüfe ich zuerst unverändert, baue dann den Eigenbau darauf und stelle erst um, wenn die Prüfungen mit beiden Fassungen bestanden sind. Bauweg, Patch und der gepatchte Quelltext je Version liegen im Repository [strata-xtx](https://github.com/faf-net/strata-xtx); die Herleitung steht in [docs/schalter.de.md](docs/schalter.de.md). Die erste Messung der 28 Schalter auf dem Release 0.2.14 (17./18.11.2026) steht in [docs/geschichte.de.md](docs/geschichte.de.md#wie-er-entstand-28-umgebungsschalter-auf-dem-release-0214-1718112026).
@@ -400,12 +400,12 @@ Jedes neue Strata-Release prüfe ich zuerst unverändert, baue dann den Eigenbau
 |---|---|---|
 | `--pcie-frac` | 0 | fehlende Experten rechnet die CPU, statt sie über x4 zu kopieren; kein Tempoverlust, schont den Link |
 | `--kv` | int8 | halbiert den KV-Cache, 256k Kontext passen |
-| `--max-context` | 262144 | trainiertes Maximum; 250.000 Token liest **strata-xtx in 77 s**, das Release in 102 s (am 04.12.2026 gemessen, gleiche Engine) |
+| `--max-context` | 262144 | trainiertes Maximum; 250.000 Token liest **strata-xtx in 78 s**, das Release in 102 s (am 04.12.2026 mit der Engine 0.1.73 gemessen) |
 | `--mtp` | MTP-Kopf | Vorschlagstoken beschleunigen das Schreiben |
 | `--conversation-cache-mib` | 4608 | parkt eine Sitzung bis ~120.000 Token, während eine andere Anfrage läuft (geparkt in 0,16 s, zurück in 0,06 s) |
 | `STRATA_HIPBLASLT_TUNING` | `tools/hip/gfx1100-hipblaslt-100200.txt` | muss zur hipBLASLt-Version passen, sonst ~45 % langsameres Einlesen |
 | Quantisierung | IQ3_XXS statt IQ3_S | 53 statt 60 GiB RAM für die Engine (gemessen im Oktober 2026); IQ3_S lässt neben den übrigen NAS-Diensten keinen Platz |
-| Eigenbau [strata-xtx](https://github.com/faf-net/strata-xtx) statt Release-Engine | keine Einstellung: die Engine schaltet ihre Schalter für das Einlesen selbst ein | Einlesen bei 4K / 16K / 32K **1.692 / 2.532 / 3.091** statt 844 / 1.999 / 2.375 Token/s (Release 0.2.31), Schreiben 5 bis 6 % schneller, gleiche Punktzahl im Aufgabensatz; in der Laufkonfiguration steht dafür kein Schalter mehr ([Abschnitt unten](#der-eigenbau-strata-xtx-die-schalter-fürs-einlesen-im-code)) |
+| Eigenbau [strata-xtx](https://github.com/faf-net/strata-xtx) statt Release-Engine | keine Einstellung: die Engine schaltet ihre Schalter für das Einlesen selbst ein | Einlesen bei 4K / 16K / 32K **1.678 / 2.531 / 3.041** statt 844 / 2.001 / 2.327 Token/s (Release 0.2.32), Schreiben 9 % schneller, gleiche Punktzahl im Aufgabensatz; in der Laufkonfiguration steht dafür kein Schalter mehr ([Abschnitt unten](#der-eigenbau-strata-xtx-die-schalter-fürs-einlesen-im-code)) |
 
 `--pool-workers` galt nur bis 0.2.0; Zeile und Messung stehen in [docs/geschichte.de.md](docs/geschichte.de.md#--pool-workers-bis-020).
 
@@ -503,7 +503,7 @@ Modelle, Packs und MTP-Kopf legt Strata selbst an (`setup.py`), sie kommen per B
 Startkonfigurationen in `konfig/`, ein llama-swap-Beispiel in `konfig/llama-swap.yaml`. In `allowed_hosts` die
 Namen eintragen, unter denen der Server angesprochen wird (Strata prüft den Host-Header gegen DNS-Rebinding).
 
-Die Konfigurationen `konfig/arbeit.json`, `konfig/schnell.json` und `konfig/llama-swap.yaml` sind die erste Fassung für die im Oktober selbst gebaute Engine. **Was heute läuft, steht in [`konfig/strata-xtx-0.2.31/`](konfig/strata-xtx-0.2.31/)** (`faber.json`, `liber.json`, das llama-swap-Makro): dieselben Laufkonfigurationen wie seit 0.2.3.1; im `env` steht nur noch die hipBLASLt-Tabelle (`STRATA_HIPBLASLT_TUNING`), kein Schalter für das Einlesen, und seit 0.2.22 hält `"sampling": {"temperature": 0}` Anfragen ohne Sampling-Angabe greedy (#7070). Engine und Control kommen aus dem Eigenbau [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.31-xtx3` auf Strata 0.2.31, und der bringt die Schalter selbst mit. Die Modelle heißen `faber` (IQ3_XXS, vorher `arbeit`) und `liber` (dieselben Gewichte, unzensiert); `velox` (IQ2_XS, vorher `schnell`) dient nur noch dem Vergleich und läuft weiter auf dem Release 0.2.14 ([`konfig/strata-0.2.14/`](konfig/strata-0.2.14/)).
+Die Konfigurationen `konfig/arbeit.json`, `konfig/schnell.json` und `konfig/llama-swap.yaml` sind die erste Fassung für die im Oktober selbst gebaute Engine. **Was heute läuft, steht in [`konfig/strata-xtx-0.2.32/`](konfig/strata-xtx-0.2.32/)** (`faber.json`, `liber.json`, das llama-swap-Makro): dieselben Laufkonfigurationen wie seit 0.2.3.1; im `env` steht nur noch die hipBLASLt-Tabelle (`STRATA_HIPBLASLT_TUNING`), kein Schalter für das Einlesen, und seit 0.2.22 hält `"sampling": {"temperature": 0}` Anfragen ohne Sampling-Angabe greedy (#7070). Engine und Control kommen aus dem Eigenbau [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.32-xtx3` auf Strata 0.2.32, und der bringt die Schalter selbst mit. Die Modelle heißen `faber` (IQ3_XXS, vorher `arbeit`) und `liber` (dieselben Gewichte, unzensiert); `velox` (IQ2_XS, vorher `schnell`) dient nur noch dem Vergleich und läuft weiter auf dem Release 0.2.14 ([`konfig/strata-0.2.14/`](konfig/strata-0.2.14/)).
 
 #### Volle Geschwindigkeit im Docker-Image
 
@@ -531,7 +531,7 @@ NUT-Server für die USV. Version 1.19 brachte Kernel 6.18 und rund 700 amdgpu-Fi
 
 ### Bauen
 
-Vom 21.10. bis 18.11.2026 kamen Engine und Control aus den Release-Paketen von Strata. Seit dem 18.11. baue ich die Engine wieder selbst: unveränderter Strata-Quelltext plus der kleine Patch, mit dem Bauweg aus dem Repository [strata-xtx](https://github.com/faf-net/strata-xtx) (ein schlankes Bau-Image, rund fünf Minuten); die ROCm-Bibliotheken und Control kommen weiter aus den Release-Paketen, bis auf `serve/server.py`: Diese eine Datei kommt aus dem Patch, in ihr sitzt die Selbstrettung. Das hier gebaute Image ist weiterhin der Container, in dem beides läuft: Es bringt ROCm mit, die Pakete werden hineingemountet (siehe das llama-swap-Makro in `konfig/strata-xtx-0.2.31/`). Der Rest dieses Abschnitts beschreibt den ersten Eigenbau vom Oktober.
+Vom 21.10. bis 18.11.2026 kamen Engine und Control aus den Release-Paketen von Strata. Seit dem 18.11. baue ich die Engine wieder selbst: unveränderter Strata-Quelltext plus der kleine Patch, mit dem Bauweg aus dem Repository [strata-xtx](https://github.com/faf-net/strata-xtx) (ein schlankes Bau-Image, rund fünf Minuten); die ROCm-Bibliotheken und Control kommen weiter aus den Release-Paketen, bis auf `serve/server.py`: Diese eine Datei kommt aus dem Patch, in ihr sitzt die Selbstrettung. Das hier gebaute Image ist weiterhin der Container, in dem beides läuft: Es bringt ROCm mit, die Pakete werden hineingemountet (siehe das llama-swap-Makro in `konfig/strata-xtx-0.2.32/`). Der Rest dieses Abschnitts beschreibt den ersten Eigenbau vom Oktober.
 
 ```bash
 docker build -t strata-hip:v0.1.45 --build-arg STRATA_REF=v0.1.45 .
@@ -562,9 +562,9 @@ Das Image ist rund 21 GB groß, davon etwa 11 GB ROCm aus AMDs TheRock-Wheels (7
   konfig/arbeit.json            Flash-Next IQ3_XXS, 256k, Denkstufe high
   konfig/schnell.json           Flash-Next IQ2_XS
   konfig/llama-swap.yaml        ein Endpunkt, ein Modell zur Zeit, Entladen nach 60 min
-  konfig/strata-xtx-0.2.31/     was heute läuft: Startkonfigurationen ohne Schalter, mit dem Sampling-Block, und llama-swap-Makro für den Eigenbau strata-xtx 0.2.31-xtx3
-  konfig/strata-xtx-0.2.30/     dasselbe für 0.2.30-xtx3 (in Betrieb vom 13.12. bis 14.12.2026)
-  konfig/strata-xtx-<version>/  dasselbe je Version davor, 0.2.29 bis 0.2.16, mit Betriebszeiten in docs/geschichte.de.md
+  konfig/strata-xtx-0.2.32/     was heute läuft: Startkonfigurationen ohne Schalter, mit dem Sampling-Block, und llama-swap-Makro für den Eigenbau strata-xtx 0.2.32-xtx3
+  konfig/strata-xtx-0.2.31/     dasselbe für 0.2.31-xtx3 (in Betrieb vom 14.12. bis 16.12.2026)
+  konfig/strata-xtx-<version>/  dasselbe je Version davor, 0.2.30 bis 0.2.16, mit Betriebszeiten in docs/geschichte.de.md
   konfig/strata-0.2.14/         Startkonfigurationen und llama-swap-Makro für das Release 0.2.14, Stand vom 18.11.2026 mit den 28 Umgebungsschaltern (prompt-schalter.json); velox läuft weiter auf diesem Release, ohne Schalter
   konfig/strata-<version>/      Startkonfigurationen und llama-swap-Makro je Release-Paket, 0.2.1 bis 0.2.12, in docs/geschichte.de.md
   konfig/comfyui/               ComfyUI: llama-swap-Eintrag, Download-Skript, Arbeitsabläufe, Bild-Anbieter für Hermes Agent
@@ -618,7 +618,7 @@ Das Image ist rund 21 GB groß, davon etwa 11 GB ROCm aus AMDs TheRock-Wheels (7
 ```
   messen/daten/                 Rohdaten: Tiefenmessung, strata_bench.py und needle_bench.py
   messen/daten/qualitaet/       die drei Läufe (gzip) und die Vergleichsergebnisse
-  messen/daten/<datum>-<thema>/  je Messung oder Version ein Ordner, meist mit README darin; der heutige Stand: 2026-12-14-strata-xtx-0.2.31/
+  messen/daten/<datum>-<thema>/  je Messung oder Version ein Ordner, meist mit README darin; der heutige Stand: 2026-12-16-strata-xtx-0.2.32/
   messen/daten/tiefe-<datum>-<version>.jsonl  Tempo über die Kontexttiefe, je Version eine Datei
   messen/daten/README.md        alle Datenordner und Tiefendateien mit je einem Satz
   messen/schalter.py            die 28 Schalter in eine Laufkonfiguration eintragen, herausnehmen, prüfen (Stand 18.11., für das unveränderte Release)

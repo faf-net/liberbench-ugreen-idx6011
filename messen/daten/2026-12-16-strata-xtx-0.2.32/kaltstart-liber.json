@@ -1,0 +1,42 @@
+{
+ "model": "liber",
+ "beginn": "2026-12-16T04:22:55",
+ "laeufe": [
+  {
+   "platte_kalt": true,
+   "erste_antwort_s": 20.5
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 21.49
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 18.48
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 21.5,
+   "wiederholung": true
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 39.5,
+   "wiederholung": true
+  }
+ ],
+ "ausreisser_laeufe": [
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 34.51,
+   "ausreisser": true
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 32.5,
+   "ausreisser": true
+  }
+ ],
+ "warm_median_s": 21.49,
+ "warm_median_mit_ausreissern_s": 27.0
+}
