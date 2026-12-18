@@ -87,6 +87,34 @@ entfernten Karte. Kernel-Panik, Neustart. Die Wartezeit (im September 3 Minuten,
 Speicherverwaltung diese Seiten anfasst, nicht an einer festen Frist. An UGREEN gemeldet, mit pstore-Aufzeichnung.
 Die Gegenmaßnahme bleibt dieselbe.
 
+## Dock-Abriss unter UGOS 1.22.1: der Test vom 09.12.2026 und UGREENs Antwort
+
+**Der Fehler steckt auch in UGOS 1.22.1.** Der Kernel heißt weiter 6.18.15, ist aber ein neuer Build vom 27.11.2026
+(`#dde0e9437de2`). UGREEN hatte zugesagt, dass er die beiden Korrekturen enthält. Gleicher Test wie zuvor, diesmal mit
+geladenem Strata-Modell: Karte per `remove` vom Bus genommen. Es kommt dieselbe Warnung an
+`kfd_device_queue_manager.c:1536`, dazu neu ein NULL-Pointer-Oops im Abbau (`amdgpu_device_fini_hw` aus
+`amdgpu_pci_remove`), danach die Schutzverletzung in `kfd_process_evict_queues` und „scheduling while atomic“ im
+Strata-Prozess. Seit dem 09.11.2026 wird bei mir aus einem Oops keine Panik mehr (`kernel.panic_on_oops=0`); ein
+eigener Wächter beendet Strata und startet die iDX gut eine Minute später geordnet neu. So lief es auch hier, die Karte war
+nach dem Neustart wieder da.
+
+Der Verlauf mit UGREEN in Kürze:
+
+```
+  12.11.2026  UGREEN: Korrektur kommt mit dem nächsten Rollout, etwa Ende November
+  09.12.2026  UGOS 1.22.1 eingespielt und getestet: Absturz wie vorher, an UGREEN gemeldet
+  11.12.2026  UGREEN: 6cca686dfce7 seit 25.10. zurückportiert, 81665e35f143 seit 09.11.;
+              beide hätten im Build vom 27.11. sein sollen. Bitte um dmesg und Firmware-Logs
+  12.12.2026  dmesg-Mitschnitt, eigenes Diagnosepaket (Kernel-Build, Prüfsumme der amdgpu.ko,
+              KFD-Symbole, kern.log) und die Firmware-Logs der iDX hochgeladen
+  14.12.2026  UGREEN bestätigt alle drei Pakete und vollzieht die Fehlerfolge nach. Eskaliert an das
+              Kernel-Team: Es prüft, ob die Patches in UGOS 1.22.1 vollständig enthalten sind.
+              Keine Zielversion, kein Termin. Mein Angebot, einen Vorab-Kernel zu testen, ist weitergereicht
+```
+
+Bis zur Korrektur rät UGREEN dasselbe, was hier ohnehin gilt: OCuLink nicht trennen und die Karte nicht vom Bus nehmen,
+solange ein ROCm-Modell geladen ist. Die Gegenmaßnahme oben bleibt.
+
 ## Startkonfigurationen früherer Versionen
 
 ```

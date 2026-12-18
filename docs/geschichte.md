@@ -86,6 +86,33 @@ protection fault: the KFD process still holds userptr mappings of the removed ca
 (3 minutes in September, 8 now) depends on when memory reclaim touches those pages, not on a fixed timer. Reported
 to UGREEN with the pstore record. The mitigation stays the same.
 
+## Dock dropout on UGOS 1.22.1: the test of 9 Dec 2026 and UGREEN's reply
+
+**The bug is still there in UGOS 1.22.1.** The kernel is still called 6.18.15, but it is a new build of 27 Nov 2026
+(`#dde0e9437de2`). UGREEN had said it would contain both fixes. Same test as before, this time with a Strata model
+loaded: card removed with `remove`. The same warning at `kfd_device_queue_manager.c:1536` appears, plus a new NULL
+pointer oops during teardown (`amdgpu_device_fini_hw` called from `amdgpu_pci_remove`), then the general protection
+fault in `kfd_process_evict_queues` and "scheduling while atomic" in the Strata process. Since 9 Nov 2026 an oops no
+longer becomes a panic on my box (`kernel.panic_on_oops=0`); a watchdog of my own stops Strata and restarts the iDX
+in an orderly way a little over a minute later. That is what happened here, and the card was back after the restart.
+
+The exchange with UGREEN in short:
+
+```
+  12 Nov 2026  UGREEN: the fix comes with the next rollout, around the end of November
+  09 Dec 2026  UGOS 1.22.1 installed and tested: same crash as before, reported to UGREEN
+  11 Dec 2026  UGREEN: 6cca686dfce7 backported since 25 Oct, 81665e35f143 since 9 Nov;
+               both should have been in the build of 27 Nov. Asked for dmesg and firmware logs
+  12 Dec 2026  uploaded the dmesg capture, my own diagnostic package (kernel build, amdgpu.ko
+               checksum, KFD symbols, kern.log) and the iDX firmware logs
+  14 Dec 2026  UGREEN confirms all three packages and traces the fault sequence. Escalated to the
+               kernel team, which is checking whether the patches are fully included in UGOS 1.22.1.
+               No target version, no date. My offer to test a pre-release kernel has been passed on
+```
+
+Until a fix ships, UGREEN advises what already applies here: do not disconnect OCuLink or remove the card from the bus
+while a ROCm model is loaded. The mitigation above stays.
+
 ## Launch configs of earlier releases
 
 ```

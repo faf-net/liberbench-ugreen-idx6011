@@ -485,6 +485,8 @@ geladenes Modell übersteht die iDX einen Abriss, die Karte ist dann aber bis zu
 
 **Unter UGOS 1.21 unverändert (getestet am 02.11.2026)**, der Kernel ist weiter 6.18.15; den Nachtest bis zur Kernel-Panik beschreibt [docs/geschichte.de.md](docs/geschichte.de.md#dock-abriss-unter-ugos-121-der-nachtest-vom-02112026).
 
+**Auch unter UGOS 1.22.1 unverändert (getestet am 09.12.2026)**, obwohl UGREEN beide Commits nach eigener Aussage zurückportiert hat. UGREEN hat den Fall am 14.12.2026 an das eigene Kernel-Team gegeben, ohne Zielversion und ohne Termin. Test und Ticketverlauf: [docs/geschichte.de.md](docs/geschichte.de.md#dock-abriss-unter-ugos-1221-der-test-vom-09122026-und-ugreens-antwort).
+
 ## Anhang: Technik
 
 Nachbauen, Starten, Bauen und die Dateien in diesem Repository.
