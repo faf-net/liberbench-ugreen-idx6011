@@ -95,6 +95,7 @@ to UGREEN with the pstore record. The mitigation stays the same.
   konfig/strata-0.2.8/          launch configs and llama-swap macro for 0.2.8 (configs unchanged from 0.2.3.1)
   konfig/strata-0.2.11/         launch configs and llama-swap macro for 0.2.11 (configs unchanged since 0.2.3.1)
   konfig/strata-0.2.12/         launch configs and llama-swap macro for 0.2.12, plus the DFlash2 test config, and liber.json (the uncensored model)
+  konfig/strata-xtx-0.2.32/     the same for 0.2.32-xtx3 (in use on 16 Dec 2026, 03:48 to 20:13)
   konfig/strata-xtx-0.2.31/     the same for 0.2.31-xtx3 (in use from 14 Dec, 16:41, to 16 Dec 2026, 03:48)
   konfig/strata-xtx-0.2.30/     the same for 0.2.30-xtx3 (in use from 13 Dec, 02:10, to 14 Dec 2026, 16:41)
   konfig/strata-xtx-0.2.29/     the same for 0.2.29-xtx3 (in use from 8 Dec, 13:00, to 13 Dec 2026, 02:10)
