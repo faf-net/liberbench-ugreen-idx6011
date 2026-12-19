@@ -35,7 +35,7 @@ def werte():
     td = D.tiefe_daten(DATEN, D.TIEFE_XTX)
     tiefe = {m: {k: {"dec": med([r["decode_tps"] for r in v]), "pre": med([r["prompt_tps"] for r in v]),
                      "s": med([r["prompt_token"] / r["prompt_tps"] for r in v])} for k, v in td[f"{m}-xtx"].items()} for m in ("faber", "liber")}
-    strom = {m: lade(f"strom-{m}.json")["phasen"] for m in ("faber", "liber")}
+    strom = {m: json.load(open(D.betriebsdatei(DATEN, f"strom-{m}.json"), encoding="utf-8"))["phasen"] for m in ("faber", "liber")}   # seit 0.2.35 die letzte leise Messung
     mem = {m: lade(f"memory-{m}.json") for m in ("faber", "liber")}
     return w, rep, tiefe, strom, mem
 

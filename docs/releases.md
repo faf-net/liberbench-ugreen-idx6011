@@ -6,6 +6,24 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
+## Follow-up 19 Dec 2026: Strata 0.2.35, no new engine package, my own build now runs as `0.2.35-xtx3`
+
+Control 0.1.85; 0.2.35 has no engine package for the RX 7900, so the release runs here with engine 0.1.84 from 0.2.34. The focus according to the release notes is Qwen4 (`strata-q4-lite` 0.1.85); nothing visible changes for Flash-Next. My patch applied unchanged to the 0.2.35 source, so my own build brings engine 0.1.85. From this release on the test chain measures with the card at full power; in use it stays quiet, and one round of the comparison block and one `strata_bench` run still run quiet. The release chain checked everything and switched over at 19:39.
+
+| Median | Release 0.2.35 | Comparison |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 alternating runs at full power: prompt 4K / 16K / 32K, tokens/s | 846 / 1,999 / 2,425 | **1,695 / 2,534 / 3,212** (`0.2.35-xtx3`) |
+| the same runs: decode chat / agent, tokens/s | 74.4 / 79.5 | 81.6 / 89.4 (`0.2.35-xtx3`) |
+| one quiet run: prompt 4K / 16K / 32K | 848 / 2,009 / 2,435 | 1,680 / 2,521 / 3,244; release 0.2.34 on 18 Dec: 846 / 2,005 / 2,422 |
+| in the format of the release notes, uncensored version, four rounds at full power: prose / 4K document, tokens/s | 66.4 / 70.1 | Release 0.2.34: 67.1 / 70.7 · `0.2.35-xtx3`: 70.1 / 72.4 |
+| the same with the original | 70.9 / 73.3 | Release 0.2.34: 70.6 / 72.0 · `0.2.35-xtx3`: 73.8 / 80.1 |
+| task set, passed of 102 | not graded | uncensored version 97, original 98 (`0.2.35-xtx3`; `0.2.34-xtx3`: 98 / 98) |
+
+- **Against the build in use, `0.2.34-xtx3`:** reading the same (depth series after the switch-over, uncensored version 16K / 65K / 130K: 2,351 / 3,512 / 3,517 against 2,382 / 3,523 / 3,526 tokens/s), tool call, image input and control vector as before, hidden numbers 26 of 26; 250,000 tokens in 72.8 to 73.6 s; self-rescue checked with the uncensored version; 90 minutes of continuous load with 1,337 requests and no errors, 191 of 191 hidden numbers.
+- **Adopted** on 19 Dec 2026 at 19:39 by the release chain; both versions passed the acceptance test afterwards.
+- **Cold start** (median): uncensored version 19.5 s, original 22.5 s. I did not re-rate power at full power; for quiet operation the measurement of 18 Dec stands.
+- Data: [`messen/daten/2026-12-19-strata-xtx-0.2.35/`](../messen/daten/2026-12-19-strata-xtx-0.2.35/) (README inside).
+
 ## Follow-up 18 Dec 2026: Strata 0.2.34, again a new engine, my own build now runs as `0.2.34-xtx3`
 
 Engine 0.1.84 and control 0.1.84. According to the release notes the engine is faster on the R9700, the RX 7900 class, Strix Halo and the new Radeon 890M, Qwen4 runs on the main engine on every AMD card, and the separate `strata-q4-lite` package is gone. For Flash-Next they name the same tokens and logits as with 0.2.33. My patch applied unchanged to the 0.2.34 source. On this card the release reads as fast as 0.2.33, my own build as fast as before. The release chain checked everything and switched over at 15:16.
