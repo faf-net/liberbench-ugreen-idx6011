@@ -1,4 +1,4 @@
-# Measurements of 22 Dec 2026: Strata 0.2.37 and my own build `0.2.37-xtx3`, in use since 22 Dec, 07:11
+# Measurements of 22 Dec 2026: Strata 0.2.37 and my own build `0.2.37-xtx3`, in use on 22 Dec from 07:11 to 14:47
 
 Strata 0.2.37 ships control 0.1.89 but no new engine package for the RX 7900; the release runs here with engine 0.1.84 from the 0.2.34 package. Its notes are mainly about Qwen4 (`strata-q4-lite` 0.1.89). My patch applied unchanged to the 0.2.37 source, so the build is `0.2.37-xtx3` with engine 0.1.89. My release chain tested it and switched over at 07:11. Card at full power (`max`), one round of the comparison block and one `strata_bench` round in my quiet power setting, which stays the setting in use. NAS services running, my agent and its memory service paused during the chain. I did not measure 0.2.36.
 
@@ -25,7 +25,7 @@ There is no needle test of the unchanged 0.2.37 release; the release's figure in
 | plain, chat / agent | 78.9 / 82.9 | 72.5 / 81.4 |
 | plain, reading 4K / 16K / 32K | 1,703 / 2,532 / 3,170 | 1,539 / 2,456 / 3,101 |
 
-In chat the new build writes more slowly in each round, with both versions of the model. The cause is open.
+In chat the new build writes more slowly in each round, with both versions of the model. The cause is open; `0.2.35-xtx3` runs here again for that reason.
 
 ## Comparison in the format of the release notes
 

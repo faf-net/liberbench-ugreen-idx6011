@@ -6,7 +6,7 @@ In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modell
 
 Die neueste zuerst. Jede Version ist gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Übersichtstabelle und Diagramm: [README](../README.de.md#strata-versionen-auf-dieser-karte).
 
-## Nachtrag 22.12.2026: Strata 0.2.37, der Eigenbau läuft jetzt als `0.2.37-xtx3` und schreibt langsamer
+## Nachtrag 22.12.2026: Strata 0.2.37, der Eigenbau schreibt langsamer, zurück auf `0.2.35-xtx3`
 
 Control 0.1.89; ein Engine-Paket für die RX 7900 hat 0.2.37 nicht, das Release läuft hier also weiter mit der Engine 0.1.84 aus 0.2.34. Schwerpunkt der Release-Notes ist Qwen4 (`strata-q4-lite` 0.1.89); für Flash-Next nennen sie keine Änderung. Mein Patch passte unverändert auf den Quelltext von 0.2.37, der Eigenbau bringt damit die Engine 0.1.89. Die Release-Kette hat alles geprüft und um 07:11 Uhr umgestellt. 0.2.36 habe ich nicht gemessen.
 
@@ -31,7 +31,7 @@ Das Release misst so wie mit 0.2.35, der Eigenbau nicht. Nach der Umstellung hab
 Im Chat schreibt `0.2.37-xtx3` 5 % (unzensierte Fassung) und 8 % (Original) langsamer, in jedem der drei Läufe; der Agentenlauf streut stärker. Beim Einlesen ist die unzensierte Fassung bei 16K und 32K 3 bis 4 % schneller, das Original 2 bis 10 % langsamer. Die Ursache kenne ich noch nicht. Das unveränderte Release ist nicht betroffen, es läuft mit der älteren Engine.
 
 - **Gegen den laufenden Bau `0.2.35-xtx3`, vor der Umstellung:** Einlesen (unzensierte Fassung 16K / 58K / 128K: 2.505 / 3.496 / 3.608 gegen 2.418 / 3.417 / 3.559 Token/s, Median zweier Runden), Tool-Call, Bildeingang und Steuervektor wie bisher, versteckte Zahlen 26 von 26; 250.000 Token in 72,6 bis 74,0 s; Selbstrettung mit der unzensierten Fassung geprüft; 90 Minuten Dauerlast mit 1.421 Anfragen ohne Fehler, 203 von 203 versteckten Zahlen, verfügbarer RAM nie unter 2,6 GiB (`0.2.35-xtx3`: 5,6 GiB).
-- **Übernommen** am 22.12.2026 um 07:11 Uhr von der Release-Kette; die Abnahme danach bestanden beide Fassungen. Der kurze Vergleich der Kette mit dem vorigen Bau zeigte das langsamere Schreiben nicht, es kam erst in `strata_bench.py` heraus.
+- **Übernommen** am 22.12.2026 um 07:11 Uhr von der Release-Kette, die Abnahme bestanden beide Fassungen; am selben Tag um 14:47 Uhr wegen des langsameren Schreibens **zurückgenommen**. Es läuft wieder `0.2.35-xtx3`, beide Fassungen danach geprüft. Der kurze Vergleich der Kette mit dem vorigen Bau zeigte das langsamere Schreiben nicht, es kam erst in `strata_bench.py` heraus.
 - **Kaltstart** (Median): unzensierte Fassung 21,6 s, Original 20,5 s. Für den Strom im leisen Betrieb gilt die Messung vom 18.12.
 - Daten: [`messen/daten/2026-12-22-strata-xtx-0.2.37/`](../messen/daten/2026-12-22-strata-xtx-0.2.37/) (README darin).
 

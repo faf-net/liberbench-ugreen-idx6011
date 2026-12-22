@@ -6,7 +6,7 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
-## Follow-up 22 Dec 2026: Strata 0.2.37, my own build now runs as `0.2.37-xtx3` and writes more slowly
+## Follow-up 22 Dec 2026: Strata 0.2.37, my own build writes more slowly, back to `0.2.35-xtx3`
 
 Control 0.1.89; 0.2.37 has no engine package for the RX 7900, so the release still runs here with engine 0.1.84 from 0.2.34. The focus according to the release notes is Qwen4 (`strata-q4-lite` 0.1.89); for Flash-Next they name no change. My patch applied unchanged to the 0.2.37 source, so my own build brings engine 0.1.89. The release chain checked everything and switched over at 07:11. I did not measure 0.2.36.
 
@@ -31,7 +31,7 @@ The release measures the same as with 0.2.35, my own build does not. After the s
 In chat `0.2.37-xtx3` writes 5 % (uncensored version) and 8 % (original) more slowly, in each of the three runs; the agent run scatters more. The uncensored version reads 16K and 32K 3 to 4 % faster, the original reads 2 to 10 % more slowly. I do not know the cause yet. The unchanged release is not affected, it runs with the older engine.
 
 - **Against the build in use, `0.2.35-xtx3`, before the switch-over:** reading (uncensored version 16K / 58K / 128K: 2,505 / 3,496 / 3,608 against 2,418 / 3,417 / 3,559 tokens/s, median of two rounds), tool call, image input and control vector as before, hidden numbers 26 of 26; 250,000 tokens in 72.6 to 74.0 s; self-rescue checked with the uncensored version; 90 minutes of continuous load with 1,421 requests and no errors, 203 of 203 hidden numbers, available RAM never below 2.6 GiB (`0.2.35-xtx3`: 5.6 GiB).
-- **Adopted** on 22 Dec 2026 at 07:11 by the release chain; both versions passed the acceptance test afterwards. The chain's short comparison with the build before did not show the slower writing; it only came out in `strata_bench.py`.
+- **Adopted** on 22 Dec 2026 at 07:11 by the release chain, both versions passed the acceptance test; **taken back** the same day at 14:47 because of the slower writing. `0.2.35-xtx3` runs again, both versions checked afterwards. The chain's short comparison with the build before did not show the slower writing; it only came out in `strata_bench.py`.
 - **Cold start** (median): uncensored version 21.6 s, original 20.5 s. For power in quiet operation the measurement of 18 Dec stands.
 - Data: [`messen/daten/2026-12-22-strata-xtx-0.2.37/`](../messen/daten/2026-12-22-strata-xtx-0.2.37/) (README inside).
 
