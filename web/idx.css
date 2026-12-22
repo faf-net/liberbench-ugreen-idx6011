@@ -88,7 +88,7 @@ footer p{max-width:none;margin-bottom:8px}
 .nr{display:flex;align-items:center;gap:12px}
 .nr::after{content:"";flex:1;border-top:1px dashed var(--linie)}
 section{border-top:0;margin-top:24px}
-.eof{font:500 11px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.18em;color:var(--schwach);margin-top:24px}
+.eof{font:500 11px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.18em;color:var(--gedaempft);margin-top:24px}
 .kopf{position:sticky;top:0;z-index:10;background:var(--grund)}
 section{scroll-margin-top:72px}
 @media (max-width:760px){.kopf{gap:6px 16px;padding-top:12px;padding-bottom:10px}.kopf nav{flex:1 1 100%;order:3;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.kopf nav::-webkit-scrollbar{display:none}.sprache{margin-left:auto}section{scroll-margin-top:96px}}
@@ -241,7 +241,7 @@ main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;bord
 .term dd{color:var(--fett)}
 @media (prefers-reduced-motion:reduce){.term-cursor{animation:none}}
 @media (max-width:640px){.term-inhalt{font-size:13px;padding:12px 14px}.term dl{grid-template-columns:1fr;gap:0}.term dd{margin-bottom:6px}}
-.term-kommentar{margin:14px 0 4px;color:var(--schwach)}
+.term-kommentar{margin:14px 0 4px;color:var(--gedaempft)}
 .term-ziele{list-style:none;margin:0 0 4px}
 .term-ziele li{display:grid;grid-template-columns:3.2ch 17ch 1fr;gap:0 14px;align-items:baseline;padding:3px 0}
 .tz-nr{color:var(--salbei);text-decoration:none}
@@ -250,7 +250,7 @@ main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;bord
 .tz-text{font:16px/1.55 "Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;color:var(--fett)}
 @media (max-width:640px){.term-ziele li{grid-template-columns:3.2ch 1fr;gap:0 10px;padding:5px 0}.tz-text{grid-column:2;font-size:15px}}
 .term-block{margin:28px 0 24px}
-.term-titel{margin-left:auto;letter-spacing:.14em;color:var(--schwach)}
+.term-titel{margin-left:auto;letter-spacing:.14em;color:var(--gedaempft)}
 .term-block .plan{border:0;margin:6px 0;background:transparent;padding:0;overflow-x:auto}
 .term-block .term-ziele{margin:8px 0 6px}
 .term-block .tz-text{font-size:15.5px}
@@ -263,7 +263,7 @@ main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;bord
 .term dt{color:var(--gedaempft)}
 .term .term-gruppe{display:flex;align-items:center;gap:12px}
 .tg-linie{flex:1;height:1px;background:var(--linie)}
-.tg-zahl{font-weight:400;color:var(--schwach);font-size:12px;letter-spacing:.08em}
+.tg-zahl{font-weight:400;color:var(--gedaempft);font-size:12px;letter-spacing:.08em}
 .term-inhalt>.term-ziele{margin:2px 0 0}
 .term-inhalt>.term-ziele li{padding:9px 0}
 .term-inhalt>.term-ziele li+li{border-top:1px dashed color-mix(in srgb,var(--linie) 70%,transparent)}
@@ -286,3 +286,22 @@ section.mit-trenner{padding-top:32px;margin-top:80px}
 @keyframes fortschritt{to{transform:scaleX(1)}}
 }
 @media print{.fortschritt{display:none}}
+/* Kontrast im hellen Modus (22.12.2026): Text auf der dunkleren Terminalfläche braucht die kräftigen Töne, mindestens 4,5:1 */
+@media (prefers-color-scheme:light){.term{--bernstein:var(--status-bernstein);--salbei:var(--status-salbei);--stahl:var(--status-stahl);--gedaempft:#5f584f}}
+picture{display:contents}
+/* Aufbau-Schaubild für schmale Bildschirme (22.12.2026): dieselben Bausteine untereinander statt eines auf Handybreite verkleinerten Bildes */
+.as{display:none}
+@media (max-width:760px){.hs-aufbau{display:none}.as{display:block;margin:0 0 20px}}
+.as-k{border:1px solid var(--linie);border-radius:6px;background:var(--grund);padding:10px 12px;margin:0 0 8px}
+.as-k b{display:block;font-size:17px;line-height:1.3}
+.as-m,.as-zn{display:block;font:500 11px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gedaempft)}
+.as-s{display:block;font-size:14px;line-height:1.45;color:var(--gedaempft)}
+.as-r{display:block;width:fit-content;font-size:14px;line-height:1.4;color:var(--status-stahl);border:1px dashed var(--stahl);border-radius:4px;padding:3px 8px;margin-top:6px}
+.as-f{border-color:var(--bernstein);background:var(--dezent-bernstein)}
+.as-f .as-m,.as-f .as-s{color:var(--schrift)}
+.as-z{border:1px dashed var(--rand-bedien);border-radius:8px;padding:12px 10px 4px}
+.as-zn{margin:0 0 10px}
+.as-karte{padding-top:10px;margin-bottom:8px}
+.as-p{margin:4px 0 10px;text-align:center;font-size:14px;color:var(--gedaempft)}
+.as-l{margin:12px 0 0;font-size:14px;color:var(--gedaempft)}
+.as-l .as-r{display:inline-block;margin:0 6px 0 0}

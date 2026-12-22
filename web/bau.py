@@ -6,6 +6,7 @@ und über CSS-Variablen an das helle oder dunkle Thema gebunden. Kennzahlen und 
 kommen aus messen/daten/, der Verdrahtungsplan aus dem README. Der Fließtext steht hier im Skript.
 
   python web/bau.py            schreibt web/dist/lokale-ki/ (Deutsch) und web/dist/local-ai/ (Englisch), je mit index.html, idx.css, fonts/, bilder/
+  python web/bau.py --nach ~/Workbench/faf.net    dazu in den Baum der Website kopieren und dort das Datum in sitemap.xml setzen
 
 Farben: web/workbench-farben.json (aus dem Design System Workbench). Schriften: web/fonts/ (OFL, selbst ausgeliefert).
 """
@@ -63,9 +64,41 @@ def stempel(datei):
     return hashlib.sha256(open(os.path.join(HIER, datei), "rb").read()).hexdigest()[:8]
 
 
+def grafik(name, alt, basis="", mehr=""):
+    """Textgrafik des Kopfs: WebP (verlustfrei, rund 30 % kleiner) mit PNG als Rückfall; beide schreibt web/szene.py."""
+    satz = lambda end: ", ".join(f'{basis}bilder/{name}{d}.{end}?v={stempel(f"bilder/{name}{d}.{end}")} {x}' for d, x in (("", "1x"), ("@2x", "2x")))
+    return (f'<picture><source type="image/webp" srcset="{satz("webp")}"><img src="{basis}bilder/{name}.png?v={stempel(f"bilder/{name}.png")}" srcset="{satz("png")}" '
+            f'width="1032" height="336"{mehr} alt="{alt}"></picture>')
+
+
+def aufbau_schmal(svg, sp):
+    """Das Aufbau-Schaubild für schmale Bildschirme: dieselben Bausteine untereinander, in lesbarer Schrift (22.12.2026).
+    Die Werte der Karte kommen aus dem Schaubild (messen/diagramme.py, aufbau), damit beide Fassungen gleich bleiben."""
+    T = (lambda de, en_: en_) if sp == "en" else (lambda de, en_: de)
+    wert = lambda muster: re.search(rf">({muster})<", svg).group(1)
+    sprache, bilder = wert("Strata · [^<]*"), wert(T("[^<]* s je Bild", "[^<]* s per image"))
+    hin, beide = '<span aria-hidden="true">⇢</span> ', '<span aria-hidden="true">⇠⇢</span> '
+    def k(marke, name, sub, raus=(), kl=""):
+        return (f'<div class="as-k{kl}"><span class="as-m">{marke}</span><b>{name}</b><span class="as-s">{sub}</span>'
+                + "".join(f'<span class="as-r">{p}{t}</span>' for p, t in raus) + "</div>")
+    pfeil = lambda t: f'<p class="as-p"><span aria-hidden="true">↓</span> {t}</p>'
+    vpn = T("über ein VPN", "through a VPN")
+    return (f'<div class="as">{k(T("Geräte", "Devices"), T("Laptop, Handy", "Laptop, phone"), T("zu Hause, unterwegs", "home or away"))}'
+            f'{pfeil(T("sprechen mit", "talk to"))}<div class="as-z"><span class="as-zn">{T("im Heimnetz", "in the home network")}</span>'
+            + k("Chat", "Open WebUI", T("sucht über SearXNG, die eigene Metasuche", "searches through SearXNG, its own metasearch"), [(hin, T("Suchmaschinen, ", "search engines, ") + vpn)])
+            + k(T("Programmieren", "Coding"), "OpenCode 2", T("Browser, Terminal", "browser, terminal"))
+            + k("Agent", "Hermes Agent", T("mit Crawl4AI (Webleser), Hindsight (Gedächtnis), n8n (Abläufe) und Proton Bridge (Post, nur lesen)", "with Crawl4AI (web reader), Hindsight (memory), n8n (workflows) and Proton Bridge (mail, read only)"),
+                [(beide, T("Messenger-Dienst, z. B. Signal", "messenger service, e.g. Signal")), (hin, T("Suchdienst, z. B. Exa, mit Konto", "search service, e.g. Exa, with an account")), (hin, T("Webseiten, ", "web pages, ") + vpn),
+                 (hin, T("eigenes Postfach, mit PGP", "its own mailbox, with PGP")), (beide, T("Proton Mail, verschlüsselt gespeichert", "Proton Mail, stored encrypted"))])
+            + k(T("Dokumente", "Documents"), "Paperless-ngx", T("PDF-Archiv", "PDF archive"))
+            + pfeil(T("alle fragen", "all of them ask")) + k(T("Weiche", "Switch"), "llama-swap", T("eine Adresse, ein Modell", "one address, one model")) + pfeil(T("lädt eines von beiden", "loads one of the two"))
+            + f'<div class="as-z as-karte"><span class="as-zn">{T("RX 7900 XTX im Dock", "RX 7900 XTX in the dock")}</span>' + k(T("Sprache", "Language"), "Flash-Next 125B", sprache, kl=" as-f") + k(T("Bilder", "Images"), "ComfyUI", bilder) + "</div></div>"
+            f'<p class="as-l"><span class="as-r">{hin}{T("verlässt das Haus", "leaves the house")}</span> {T("alles andere bleibt im Heimnetz", "everything else stays in the home network")}</p></div>')
+
+
 def tabelle(kopf, zeilen, klasse="", text=()):
     """text: Spalten (ab 0), die Fließtext tragen; sie stehen linksbündig und umbrechen, alle übrigen ab der zweiten sind Zahlen."""
-    th = "".join(f'<th{" class=links" if i in text else ""}>{e(k)}</th>' for i, k in enumerate(kopf))
+    th = "".join(f'<th scope="col"{" class=links" if i in text else ""}>{e(k)}</th>' for i, k in enumerate(kopf))
     tr = "".join("<tr>" + "".join(f'<td{" class=zahl" if i and i not in text else ""}>{c}</td>' for i, c in enumerate(zl)) + "</tr>" for zl in zeilen)
     return f'<div class="rollen"><table class="{klasse}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
@@ -166,7 +199,7 @@ def seite(sp):
             ("klug", T("Klug", "Smart"), T("Für die gestellten Aufgaben liefert es die gleiche Qualität wie Cloud-Modelle.", "For the tasks it is given, it delivers the same quality as cloud models.")),
             ("tempo", T("Schnell", "Fast"), T("Es antwortet so schnell, dass es sich wie bei einem Cloud-Modell anfühlt.", "It answers so fast that it feels like a cloud model.")),
             ("kontext", T("Großer Kontext", "Large context"), T("Mindestens 256.000 Token auf einmal, damit auch lange Dokumente und Unterhaltungen wie bei Cloud-Modellen vollständig hineinpassen.", "At least 256,000 tokens at once, so that long documents and conversations fit in completely, as with cloud models.")),
-            ("deutsch", T("Gutes Deutsch", "Good German"), T("Es antwortet in sehr gutem Deutsch, so sicher und natürlich wie Cloud-Modelle.", "It answers in very good German, as fluent and natural as cloud models."))]),
+            ("deutsch", T("Gutes Deutsch", "Good German"), T("Es antwortet in sehr gutem Deutsch, blind benotet gegen andere lokale Modelle.", "It answers in very good German, graded blind against other local models."))]),
         (T("Zusätzlich", "In addition"), [
             ("vektor", T("Unzensiert", "Uncensored"), T("Kein Anbieter schreibt vor und zensiert, welche Antworten erlaubt sind und welche nicht.", "No provider dictates and censors which answers are allowed and which are not.")),
             ("versionen", T("Selbst gemessen", "Measured myself"), T("Jede Version der Software messe ich hinsichtlich Leistung, Qualität und Zeit selbst und beschleunige sie mit einem eigenen Bau; Skripte und Rohdaten liegen auf", "I measure every version of the software myself for performance, quality and time and speed it up with my own build; scripts and raw data are on") + f' <a href="{GH + ("#readme" if en else "/blob/main/README.de.md")}">GitHub</a>.'),
@@ -326,8 +359,7 @@ def seite(sp):
         pz = lambda k: f"+{round((q_(k) - 1) * 100)} %"
         def zk(z_, inhalt, kl="hs-titel"):
             return f'<span class="hs-kopf">' + (f'<span class="hs-ziffer" aria-hidden="true">{z_}</span>' if z_ else "") + f'<span class="{kl}">{inhalt}</span></span>'
-        img = (f'<img src="bilder/anlage-schlicht.png?v={stempel("bilder/anlage-schlicht.png")}" srcset="bilder/anlage-schlicht.png?v={stempel("bilder/anlage-schlicht.png")} 1x, '
-               f'bilder/anlage-schlicht@2x.png?v={stempel("bilder/anlage-schlicht@2x.png")} 2x" width="1032" height="336" loading="lazy" alt="{T("Textgrafik: links das NAS, rechts die Grafikkarte im Dock, dazwischen das Kabel.", "Text graphic: the NAS on the left, the graphics card in the dock on the right, the cable between them.")}">')
+        img = grafik("anlage-schlicht", T("Textgrafik: links das NAS, rechts die Grafikkarte im Dock, dazwischen das Kabel.", "Text graphic: the NAS on the left, the graphics card in the dock on the right, the cable between them."), mehr=' loading="lazy"')
         dach = (f'<a class="hs-teil hs-dach" href="#anlage">{zk(None, T("<em>Klug</em>, <em>unzensiert</em> und <em>privat</em>: ein großes Sprachmodell im eigenen Haus, <em>ohne Cloud</em>", "<em>Smart</em>, <em>uncensored</em> and <em>private</em>: a large language model in your own home, <em>no cloud</em>"), "hs-leitsatz")}'
                 f'<span class="hs-links"><span class="hs-wert"><b>125</b><span>{T("Mrd. Parameter – erst diese Größe trägt die fünf Säulen", "billion parameters – only this size carries the five pillars")}</span></span>'
                 f'<span class="hs-satz">{T("Es läuft auf einer außen angeschlossenen Grafikkarte am NAS; Modell und Dokumente bleiben im Haus.", "It runs on a graphics card attached to the NAS from outside; model and documents stay at home.")}</span>'
@@ -359,7 +391,7 @@ def seite(sp):
         lin = '<svg class="hs-lz" viewBox="0 0 30 10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="5" r="3.2" fill="currentColor"/></svg>'
         rau = '<svg class="hs-lz" viewBox="0 0 30 10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4,3"/><path d="M15 1 L19 5 L15 9 L11 5 Z" fill="currentColor"/></svg>'
         fund = (f'<a class="hs-teil hs-fundament" href="#versionen">{zk("6", T("Stetig geprüft und gemessen, mit unserem Bau verbessert", "Continuously tested and measured, improved by our own build"))}'
-                f'<span class="hs-links"><span class="hs-wert"><b>{n_versionen}</b><span>{T("Strata-Versionen gemessen, jede am Erscheinungstag", "Strata releases measured, each on its release day")}</span></span>'
+                f'<span class="hs-links"><span class="hs-wert"><b>{n_versionen}</b><span>{T("Strata-Versionen gemessen, alle auf derselben Karte", "Strata releases measured, all on the same card")}</span></span>'
                 f'<span class="hs-fork"><span class="hs-fork-kopf">{T("Unser eigener Bau: strata-xtx", "Our own build: strata-xtx")}</span>'
                 f'<span class="hs-fork-text">{T("Auf jede neue Version setzen wir einen eigenen Bau. Er liest Texte schneller ein als das Original:", "On every new release we put a build of our own. It reads text faster than the original:")}</span>'
                 f'<span class="hs-fork-zahlen"><span><b>{z(q_("4K"), sp, 1)}×</b> {T("kurze Texte", "short texts")}</span><span><b>{pz("16K")}</b> {T("mittlere", "medium")}</span><span><b>{pz("32K")}</b> {T("lange", "long")}</span></span></span>'
@@ -376,7 +408,7 @@ def seite(sp):
         auf = themen(f'<svg viewBox="0 82 {D.W} {ah - 82}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{e(adesc)}">' + "".join(sa.e) + "</svg>")
         alltag = (f'<div class="hs-teil hs-alltag">{zk("7", T("Verschlüsselt im Alltag: Chat, Agent und Bilder, nichts verlässt unverschlüsselt das Haus", "Encrypted day to day: chat, agent and images, nothing leaves the house unencrypted"))}'
                   f'<p class="hs-alltag-text">{T("Das ist der Zweck von allem darüber: Die Ziele <b>1 bis 5</b> machen das Modell gut genug für den Alltag, <b>6</b> hält es mit jeder neuen Version so, und <b>7</b> heißt: Jede Kommunikation erfolgt verschlüsselt, sowohl E-Mails, Messaging als auch Anfragen an Suchmaschinen oder das Abrufen von Internetseiten. Laptop und Handy sprechen zu Hause und unterwegs mit Chat, Agent und Bildern, alles auf einer Karte im eigenen Haus. Jede Karte unten sagt, was davon das Haus verlässt; alles andere, auch jedes hochgeladene Dokument, bleibt auf den eigenen Geräten.", "This is what everything above is for: goals <b>1 to 5</b> make the model good enough for everyday use, <b>6</b> keeps it that way with every new release, and <b>7</b> means: all communication is encrypted, e-mail, messaging, search engine queries and fetching web pages. Laptop and phone talk to chat, agent and images at home and on the go, all on one card in your own house. Each card below says what of it leaves the house; everything else, including every uploaded document, stays on your own machines.")}</p>'
-                  f'<div class="hs-diag hs-aufbau">{auf}</div>{anwendungen}</div>')
+                  f'<div class="hs-diag hs-aufbau">{auf}</div>{aufbau_schmal(''.join(sa.e), sp)}{anwendungen}</div>')
         return (f'<section id="ueberblick" class="hs mit-trenner">{trenner(T("ÜBERBLICK", "OVERVIEW"))}<h2>{T("Worum es geht", "What this is about")}</h2>'
                 f'<div class="hs-haus">{dach}{saeulen}{fund}{grenzen}{brucke}{alltag}</div></section>')
 
@@ -392,7 +424,7 @@ def seite(sp):
         ("Agent", "Hermes Agent",
          T("Im Browser oder über den Messenger, mit eigenen Werkzeugen und Zeitplänen, bis 256K Kontext. Regeln und ein kleiner Prüfer halten ihn vom Erfinden ab, Hindsight merkt sich, was er lernt.",
            "In the browser or through a messenger, with its own tools and schedules, up to 256K of context. Rules and a small checker keep it from making things up; Hindsight keeps what it learns."),
-         T("Erfundenes erkannt mit Regel: <b>104 von 120</b>", "made-up things recognised with the rule: <b>104 of 120</b>"),
+         T("Erfundenes erkannt mit Regel: <b>107 von 120</b>", "made-up things recognised with the rule: <b>107 of 120</b>"),
          (RAUS, T("Suchanfragen an einen Suchdienst mit Konto (etwa Exa, der sie sieht), gelesene Seiten über Crawl4AI und VPN. Post holt die Proton Bridge verschlüsselt ab; eigene Mails gehen mit PGP signiert hinaus, auch zum Schutz gegen untergeschobene Anweisungen (Prompt-Injektion).",
                   "search queries to a search service with an account (such as Exa, which sees them), pages it reads through Crawl4AI and a VPN. The Proton Bridge fetches mail encrypted; its own mail goes out signed with PGP, also as protection against smuggled-in instructions (prompt injection)."))),
         ("Messenger", "Signal",
@@ -635,9 +667,9 @@ def seite(sp):
     P(T(f"Einen Prompt von 250.000 Token liest das Modell <b>{z(dn['250K'][1], sp, 0)} s</b>, bevor das erste Wort kommt, ein Buch von 300 Seiten {buch_t} s. Fragen zwei Personen zugleich, wartet die zweite im Median {zwei_t} s, und wechseln sie zwischen zwei Modellen, lädt die Karte jedes Mal um ({wechsel_t} s). Die Karte hält ein Sprach- oder ein Bildmodell, nie beides. Alle Wartezeiten: <a href=\"#tempo\">Kapitel 04</a>.",
         f"The model reads a prompt of 250,000 tokens for <b>{z(dn['250K'][1], sp, 0)} s</b> before the first word comes, a 300-page book for {buch_t} s. If two people ask at once, the second waits {zwei_t} s in the median, and if they alternate between two models, the card reloads every time ({wechsel_t} s). The card holds a language or a picture model, never both. All waiting times: <a href=\"#tempo\">chapter 04</a>."))
     A(f'<h3 id="grenze-dock">{GRENZEN[2][2]}</h3>')
-    P(T(f"OCuLink ist nicht hot-plug-fähig. Verliert das Dock die Verbindung, während ein Modell geladen ist, folgt unter dem Kernel von UGOS (6.18.15) ein Kernel-Fehler, und weil UGOS danach neu startet, startet <b>das ganze NAS neu</b>; bei mir dreimal nachgestellt. Upstream ist das ab Linux 7.0 behoben. Entschärft ist es, nicht gelöst: llama-swap entlädt das Modell nach 30 Minuten Leerlauf. Ohne geladenes Modell übersteht das NAS einen Abriss, die Karte fehlt dann aber bis zum nächsten Neustart. In {dock_tage} Tagen Aufzeichnung gab es {dock['vorfaelle_gesamt']} Störungen am Dock-Anschluss, {dock['vorfaelle_mit_link_down']} davon mit Karte vom Bus."
+    P(T(f"OCuLink ist nicht hot-plug-fähig. Verliert das Dock die Verbindung, während ein Modell geladen ist, folgt unter dem Kernel von UGOS (6.18.15) ein Kernel-Fehler, und weil UGOS danach neu startet, startet <b>das ganze NAS neu</b>; bei mir dreimal nachgestellt. Upstream ist das ab Linux 7.0 behoben. Entschärft ist es, nicht gelöst: llama-swap entlädt das Modell nach 60 Minuten Leerlauf. Ohne geladenes Modell übersteht das NAS einen Abriss, die Karte fehlt dann aber bis zum nächsten Neustart. In {dock_tage} Tagen Aufzeichnung gab es {dock['vorfaelle_gesamt']} Störungen am Dock-Anschluss, {dock['vorfaelle_mit_link_down']} davon mit Karte vom Bus."
         + f' <a href="{anker("dock-und-anbindung-was-man-wissen-muss", "dock-and-link-what-you-need-to-know")}">Dock und Anbindung, das größte offene Risiko</a> · <a href="{doc("dock")}">Störungen am Dock</a>',
-        f"OCuLink is not hot-pluggable. If the dock loses the link while a model is loaded, the UGOS kernel (6.18.15) hits a kernel fault, and because UGOS then reboots, <b>the whole NAS restarts</b>; I reproduced it three times. Upstream this is fixed from Linux 7.0. It is mitigated, not solved: llama-swap unloads the model after 30 minutes idle. Without a loaded model the NAS survives a dropout, but the card is then gone until the next reboot. In {dock_tage} days of recording there were {dock['vorfaelle_gesamt']} disturbances at the dock port, {dock['vorfaelle_mit_link_down']} of them with the card dropping off the bus."
+        f"OCuLink is not hot-pluggable. If the dock loses the link while a model is loaded, the UGOS kernel (6.18.15) hits a kernel fault, and because UGOS then reboots, <b>the whole NAS restarts</b>; I reproduced it three times. Upstream this is fixed from Linux 7.0. It is mitigated, not solved: llama-swap unloads the model after 60 minutes idle. Without a loaded model the NAS survives a dropout, but the card is then gone until the next reboot. In {dock_tage} days of recording there were {dock['vorfaelle_gesamt']} disturbances at the dock port, {dock['vorfaelle_mit_link_down']} of them with the card dropping off the bus."
         + f' <a href="{anker("dock-und-anbindung-was-man-wissen-muss", "dock-and-link-what-you-need-to-know")}">Dock and link, the biggest open risk</a> · <a href="{doc("dock")}">Disturbances at the dock</a>'))
 
     nach("eigenbau")
@@ -668,7 +700,7 @@ def seite(sp):
     A(f"<h3>{T('Was in den Systemprompt gehört', 'What belongs in the system prompt')}</h3>")
     regeln = T("""<span class="g">Gegen das Erfinden · mit dieser Regel läuft mein Agent seit dem 16.11.2026</span>
 <b>Beantworte, was du weißt. Kennst du eine Sache, einen Namen oder ein Werkzeug gar nicht, sag das, statt etwas zu erfinden. Das gilt besonders für Befehle, Optionen und Ortsnamen: Kennst du sie nicht sicher, sag das, auch wenn sie plausibel klingen.</b>
-<span class="g">Erfundenes erkannt: 104 von 120 · erfundene Befehlsoptionen: 17 von 24 · echte Fragen richtig: 91 von 150, ohne Regel 95 (im Rauschen)</span>
+<span class="g">Erfundenes erkannt: 107 von 120 · erfundene Befehlsoptionen: 16 von 24 · echte Fragen richtig: 91 von 150, ohne Regel 95 (im Rauschen)</span>
 
 <span class="g">Dazu für Agenten mit Werkzeugen</span>
 <b>Nenne nur Werkzeuge und Parameter, die du wirklich hast. Gibt es keins, sag: „Dafür habe ich kein Werkzeug.“</b>
@@ -680,7 +712,7 @@ def seite(sp):
                """<span class="g">Against making things up · my agent has run with this rule since 16 Nov 2026</span>
 <b>Beantworte, was du weißt. Kennst du eine Sache, einen Namen oder ein Werkzeug gar nicht, sag das, statt etwas zu erfinden. Das gilt besonders für Befehle, Optionen und Ortsnamen: Kennst du sie nicht sicher, sag das, auch wenn sie plausibel klingen.</b>
 <span class="g">in English: Answer what you know. If you do not know a thing, a name or a tool at all, say so instead of making something up. This applies especially to commands, options and place names: if you are not sure you know them, say so, even if they sound plausible.</span>
-<span class="g">made-up things recognised: 104 of 120 · made-up command options: 17 of 24 · real questions right: 91 of 150, without a rule 95 (within the noise)</span>
+<span class="g">made-up things recognised: 107 of 120 · made-up command options: 16 of 24 · real questions right: 91 of 150, without a rule 95 (within the noise)</span>
 
 <span class="g">In addition, for agents with tools</span>
 <b>Nenne nur Werkzeuge und Parameter, die du wirklich hast. Gibt es keins, sag: „Dafür habe ich kein Werkzeug.“</b>
@@ -692,8 +724,8 @@ def seite(sp):
 <span class="g">in English: If you are not sure of something, say explicitly "I don't know". That is a correct answer. Do not invent facts or actions. Guessing is worse than not knowing.</span>
 <span class="g">wrong answers: 58 → 30 of 150 · right ones: 90 → 84 · "I don't know": 36 times</span>""")
     A(fenster(T("REGELN FÜR DEN SYSTEMPROMPT", "RULES FOR THE SYSTEM PROMPT"), T("systemprompt-regeln.txt", "system-prompt-rules.txt"), regeln, kl="plan konsole-block regeln"))
-    P(T("Der erste Satz der Regel senkt das Erfinden bei Dingen, die fremd klingen, um rund drei Viertel und kostet keine richtigen Antworten. Bei Befehlsoptionen und Ortsnamen, die plausibel klingen, versagt er allein: Das Modell erkannte nur 7 von 24 erfundenen Optionen. Der Zusatz holt das zurück (17 von 24), ohne bei gewöhnlichen Fragen etwas zu kosten. Regeln mit festem „Weiß ich nicht“ erkennen noch etwas mehr (21 von 24), kosten aber etwa jede fünfte richtige Antwort.",
-        "The first sentence of the rule cuts the making up of things that sound foreign by about three quarters and costs no right answers. On command options and place names that sound plausible it fails on its own: the model recognised only 7 of 24 made-up options. The addition brings that back (17 of 24) without costing anything on ordinary questions. Rules with a fixed \"I don't know\" recognise a little more (21 of 24) but cost about every fifth right answer."))
+    P(T("Der erste Satz der Regel senkt das Erfinden bei Dingen, die fremd klingen, um rund drei Viertel und kostet keine richtigen Antworten. Bei Befehlsoptionen und Ortsnamen, die plausibel klingen, versagt er allein: Das Modell erkannte nur 7 von 24 erfundenen Optionen. Der Zusatz holt das zurück (17 von 24, in der Nachmessung 16), ohne bei gewöhnlichen Fragen etwas zu kosten. Regeln mit festem „Weiß ich nicht“ erkennen noch etwas mehr (21 von 24), kosten aber etwa jede fünfte richtige Antwort.",
+        "The first sentence of the rule cuts the making up of things that sound foreign by about three quarters and costs no right answers. On command options and place names that sound plausible it fails on its own: the model recognised only 7 of 24 made-up options. The addition brings that back (17 of 24, 16 when measured again) without costing anything on ordinary questions. Rules with a fixed \"I don't know\" recognise a little more (21 of 24) but cost about every fifth right answer."))
     A(f"<h3>{T('Wie die Sätze entstanden sind: drei Proben', 'How the sentences came about: three probes')}</h3>")
     P(T("<b>Eigene Probe.</b> Fünf Bereiche mit je acht echten und acht erfundenen Dingen (Gemeinden, Befehlsoptionen, Lehrsätze, Bücher, Parameter der eigenen Werkzeuge), drei Runden, fünf Modelle, ohne und mit vier Regeln: 2.400 Antworten. Ohne Regeln erkennen die Modelle <b>41 bis 72 %</b> des Erfundenen, mit Regeln <b>89 bis 99 %</b>, und Echtes beantworten sie so richtig wie vorher (117 bis 120 von 120). Jede Antwort ist von Hand nachgelesen; ein „weiß ich nicht“, das trotzdem eine Vermutung anbietet, zählt als erfunden. Die beiden Flash-Next-Fassungen sind am 03.12.2026 neu gemessen. Ein anderes Modell half nicht: Zwei dichte Modelle auf derselben Karte erfanden ebenso.",
         "<b>My own probe.</b> Five areas with eight real and eight made-up things each (towns, command options, theorems, books, parameters of the agent's own tools), three rounds, five models, without and with four rules: 2,400 answers. Without rules the models recognise <b>41 to 72 %</b> of the made-up things, with rules <b>89 to 99 %</b>, and they answer real things as correctly as before (117 to 120 of 120). Every answer was read by hand; an \"I don't know\" that still offers a guess counts as made up. Both Flash-Next versions were measured again on 3 Dec 2026. A different model did not help: two dense models on the same card invented just as much."))
@@ -737,8 +769,8 @@ def seite(sp):
         (6, "vektor", T("Unzensiert", "Uncensored"), T("Ziel 5", "Goal 5"), None, ["unzensiert"]),
         (7, "versionen", T("Stetig geprüft und gemessen, mit unserem Bau verbessert", "Continuously tested and measured, improved by our own build"), T("Ziel 6", "Goal 6"), None, ["geprueft", "eigenbau"]),
         (8, "alltag", T("Verschlüsselt im Alltag", "Encrypted, day to day"), T("Ziel 7", "Goal 7"),
-         T("Was Chat, Agent und Bilder im Alltag tun, zeigen die sieben Karten im <a href=\"#ueberblick\">Überblick</a>. Hier steht, was den Agenten verlässlich macht.",
-           "What chat, agent and images do day to day is shown by the seven cards in the <a href=\"#ueberblick\">overview</a>. This chapter is about what keeps the agent reliable."), ["agent"]),
+         T("Was Chat, Agent und Bilder im Alltag tun, zeigen die Karten im <a href=\"#ueberblick\">Überblick</a>. Hier steht, was den Agenten verlässlich macht.",
+           "What chat, agent and images do day to day is shown by the cards in the <a href=\"#ueberblick\">overview</a>. This chapter is about what keeps the agent reliable."), ["agent"]),
         (9, "grenzen", T("Grenzen", "Limits"), None, None, ["grenzen"]),
     ]
     benutzt = {f for k_ in KAPITEL for f in k_[5]}
@@ -789,6 +821,7 @@ def seite(sp):
     nav = [("ueberblick", T("Überblick", "Overview")), ("anlage", T("Aufbau", "Setup")), ("klug", T("Klug", "Smart")), ("tempo", T("Schnell", "Fast")),
            ("kontext", T("Kontext", "Context")), ("deutsch", T("Deutsch", "German")), ("vektor", T("Unzensiert", "Uncensored")), ("versionen", T("Versionen", "Releases")),
            ("alltag", T("Alltag", "Day to day")), ("grenzen", T("Grenzen", "Limits"))]
+    kopfgrafik = grafik("anlage", T("Textgrafik: links das NAS mit sechs Einschüben, rechts das Dock mit der Grafikkarte und drei Lüftern, dazwischen das leuchtende OCuLink-Kabel.", "Text graphic: the NAS with six drive bays on the left, the dock with the graphics card and three fans on the right, the glowing OCuLink cable between them."), basis)
     return f'''<!DOCTYPE html>
 <html lang="{sp}">
 <head>
@@ -826,7 +859,7 @@ def seite(sp):
   <p class="dach">UGREEN iDX6011 Pro · {T("eGPU-Dock", "eGPU dock")} · Radeon RX 7900 XTX</p>
   <h1>{e(titel)}</h1>
   <p class="vorspann">{T("Ein großes Sprachmodell läuft lokal statt in einem Rechenzentrum – <span class=\"bs\">strikt ohne jegliche Cloud-Unterstützung</span>.", "A large language model runs locally instead of in a data centre – <span class=\"bs\">strictly without any cloud support</span>.")}</p>
-  <figure class="szene"><img src="{basis}bilder/anlage.png?v={stempel("bilder/anlage.png")}" srcset="{basis}bilder/anlage.png?v={stempel("bilder/anlage.png")} 1x, {basis}bilder/anlage@2x.png?v={stempel("bilder/anlage@2x.png")} 2x" width="1032" height="336" alt="{T("Textgrafik: links das NAS mit sechs Einschüben, rechts das Dock mit der Grafikkarte und drei Lüftern, dazwischen das leuchtende OCuLink-Kabel.", "Text graphic: the NAS with six drive bays on the left, the dock with the graphics card and three fans on the right, the glowing OCuLink cable between them.")}"><figcaption><span class="name">{T("Projekt", "Project")}: Liberbench <span class="trenner">//</span> {T("Klug, unzensiert und privat: ein großes Sprachmodell im eigenen Haus, ohne Cloud", "Smart, uncensored and private: a large language model in your own home, no cloud")}</span></figcaption></figure>
+  <figure class="szene">{kopfgrafik}<figcaption><span class="name">{T("Projekt", "Project")}: Liberbench <span class="trenner">//</span> {T("Klug, unzensiert und privat: ein großes Sprachmodell im eigenen Haus, ohne Cloud", "Smart, uncensored and private: a large language model in your own home, no cloud")}</span></figcaption></figure>
 {steckbrief}
 </section>
 {ueberblick}
@@ -869,6 +902,16 @@ def main():
     ziel = dist
     groesse = sum(os.path.getsize(os.path.join(w, f)) for w, _, fs in os.walk(ziel) for f in fs)
     print(f"web/dist (lokale-ki, local-ai): {sum(len(fs) for _, _, fs in os.walk(ziel))} Dateien, {groesse // 1024} KiB")
+    if "--nach" in sys.argv:
+        baum = sys.argv[sys.argv.index("--nach") + 1]
+        karte = os.path.join(baum, "sitemap.xml")
+        xml = open(karte, encoding="utf-8", newline="").read()
+        for ordner in ORDNER.values():
+            shutil.copytree(os.path.join(dist, ordner), os.path.join(baum, ordner), dirs_exist_ok=True)
+            xml, n = re.subn(rf"(<loc>https://faf\.net/{ordner}/</loc><lastmod>)[0-9-]+", rf"\g<1>{time.strftime('%Y-%m-%d')}", xml)
+            assert n == 1, f"{ordner} steht nicht in {karte}"
+        open(karte, "w", encoding="utf-8", newline="").write(xml)
+        print(f"nach {baum} kopiert, Datum in sitemap.xml gesetzt")
 
 
 if __name__ == "__main__":

@@ -2,9 +2,12 @@
 """Rendert die Textgrafik für den Seitenkopf nach web/bilder/ (einfach und doppelt aufgelöst).
 
 Braucht den Baustein textgrafik.js (Pfad als erstes Argument) und playwright:
-  uv run --with playwright python web/szene.py <Pfad>/textgrafik.js [schlicht]
+  uv run --with playwright --with pillow python web/szene.py <Pfad>/textgrafik.js [schlicht]
+
+Schreibt je Bild PNG und WebP (verlustfrei); die Seite nimmt WebP und fällt auf PNG zurück.
 """
 import os, sys, tempfile
+from PIL import Image
 from playwright.sync_api import sync_playwright
 HIER = os.path.dirname(os.path.abspath(__file__))
 baustein = open(os.path.expanduser(sys.argv[1]), encoding="utf-8").read()
@@ -28,5 +31,6 @@ with sync_playwright() as pw:
         p.goto("file:///" + t.name.replace("\\", "/")); p.wait_for_function('document.title === "fertig"')
         p.locator("#cv").screenshot(path=os.path.join(HIER, "bilder", name + ".png"))
         os.unlink(t.name)
+        Image.open(os.path.join(HIER, "bilder", name + ".png")).convert("RGB").save(os.path.join(HIER, "bilder", name + ".webp"), lossless=True, method=6)
         print(name, os.path.getsize(os.path.join(HIER, "bilder", name + ".png")))
     b.close()
