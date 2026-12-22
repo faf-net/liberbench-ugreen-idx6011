@@ -6,6 +6,35 @@ In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modell
 
 Die neueste zuerst. Jede Version ist gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Übersichtstabelle und Diagramm: [README](../README.de.md#strata-versionen-auf-dieser-karte).
 
+## Nachtrag 22.12.2026: Strata 0.2.37, der Eigenbau läuft jetzt als `0.2.37-xtx3` und schreibt langsamer
+
+Control 0.1.89; ein Engine-Paket für die RX 7900 hat 0.2.37 nicht, das Release läuft hier also weiter mit der Engine 0.1.84 aus 0.2.34. Schwerpunkt der Release-Notes ist Qwen4 (`strata-q4-lite` 0.1.89); für Flash-Next nennen sie keine Änderung. Mein Patch passte unverändert auf den Quelltext von 0.2.37, der Eigenbau bringt damit die Engine 0.1.89. Die Release-Kette hat alles geprüft und um 07:11 Uhr umgestellt. 0.2.36 habe ich nicht gemessen.
+
+| Median | Release 0.2.37 | Vergleich |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 Läufe im Wechsel bei voller Leistung: Prompt 4K / 16K / 32K, Token/s | 846 / 1.998 / 2.389 | **1.548 / 2.451 / 3.220** (`0.2.37-xtx3`) |
+| dieselben Läufe: Schreiben Chat / Agent, Token/s | 74,0 / 80,6 | 74,1 / 76,4 (`0.2.37-xtx3`) |
+| ein Lauf leise: Prompt 4K / 16K / 32K | 850 / 2.005 / 2.399 | 1.537 / 2.453 / 3.215; Release 0.2.35 am 19.12.: 848 / 2.009 / 2.435 |
+| im Format der Release-Notes, unzensierte Fassung, vier Runden bei voller Leistung: Prosa / Dokument 4K, Token/s | 66,9 / 71,6 | Release 0.2.35: 65,8 / 68,2 · `0.2.37-xtx3`: 69,3 / 70,3 |
+| dasselbe mit dem Original | 70,8 / 73,2 | Release 0.2.35: 72,0 / 74,0 · `0.2.37-xtx3`: 71,2 / 72,8 |
+| Aufgabensatz, bestanden von 102 | nicht bewertet | unzensierte Fassung 98, Original 96 (`0.2.37-xtx3`; `0.2.35-xtx3`: 97 / 98) |
+
+Das Release misst so wie mit 0.2.35, der Eigenbau nicht. Nach der Umstellung habe ich deshalb meine beiden Bauten direkt gegeneinander gemessen, je drei Läufe von `strata_bench.py --long` im Wechsel bei voller Leistung:
+
+| Median, Token/s | `0.2.35-xtx3` | `0.2.37-xtx3` |
+|---|---:|---:|
+| unzensierte Fassung, Schreiben Chat / Agent | 75,7 / 89,3 | 72,3 / 78,9 |
+| unzensierte Fassung, Prompt 4K / 16K / 32K | 1.631 / 2.371 / 3.231 | 1.592 / 2.465 / 3.318 |
+| Original, Schreiben Chat / Agent | 78,9 / 82,9 | 72,5 / 81,4 |
+| Original, Prompt 4K / 16K / 32K | 1.703 / 2.532 / 3.170 | 1.539 / 2.456 / 3.101 |
+
+Im Chat schreibt `0.2.37-xtx3` 5 % (unzensierte Fassung) und 8 % (Original) langsamer, in jedem der drei Läufe; der Agentenlauf streut stärker. Beim Einlesen ist die unzensierte Fassung bei 16K und 32K 3 bis 4 % schneller, das Original 2 bis 10 % langsamer. Die Ursache kenne ich noch nicht. Das unveränderte Release ist nicht betroffen, es läuft mit der älteren Engine.
+
+- **Gegen den laufenden Bau `0.2.35-xtx3`, vor der Umstellung:** Einlesen (unzensierte Fassung 16K / 58K / 128K: 2.505 / 3.496 / 3.608 gegen 2.418 / 3.417 / 3.559 Token/s, Median zweier Runden), Tool-Call, Bildeingang und Steuervektor wie bisher, versteckte Zahlen 26 von 26; 250.000 Token in 72,6 bis 74,0 s; Selbstrettung mit der unzensierten Fassung geprüft; 90 Minuten Dauerlast mit 1.421 Anfragen ohne Fehler, 203 von 203 versteckten Zahlen, verfügbarer RAM nie unter 2,6 GiB (`0.2.35-xtx3`: 5,6 GiB).
+- **Übernommen** am 22.12.2026 um 07:11 Uhr von der Release-Kette; die Abnahme danach bestanden beide Fassungen. Der kurze Vergleich der Kette mit dem vorigen Bau zeigte das langsamere Schreiben nicht, es kam erst in `strata_bench.py` heraus.
+- **Kaltstart** (Median): unzensierte Fassung 21,6 s, Original 20,5 s. Für den Strom im leisen Betrieb gilt die Messung vom 18.12.
+- Daten: [`messen/daten/2026-12-22-strata-xtx-0.2.37/`](../messen/daten/2026-12-22-strata-xtx-0.2.37/) (README darin).
+
 ## Nachtrag 19.12.2026: Strata 0.2.35, kein neues Engine-Paket, der Eigenbau läuft jetzt als `0.2.35-xtx3`
 
 Control 0.1.85; ein Engine-Paket für die RX 7900 enthält 0.2.35 nicht, das Release läuft hier mit der Engine 0.1.84 aus 0.2.34. Schwerpunkt laut Release-Notes ist Qwen4 (`strata-q4-lite` 0.1.85), für Flash-Next ändert sich nichts Sichtbares. Mein Patch passte unverändert auf den Quelltext von 0.2.35, der Eigenbau bringt damit die Engine 0.1.85 mit. Seit dieser Version misst die Prüfkette mit der Karte bei voller Leistung; der Betrieb bleibt leise, eine Runde des Vergleichsblocks und ein Lauf von `strata_bench` laufen weiter leise. Die Release-Kette hat alles geprüft und um 19:39 Uhr umgestellt.

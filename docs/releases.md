@@ -6,6 +6,35 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
+## Follow-up 22 Dec 2026: Strata 0.2.37, my own build now runs as `0.2.37-xtx3` and writes more slowly
+
+Control 0.1.89; 0.2.37 has no engine package for the RX 7900, so the release still runs here with engine 0.1.84 from 0.2.34. The focus according to the release notes is Qwen4 (`strata-q4-lite` 0.1.89); for Flash-Next they name no change. My patch applied unchanged to the 0.2.37 source, so my own build brings engine 0.1.89. The release chain checked everything and switched over at 07:11. I did not measure 0.2.36.
+
+| Median | Release 0.2.37 | Comparison |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 alternating runs at full power: prompt 4K / 16K / 32K, tokens/s | 846 / 1,998 / 2,389 | **1,548 / 2,451 / 3,220** (`0.2.37-xtx3`) |
+| the same runs: decode chat / agent, tokens/s | 74.0 / 80.6 | 74.1 / 76.4 (`0.2.37-xtx3`) |
+| one quiet run: prompt 4K / 16K / 32K | 850 / 2,005 / 2,399 | 1,537 / 2,453 / 3,215; release 0.2.35 on 19 Dec: 848 / 2,009 / 2,435 |
+| in the format of the release notes, uncensored version, four rounds at full power: prose / 4K document, tokens/s | 66.9 / 71.6 | Release 0.2.35: 65.8 / 68.2 · `0.2.37-xtx3`: 69.3 / 70.3 |
+| the same with the original | 70.8 / 73.2 | Release 0.2.35: 72.0 / 74.0 · `0.2.37-xtx3`: 71.2 / 72.8 |
+| task set, passed of 102 | not graded | uncensored version 98, original 96 (`0.2.37-xtx3`; `0.2.35-xtx3`: 97 / 98) |
+
+The release measures the same as with 0.2.35, my own build does not. After the switch-over I therefore measured both of my builds directly against each other, three alternating runs of `strata_bench.py --long` each at full power:
+
+| Median, tokens/s | `0.2.35-xtx3` | `0.2.37-xtx3` |
+|---|---:|---:|
+| uncensored version, decode chat / agent | 75.7 / 89.3 | 72.3 / 78.9 |
+| uncensored version, prompt 4K / 16K / 32K | 1,631 / 2,371 / 3,231 | 1,592 / 2,465 / 3,318 |
+| original, decode chat / agent | 78.9 / 82.9 | 72.5 / 81.4 |
+| original, prompt 4K / 16K / 32K | 1,703 / 2,532 / 3,170 | 1,539 / 2,456 / 3,101 |
+
+In chat `0.2.37-xtx3` writes 5 % (uncensored version) and 8 % (original) more slowly, in each of the three runs; the agent run scatters more. The uncensored version reads 16K and 32K 3 to 4 % faster, the original reads 2 to 10 % more slowly. I do not know the cause yet. The unchanged release is not affected, it runs with the older engine.
+
+- **Against the build in use, `0.2.35-xtx3`, before the switch-over:** reading (uncensored version 16K / 58K / 128K: 2,505 / 3,496 / 3,608 against 2,418 / 3,417 / 3,559 tokens/s, median of two rounds), tool call, image input and control vector as before, hidden numbers 26 of 26; 250,000 tokens in 72.6 to 74.0 s; self-rescue checked with the uncensored version; 90 minutes of continuous load with 1,421 requests and no errors, 203 of 203 hidden numbers, available RAM never below 2.6 GiB (`0.2.35-xtx3`: 5.6 GiB).
+- **Adopted** on 22 Dec 2026 at 07:11 by the release chain; both versions passed the acceptance test afterwards. The chain's short comparison with the build before did not show the slower writing; it only came out in `strata_bench.py`.
+- **Cold start** (median): uncensored version 21.6 s, original 20.5 s. For power in quiet operation the measurement of 18 Dec stands.
+- Data: [`messen/daten/2026-12-22-strata-xtx-0.2.37/`](../messen/daten/2026-12-22-strata-xtx-0.2.37/) (README inside).
+
 ## Follow-up 19 Dec 2026: Strata 0.2.35, no new engine package, my own build now runs as `0.2.35-xtx3`
 
 Control 0.1.85; 0.2.35 has no engine package for the RX 7900, so the release runs here with engine 0.1.84 from 0.2.34. The focus according to the release notes is Qwen4 (`strata-q4-lite` 0.1.85); nothing visible changes for Flash-Next. My patch applied unchanged to the 0.2.35 source, so my own build brings engine 0.1.85. From this release on the test chain measures with the card at full power; in use it stays quiet, and one round of the comparison block and one `strata_bench` run still run quiet. The release chain checked everything and switched over at 19:39.
