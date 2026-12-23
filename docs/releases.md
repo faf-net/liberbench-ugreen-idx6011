@@ -6,6 +6,22 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
+## Follow-up 23 Dec 2026: Strata 0.2.39, tested and not put into use, `0.2.35-xtx3` stays
+
+Engine and control 0.1.91, with a new engine package for the RX 7900. The focus according to the release notes is a new model, DeepSeek-V4.1-Flash-1214; for Flash-Next they name no change. My patch applied unchanged. The release chain stopped after its checks and did not switch over, so there are no operating measurements (power, cold start, waiting times) on this version. I did not measure 0.2.38; 0.2.40 keeps the engine of 0.2.39.
+
+| Median | Release 0.2.39 | Comparison |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 alternating runs at full power: prompt 4K / 16K / 32K, tokens/s | 777 / 1,934 / 2,365 | **1,582 / 2,433 / 3,269** (`0.2.39-xtx3`) |
+| the same runs: decode chat / agent, tokens/s | 79.3 / 81.8 | 73.6 / 73.9 (`0.2.39-xtx3`) |
+| in the format of the release notes, uncensored version, four rounds at full power: prose / 4K document, tokens/s | 67.3 / 71.2 | Release 0.2.37: 66.8 / 67.1 · `0.2.39-xtx3`: 66.6 / 70.2 |
+| the same with the original | 72.2 / 76.3 | Release 0.2.37: 71.2 / 69.9 · `0.2.39-xtx3`: 70.5 / 73.3 |
+| task set, passed of 102 | not graded | uncensored version 97, original 95 (`0.2.39-xtx3`) |
+
+- **Why not in use:** with the uncensored version the writing speed of `0.2.39-xtx3` varied between 58 and 72 tokens/s from one load to the next, more than my chain allows. The unchanged 0.2.39 package varied the same way (59 to 71), the 0.2.37 package in the same block did not (66 to 67, uncensored version). I do not know the cause. On top of that my build writes 7 % (chat) and 10 % (agent) more slowly than the release in `strata_bench.py`.
+- **Against the build in use, `0.2.35-xtx3`:** uncensored version reading 16K / 58K / 128K 2,354 / 3,420 / 3,550 against 2,420 / 3,433 / 3,540 tokens/s and 4K 740 against 777; the original writes at 56.7 against 61.0 tokens/s and reads 4K / 16K / 58K at 799 / 2,456 / 3,506 against 862 / 2,604 / 3,505 (chain comparison, two rounds); tool call, image input and control vector as before, every hidden number found; 250,000 tokens in 73.2 to 74.1 s; self-rescue passed; 90 minutes of continuous load with 1,393 requests and no error, 199 of 199 hidden numbers, available RAM never below 2.6 GiB.
+- Data: [`messen/daten/2026-12-23-strata-xtx-0.2.39/`](../messen/daten/2026-12-23-strata-xtx-0.2.39/) (README inside).
+
 ## Follow-up 22 Dec 2026: Strata 0.2.37, my own build writes more slowly, back to `0.2.35-xtx3`
 
 Control 0.1.89; 0.2.37 has no engine package for the RX 7900, so the release still runs here with engine 0.1.84 from 0.2.34. The focus according to the release notes is Qwen4 (`strata-q4-lite` 0.1.89); for Flash-Next they name no change. My patch applied unchanged to the 0.2.37 source, so my own build brings engine 0.1.89. The release chain checked everything and switched over at 07:11. I did not measure 0.2.36.

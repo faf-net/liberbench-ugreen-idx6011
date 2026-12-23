@@ -13,7 +13,7 @@ Ein großes Sprachmodell „Qwen3.8-Flash-Next“ mit 125 Milliarden Parametern,
 Alle Werte sind auf meiner Maschine gemessen, sofern nicht anders vermerkt. Das Repo enthält **keinen
 Strata-Code**, nur Bauweg, Startkonfigurationen, UGOS-Anpassungen, Hilfsskripte und Messprogramme.
 
-**Stand 22.12.2026:** In Betrieb ist [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.35-xtx3`, mein eigener Bau von Strata 0.2.35, der die [Schalter für das Einlesen](docs/schalter.de.md) schon im Code trägt, auf UGOS Pro 1.21 mit Kernel 6.18.15. Die neueste geprüfte Version ist 0.2.37, auf ihr sind die Zahlen dieser Seite gemessen. Mein Bau auf 0.2.37 lief hier einige Stunden und bestand alle Prüfungen, schreibt im Chat aber 5 bis 8 % langsamer als der auf 0.2.35; deshalb bin ich am selben Tag zurückgegangen. Seit 0.2.35 messe ich mit der Karte bei voller Leistung, im Betrieb bleibt sie leise. Was jede Version gebracht hat, steht in [docs/releases.de.md](docs/releases.de.md).
+**Stand 23.12.2026:** In Betrieb ist [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.35-xtx3`, mein eigener Bau von Strata 0.2.35, der die [Schalter für das Einlesen](docs/schalter.de.md) schon im Code trägt, auf UGOS Pro 1.21 mit Kernel 6.18.15. Die Zahlen dieser Seite sind auf 0.2.37 gemessen. Die neueste geprüfte Version ist 0.2.39 (23.12.2026): Sie ging nicht in Betrieb, weil mein Bau darauf langsamer schreibt als das Release und von Ladung zu Ladung ungleichmäßig. Mein Bau auf 0.2.37 lief hier einige Stunden und bestand alle Prüfungen, schreibt im Chat aber 5 bis 8 % langsamer als der auf 0.2.35; deshalb bin ich am selben Tag zurückgegangen. Seit 0.2.35 messe ich mit der Karte bei voller Leistung, im Betrieb bleibt sie leise. Was jede Version gebracht hat, steht in [docs/releases.de.md](docs/releases.de.md).
 
 „Eigenbau“ heißt in diesem Bericht immer strata-xtx, „Release“ das unveränderte Strata. Die Bauten heißen `<Strata-Version>-xtx<Patchstand>`; die Zahl hinter xtx steigt nur, wenn sich mein Patch ändert. In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modells Kurznamen:
 
@@ -329,7 +329,7 @@ Jede neue Strata-Version wird am Tag ihres Erscheinens gemessen; der eigene Bau 
 
 ### Strata-Versionen auf dieser Karte
 
-**Jede Strata-Version seit 0.2.0-beta außer 0.2.36 ist hier getestet, 29 Versionen bis 0.2.37.** Seit dem 03.12.2026 läuft jede neue Version am Tag ihres Erscheinens durch meine Prüfkette, ohne dass ich eingreife, und geht nur bei Grün in Betrieb:
+**Jede Strata-Version seit 0.2.0-beta außer 0.2.36 und 0.2.38 ist hier getestet, 30 Versionen bis 0.2.39.** (0.2.40 ändert nur die App und das Control-Paket, die Engine bleibt die von 0.2.39.) Seit dem 03.12.2026 läuft jede neue Version am Tag ihres Erscheinens durch meine Prüfkette, ohne dass ich eingreife, und geht nur bei Grün in Betrieb:
 
 | Stufe | Was geprüft wird |
 |---|---|
@@ -342,11 +342,11 @@ Jede neue Strata-Version wird am Tag ihres Erscheinens gemessen; der eigene Bau 
 | Vergleichsblock | vorige und neue Release-Version und der Eigenbau, je fünfmal frisch geladen, im Format der Release-Notes |
 | Umstellung | nur wenn alles grün ist, danach Abnahme und volle Nachmessung |
 
-Das Diagramm zeigt das Tempo jeder Version, gemessen mit identischer Laufkonfiguration, nur Engine und Control getauscht. Die Rauten zeigen den Eigenbau, der seit dem 18.11.2026 im Betrieb läuft, im Wechsel mit dem Release gemessen; die hohle rote Raute bei 0.2.19 zeigt, wo das Einlesen ohne `0.2.19-xtx3` gelandet wäre. 0.2.26 und 0.2.27 haben keinen eigenen Tempolauf, weil sie für dieses Modell die Engine von 0.2.25 behalten. Zwei Vorbehalte: Das Diagramm zeigt Tempo, nicht Qualität (dazu [Wie genau sind die Zahlen?](#wie-genau-sind-die-zahlen)), und zwischen zwei Tagen schwanken die Werte stärker als zwischen zwei Versionen.
+Das Diagramm zeigt das Tempo jeder Version bis 0.2.37, gemessen mit identischer Laufkonfiguration, nur Engine und Control getauscht. Die Rauten zeigen den Eigenbau, der seit dem 18.11.2026 im Betrieb läuft, im Wechsel mit dem Release gemessen; die hohle rote Raute bei 0.2.19 zeigt, wo das Einlesen ohne `0.2.19-xtx3` gelandet wäre. 0.2.26 und 0.2.27 haben keinen eigenen Tempolauf, weil sie für dieses Modell die Engine von 0.2.25 behalten. Zwei Vorbehalte: Das Diagramm zeigt Tempo, nicht Qualität (dazu [Wie genau sind die Zahlen?](#wie-genau-sind-die-zahlen)), und zwischen zwei Tagen schwanken die Werte stärker als zwischen zwei Versionen.
 
 ![Strata-Versionen auf derselben Karte](bilder/versionen-de.png)
 
-Die beiden jüngsten Versionen; alle früheren mit Tabellen und Rohdaten in [docs/releases.de.md](docs/releases.de.md):
+Die vier jüngsten Versionen; alle früheren mit Tabellen und Rohdaten in [docs/releases.de.md](docs/releases.de.md):
 
 | Version | Datum | Ergebnis auf dieser Karte | An Strata gemeldet |
 |---|---|---|---|
@@ -356,10 +356,12 @@ Die beiden jüngsten Versionen; alle früheren mit Tabellen und Rohdaten in [doc
 | Eigenbau strata-xtx `0.2.35-xtx3` | 19.12. | **in Betrieb, aktuell** (seit 19.12., 19:39; dazwischen am 22.12. von 07:11 bis 14:47 `0.2.37-xtx3`); aus dem Quelltext von 0.2.35 gebaut (Engine 0.1.85); liest bei voller Leistung **1.695 / 2.534 / 3.212** Token/s bei 4K / 16K / 32K (Release 0.2.35 in denselben Läufen: 846 / 1.999 / 2.425), schreibt im Chat mit 81,6 statt 74,4 Token/s; der Prompt des Aufgabensatzes mit 247.954 Token in 73 bis 74 s; Aufgabensatz 98 (Original) und 97 (unzensierte Fassung); 90 Minuten Dauerlast ohne Fehler; Selbstrettung mit der unzensierten Fassung geprüft ([docs/releases.de.md](docs/releases.de.md)) | – |
 | 0.2.37 | 22.12. | als Release geprüft (Engine 0.1.84 aus dem Paket von 0.2.34, Control 0.1.89); Einlesen 850 / 2.005 / 2.399 Token/s bei 4K / 16K / 32K (Release 0.2.35: 848 / 2.009 / 2.435); im Format der Release-Notes bei voller Leistung Prosa 66,9 gegen 65,8, Dokument 71,6 gegen 68,2 Token/s für 0.2.35 (unzensierte Fassung); kein neues Engine-Paket für die Karte, Schwerpunkt laut Release-Notes ist Qwen4 | – |
 | Eigenbau strata-xtx **`0.2.37-xtx3`** | 22.12. | in Betrieb am 22.12. von 07:11 bis 14:47, wegen des langsameren Schreibens dann zurück auf `0.2.35-xtx3`; aus dem Quelltext von 0.2.37 gebaut (Engine 0.1.89); liest bei voller Leistung **1.548 / 2.451 / 3.220** Token/s bei 4K / 16K / 32K (Release 0.2.37 in denselben Läufen: 846 / 1.998 / 2.389), schreibt im Chat mit 74,1 Token/s wie das Release (74,0) und langsamer als mein voriger Bau; der Prompt des Aufgabensatzes mit 247.954 Token in 73 bis 74 s; Aufgabensatz 96 (Original) und 98 (unzensierte Fassung); 90 Minuten Dauerlast ohne Fehler; Selbstrettung mit der unzensierten Fassung geprüft ([docs/releases.de.md](docs/releases.de.md)) | – |
+| 0.2.39 | 23.12. | als Release geprüft (Engine 0.1.91, Control 0.1.91), wieder ein neues Engine-Paket für diese Karte; liest bei voller Leistung 777 / 1.934 / 2.365 Token/s bei 4K / 16K / 32K, schreibt im Chat mit 79,3 Token/s; im Format der Release-Notes Prosa 67,3 gegen 66,8, Dokument 71,2 gegen 67,1 Token/s für 0.2.37 (unzensierte Fassung); Schwerpunkt laut Release-Notes ist DeepSeek-V4.1-Flash-1214 | – |
+| Eigenbau strata-xtx **`0.2.39-xtx3`** | 23.12. | geprüft, **nicht in Betrieb genommen**: Das Schreibtempo der unzensierten Fassung schwankt zu stark von Ladung zu Ladung; liest bei voller Leistung **1.582 / 2.433 / 3.269** Token/s bei 4K / 16K / 32K, schreibt im Chat mit 73,6 Token/s (Release 0.2.39 in denselben Läufen: 79,3); Aufgabensatz 95 (Original) und 97 (unzensierte Fassung); 90 Minuten Dauerlast ohne Fehler ([docs/releases.de.md](docs/releases.de.md)) | – |
 
 ### strata-xtx gegen das Standard-Release
 
-Hier läuft nicht das Strata-Release, sondern mein Eigenbau [strata-xtx](https://github.com/faf-net/strata-xtx): dasselbe Strata mit einem kleinen Patch, der auf dieser Karte von selbst einschaltet, was das Einlesen beschleunigt. Was das gegenüber dem unveränderten Release bringt, beide auf der neuesten geprüften Version, Strata 0.2.37, und am 22.12.2026 auf derselben Maschine gemessen, die Karte bei voller Leistung:
+Hier läuft nicht das Strata-Release, sondern mein Eigenbau [strata-xtx](https://github.com/faf-net/strata-xtx): dasselbe Strata mit einem kleinen Patch, der auf dieser Karte von selbst einschaltet, was das Einlesen beschleunigt. Was das gegenüber dem unveränderten Release bringt, beide auf Strata 0.2.37 und am 22.12.2026 auf derselben Maschine gemessen, die Karte bei voller Leistung:
 
 <!-- zahlen:vergleich -->
 | | Release 0.2.37 | **strata-xtx** `0.2.37-xtx3` |
@@ -621,7 +623,7 @@ Das Image ist rund 21 GB groß, davon etwa 11 GB ROCm aus AMDs TheRock-Wheels (7
 ```
   messen/daten/                 Rohdaten: Tiefenmessung, strata_bench.py und needle_bench.py
   messen/daten/qualitaet/       die drei Läufe (gzip) und die Vergleichsergebnisse
-  P26-12-22-strata-xtx-0.2.37/
+  messen/daten/<datum>-<thema>/  ein Ordner je Messung oder Version, meist mit README darin; neuester: 2026-12-23-strata-xtx-0.2.39/
   messen/daten/tiefe-<datum>-<version>.jsonl  Tempo über die Kontexttiefe, je Version eine Datei
   messen/daten/README.md        alle Datenordner und Tiefendateien mit je einem Satz
   messen/schalter.py            die 28 Schalter in eine Laufkonfiguration eintragen, herausnehmen, prüfen (Stand 18.11., für das unveränderte Release)

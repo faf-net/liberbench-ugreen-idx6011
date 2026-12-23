@@ -6,6 +6,22 @@ In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modell
 
 Die neueste zuerst. Jede Version ist gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Übersichtstabelle und Diagramm: [README](../README.de.md#strata-versionen-auf-dieser-karte).
 
+## Nachtrag 23.12.2026: Strata 0.2.39, geprüft und nicht übernommen, es bleibt bei `0.2.35-xtx3`
+
+Engine und Control 0.1.91, mit einem neuen Engine-Paket für die RX 7900. Schwerpunkt der Release-Notes ist ein neues Modell, DeepSeek-V4.1-Flash-1214; für Flash-Next nennen sie keine Änderung. Mein Patch passte unverändert. Die Release-Kette hat nach den Prüfungen angehalten und nicht umgestellt, deshalb gibt es auf dieser Version keine Messungen im Betrieb (Strom, Kaltstart, Wartezeiten). 0.2.38 habe ich nicht gemessen; 0.2.40 behält die Engine von 0.2.39.
+
+| Median | Release 0.2.39 | Vergleich |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 Läufe im Wechsel bei voller Leistung: Prompt 4K / 16K / 32K, Token/s | 777 / 1.934 / 2.365 | **1.582 / 2.433 / 3.269** (`0.2.39-xtx3`) |
+| dieselben Läufe: Schreiben Chat / Agent, Token/s | 79,3 / 81,8 | 73,6 / 73,9 (`0.2.39-xtx3`) |
+| im Format der Release-Notes, unzensierte Fassung, vier Runden bei voller Leistung: Prosa / Dokument 4K, Token/s | 67,3 / 71,2 | Release 0.2.37: 66,8 / 67,1 · `0.2.39-xtx3`: 66,6 / 70,2 |
+| dasselbe mit dem Original | 72,2 / 76,3 | Release 0.2.37: 71,2 / 69,9 · `0.2.39-xtx3`: 70,5 / 73,3 |
+| Aufgabensatz, bestanden von 102 | nicht bewertet | unzensierte Fassung 97, Original 95 (`0.2.39-xtx3`) |
+
+- **Warum nicht in Betrieb:** Mit der unzensierten Fassung schwankte das Schreibtempo von `0.2.39-xtx3` von Ladung zu Ladung zwischen 58 und 72 Token/s, mehr als meine Kette zulässt. Das unveränderte Paket 0.2.39 schwankte genauso (59 bis 71), das Paket 0.2.37 im selben Block nicht (66 bis 67, unzensierte Fassung). Die Ursache kenne ich nicht. Dazu schreibt mein Bau in `strata_bench.py` 7 % (Chat) und 10 % (Agent) langsamer als das Release.
+- **Gegen den laufenden Bau `0.2.35-xtx3`:** Einlesen der unzensierten Fassung bei 16K / 58K / 128K 2.354 / 3.420 / 3.550 gegen 2.420 / 3.433 / 3.540 Token/s und bei 4K 740 gegen 777; das Original schreibt mit 56,7 gegen 61,0 Token/s und liest 4K / 16K / 58K mit 799 / 2.456 / 3.506 gegen 862 / 2.604 / 3.505 (Vergleich der Kette, zwei Runden); Tool-Call, Bildeingang und Steuervektor wie bisher, jede versteckte Zahl gefunden; 250.000 Token in 73,2 bis 74,1 s; Selbstrettung bestanden; 90 Minuten Dauerlast mit 1.393 Anfragen ohne Fehler, 199 von 199 versteckten Zahlen, verfügbarer RAM nie unter 2,6 GiB.
+- Daten: [`messen/daten/2026-12-23-strata-xtx-0.2.39/`](../messen/daten/2026-12-23-strata-xtx-0.2.39/) (README darin).
+
 ## Nachtrag 22.12.2026: Strata 0.2.37, der Eigenbau schreibt langsamer, zurück auf `0.2.35-xtx3`
 
 Control 0.1.89; ein Engine-Paket für die RX 7900 hat 0.2.37 nicht, das Release läuft hier also weiter mit der Engine 0.1.84 aus 0.2.34. Schwerpunkt der Release-Notes ist Qwen4 (`strata-q4-lite` 0.1.89); für Flash-Next nennen sie keine Änderung. Mein Patch passte unverändert auf den Quelltext von 0.2.37, der Eigenbau bringt damit die Engine 0.1.89. Die Release-Kette hat alles geprüft und um 07:11 Uhr umgestellt. 0.2.36 habe ich nicht gemessen.

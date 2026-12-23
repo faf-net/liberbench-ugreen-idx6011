@@ -1,0 +1,93 @@
+{
+ "version": "0.2.39",
+ "alt": "0.2.37",
+ "gruen": false,
+ "gruende": [
+  "xtx-liber: 2 langsame Ladung(en) [57.8, 69.7, 71.8, 62.1]"
+ ],
+ "nachmessung": "voll",
+ "nachmessung_gruende": [
+  "Stufe 4 liber 4K: Ableger 740.2 gegen Betrieb 777.3 (-4.8 %)",
+  "Stufe 4 faber schreiben: Ableger 56.7 gegen Betrieb 61.0 (-7.0 %)",
+  "Stufe 4 faber 4K: Ableger 798.9 gegen Betrieb 861.5 (-7.3 %)",
+  "Stufe 4 faber 16K: Ableger 2455.7 gegen Betrieb 2604.2 (-5.7 %)",
+  "xtx-liber max: 1 Ausreißer",
+  "xtx-liber max: 2 langsame Ladung(en)",
+  "neu-liber max: 2 langsame Ladung(en)",
+  "alt-faber max: 1 langsame Ladung(en)"
+ ],
+ "stufe4": "<pfad>",
+ "stufe4_abstaende": [
+  {
+   "modell": "liber",
+   "messung": "schreiben",
+   "betrieb": 63.9,
+   "ableger": 62.9,
+   "abstand": -0.0149
+  },
+  {
+   "modell": "liber",
+   "messung": "4K",
+   "betrieb": 777.3,
+   "ableger": 740.2,
+   "abstand": -0.0477
+  },
+  {
+   "modell": "liber",
+   "messung": "16K",
+   "betrieb": 2419.6,
+   "ableger": 2354.2,
+   "abstand": -0.027
+  },
+  {
+   "modell": "liber",
+   "messung": "58K",
+   "betrieb": 3433.4,
+   "ableger": 3419.8,
+   "abstand": -0.0039
+  },
+  {
+   "modell": "liber",
+   "messung": "128K",
+   "betrieb": 3540.4,
+   "ableger": 3549.6,
+   "abstand": 0.0026
+  },
+  {
+   "modell": "faber",
+   "messung": "schreiben",
+   "betrieb": 61.0,
+   "ableger": 56.7,
+   "abstand": -0.0697
+  },
+  {
+   "modell": "faber",
+   "messung": "4K",
+   "betrieb": 861.5,
+   "ableger": 798.9,
+   "abstand": -0.0727
+  },
+  {
+   "modell": "faber",
+   "messung": "16K",
+   "betrieb": 2604.2,
+   "ableger": 2455.7,
+   "abstand": -0.057
+  },
+  {
+   "modell": "faber",
+   "messung": "58K",
+   "betrieb": 3505.1,
+   "ableger": 3506.1,
+   "abstand": 0.0003
+  }
+ ],
+ "grenzen": {
+  "langsam": 0.9,
+  "paket": {
+   "prosa": 0.97,
+   "dokument": 0.95
+  },
+  "nachmessung": 0.03
+ }
+}

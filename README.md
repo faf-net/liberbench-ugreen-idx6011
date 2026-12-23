@@ -13,7 +13,7 @@ A large language model, “Qwen3.8-Flash-Next” with 125 billion parameters, wh
 Everything here was measured on my machine unless marked otherwise. This repository contains **no Strata code**,
 only the build recipe, launch configs, UGOS fixes, helper scripts and benchmark tools.
 
-**As of 22 Dec 2026:** In use is [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.35-xtx3`, a build of my own of Strata 0.2.35 that carries the [switches for prompt reading](docs/schalter.md) in its code, on UGOS Pro 1.21 with kernel 6.18.15. The newest version I tested is 0.2.37; the numbers on this page were measured on it. My build on 0.2.37 ran here for a few hours and passed every test, but it writes 5 to 8 % more slowly in chat than the one on 0.2.35, so I went back the same day. Since 0.2.35 I measure with the card at full power; in use it stays quiet. What each release brought is in [docs/releases.md](docs/releases.md).
+**As of 23 Dec 2026:** In use is [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.35-xtx3`, a build of my own of Strata 0.2.35 that carries the [switches for prompt reading](docs/schalter.md) in its code, on UGOS Pro 1.21 with kernel 6.18.15. The numbers on this page were measured on 0.2.37. The newest version I tested is 0.2.39 (23 Dec 2026): it did not go into use, because my build on it writes more slowly than the release and not evenly from load to load. My build on 0.2.37 ran here for a few hours and passed every test, but it writes 5 to 8 % more slowly in chat than the one on 0.2.35, so I went back the same day. Since 0.2.35 I measure with the card at full power; in use it stays quiet. What each release brought is in [docs/releases.md](docs/releases.md).
 
 In this report "own build" always means strata-xtx and "release" the unchanged Strata. The builds are named `<Strata version>-xtx<patch level>`; the number after xtx only goes up when my patch changes. In configs, scripts and file names the three versions of the model go by short names:
 
@@ -329,7 +329,7 @@ Every new Strata release is measured on the day it comes out; the own build stra
 
 ### Strata releases on this card
 
-**Every Strata release since 0.2.0-beta except 0.2.36 is tested here, 29 releases up to 0.2.37.** Since 3 Dec 2026 every new release goes through my test chain on the day it comes out, without me stepping in, and goes into use only if everything is green:
+**Every Strata release since 0.2.0-beta except 0.2.36 and 0.2.38 is tested here, 30 releases up to 0.2.39.** (0.2.40 only changes the app and the control package; the engine stays that of 0.2.39.) Since 3 Dec 2026 every new release goes through my test chain on the day it comes out, without me stepping in, and goes into use only if everything is green:
 
 | Stage | What is checked |
 |---|---|
@@ -342,11 +342,11 @@ Every new Strata release is measured on the day it comes out; the own build stra
 | Comparison block | previous and new release and my build, each loaded fresh five times, in the format of the release notes |
 | Switch-over | only if everything is green, then an acceptance test and a full re-measurement |
 
-The chart shows the speed of every release, measured with the identical run config and only engine and control swapped. The diamonds show my own build, which has been in use since 18 Nov 2026, measured alternating with the release; the open red diamond at 0.2.19 shows where reading would have landed without `0.2.19-xtx3`. 0.2.26 and 0.2.27 have no speed run of their own because they keep the engine of 0.2.25 for this model. Two caveats: the chart shows speed, not quality (for that see [How exact are the numbers?](#how-exact-are-the-numbers)), and values move more between two days than between two releases.
+The chart shows the speed of every release up to 0.2.37, measured with the identical run config and only engine and control swapped. The diamonds show my own build, which has been in use since 18 Nov 2026, measured alternating with the release; the open red diamond at 0.2.19 shows where reading would have landed without `0.2.19-xtx3`. 0.2.26 and 0.2.27 have no speed run of their own because they keep the engine of 0.2.25 for this model. Two caveats: the chart shows speed, not quality (for that see [How exact are the numbers?](#how-exact-are-the-numbers)), and values move more between two days than between two releases.
 
 ![Strata releases on the same card](bilder/versionen-en.png)
 
-The two latest releases; all earlier ones with tables and raw data in [docs/releases.md](docs/releases.md):
+The four latest releases; all earlier ones with tables and raw data in [docs/releases.md](docs/releases.md):
 
 | Release | Date | Result on this card | Reported to Strata |
 |---|---|---|---|
@@ -356,10 +356,12 @@ The two latest releases; all earlier ones with tables and raw data in [docs/rele
 | own build strata-xtx `0.2.35-xtx3` | 19 Dec | **in production, current** (since 19 Dec, 19:39; `0.2.37-xtx3` in between on 22 Dec from 07:11 to 14:47); built from the 0.2.35 source (engine 0.1.85); at full power reads **1,695 / 2,534 / 3,212** tokens/s at 4K / 16K / 32K (release 0.2.35 in the same runs: 846 / 1,999 / 2,425), decodes at 81.6 instead of 74.4 tokens/s in chat; the task set's 247,954-token prompt in 73 to 74 s; task set 98 (original) and 97 (uncensored version); 90 minutes of continuous load without an error; self-rescue checked with the uncensored version ([docs/releases.md](docs/releases.md)) | – |
 | 0.2.37 | 22 Dec | tested as a release (engine 0.1.84 from the 0.2.34 package, control 0.1.89); reading 850 / 2,005 / 2,399 tokens/s at 4K / 16K / 32K (release 0.2.35: 848 / 2,009 / 2,435); in the format of the release notes at full power prose 66.9 against 65.8, document 71.6 against 68.2 tokens/s for 0.2.35 (uncensored version); no new engine package for the card, the focus according to the release notes is Qwen4 | – |
 | own build strata-xtx **`0.2.37-xtx3`** | 22 Dec | in production on 22 Dec from 07:11 to 14:47, then back to `0.2.35-xtx3` because of the slower writing; built from the 0.2.37 source (engine 0.1.89); at full power reads **1,548 / 2,451 / 3,220** tokens/s at 4K / 16K / 32K (release 0.2.37 in the same runs: 846 / 1,998 / 2,389), decodes at 74.1 tokens/s in chat like the release (74.0) and more slowly than my previous build; the task set's 247,954-token prompt in 73 to 74 s; task set 96 (original) and 98 (uncensored version); 90 minutes of continuous load without an error; self-rescue checked with the uncensored version ([docs/releases.md](docs/releases.md)) | – |
+| 0.2.39 | 23 Dec | tested as a release (engine 0.1.91, control 0.1.91), again a new engine package for this card; at full power reads 777 / 1,934 / 2,365 tokens/s at 4K / 16K / 32K, decodes at 79.3 tokens/s in chat; in the format of the release notes prose 67.3 against 66.8, document 71.2 against 67.1 tokens/s for 0.2.37 (uncensored version); the focus according to the release notes is DeepSeek-V4.1-Flash-1214 | – |
+| own build strata-xtx **`0.2.39-xtx3`** | 23 Dec | tested, **not put into use**: writing speed too uneven from load to load with the uncensored version; at full power reads **1,582 / 2,433 / 3,269** tokens/s at 4K / 16K / 32K, decodes at 73.6 tokens/s in chat (release 0.2.39 in the same runs: 79.3); task set 95 (original) and 97 (uncensored version); 90 minutes of continuous load without an error ([docs/releases.md](docs/releases.md)) | – |
 
 ### strata-xtx against the standard release
 
-What runs here is not the Strata release but my own build [strata-xtx](https://github.com/faf-net/strata-xtx): the same Strata with a small patch that, on this card, turns on by itself what speeds up prompt reading. What that brings over the unchanged release, both on the newest version I tested, Strata 0.2.37, and measured on the same machine on 22 Dec 2026, the card at full power:
+What runs here is not the Strata release but my own build [strata-xtx](https://github.com/faf-net/strata-xtx): the same Strata with a small patch that, on this card, turns on by itself what speeds up prompt reading. What that brings over the unchanged release, both on Strata 0.2.37 and measured on the same machine on 22 Dec 2026, the card at full power:
 
 <!-- zahlen:vergleich -->
 | | Release 0.2.37 | **strata-xtx** `0.2.37-xtx3` |
@@ -620,7 +622,7 @@ Compiling took 83 s; downloading takes longer.
 ```
   messen/daten/                 raw data: depth sweep, strata_bench.py and needle_bench.py results
   messen/daten/qualitaet/       the three runs (gzip) and the comparison results
-  messen/daten/<date>-<topic>/  one folder per measurement or release, most with a README inside; newest: 2026-12-22-strata-xtx-0.2.37/
+  messen/daten/<date>-<topic>/  one folder per measurement or release, most with a README inside; newest: 2026-12-23-strata-xtx-0.2.39/
   messen/daten/tiefe-<date>-<version>.jsonl  speed vs context depth, one file per release
   messen/daten/README.md        every data folder and depth file with one sentence each
   messen/schalter.py            write the 28 switches into a run config, remove them, check (state of 18 Nov, for the unchanged release)
