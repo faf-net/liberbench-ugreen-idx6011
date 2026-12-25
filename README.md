@@ -491,6 +491,8 @@ the iDX survives a dropout; the card is then gone until the next reboot.
 
 **Still present in UGOS 1.21 (tested 2 Nov 2026)**, the kernel is still 6.18.15; the re-test up to the kernel panic is described in [docs/geschichte.md](docs/geschichte.md#dock-dropout-on-ugos-121-the-re-test-of-2-nov-2026).
 
+**Still present in UGOS 1.22.1 (tested 9 Dec 2026)**, although UGREEN says it has backported both commits. On 14 Dec 2026 UGREEN handed the case to its kernel team, with no target version and no date. Test and ticket history: [docs/geschichte.md](docs/geschichte.md#dock-dropout-on-ugos-1221-the-test-of-9-dec-2026-and-ugreens-reply).
+
 ## Appendix: technology
 
 Rebuilding, running, building, and the files in this repository.
