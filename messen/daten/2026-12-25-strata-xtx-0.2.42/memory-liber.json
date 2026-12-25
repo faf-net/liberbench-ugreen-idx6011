@@ -1,0 +1,19 @@
+{
+ "measured": "2026-12-25 04:43, liber (strata-xtx on Strata 0.2.42, no switch in the run configuration) loaded and idle, 180 s after one request; NAS services running, agent stopped",
+ "ram_total_gib": 62.34,
+ "ram_available_gib": 7.6,
+ "strata_rss_gib": 44.11,
+ "strata_rss_anon_gib": 42.43,
+ "strata_rss_shmem_gib": 1.53,
+ "strata_rss_file_gib": 0.14,
+ "vram_total_gib": 23.98,
+ "vram_used_gib": 23.02,
+ "expert_cache_gib": 16.45,
+ "mtp_gib": 0.82,
+ "sources": [
+  "/proc/<pid>/status of the largest process in the engine container (VmRSS, RssAnon, RssShmem, RssFile)",
+  "/proc/meminfo (MemTotal, MemAvailable)",
+  "/sys/class/drm/card*/device/mem_info_vram_used and _total",
+  "engine log of the same run: 'expert cache ... 16.45 GiB of VRAM', 'draft layer loaded, 835 MiB', 'draft head ... (None MiB)'"
+ ]
+}

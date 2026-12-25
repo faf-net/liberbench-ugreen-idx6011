@@ -6,6 +6,44 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
+## Follow-up 25 Dec 2026: Strata 0.2.42, my own build writes more slowly, back to `0.2.35-xtx3`; cause found
+
+Engine and control 0.1.94, with a new engine package for the RX 7900. The focus according to the release notes is NemoChonk-Nano-95B; for Flash-Next they name no change. My patch applied unchanged. The release chain checked everything and switched over at 03:22; at 11:58 I went back to `0.2.35-xtx3`. I did not measure 0.2.41; 0.2.40 keeps the engine of 0.2.39.
+
+| Median | Release 0.2.42 | Comparison |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 alternating runs at full power: prompt 4K / 16K / 32K, tokens/s | 772 / 1,928 / 2,371 | **1,567 / 2,428 / 3,248** (`0.2.42-xtx3`) |
+| the same runs: decode chat / agent, tokens/s | 74.8 / 77.7 | 73.1 / 76.1 (`0.2.42-xtx3`) |
+| in the format of the release notes, uncensored version, four rounds at full power: prose / 4K document, tokens/s | 69.8 / 73.4 | Release 0.2.39: 70.7 / 72.5 · `0.2.42-xtx3`: 70.6 / 72.2 |
+| the same with the original | 70.7 / 74.7 | Release 0.2.39: 72.8 / 75.8 · `0.2.42-xtx3`: 71.0 / 75.8 |
+| task set, passed of 102 | not graded | uncensored version 95, original 98 (`0.2.42-xtx3`) |
+
+Both of my builds directly against each other, three alternating runs of `strata_bench.py --long` each at full power:
+
+| Median, tokens/s | `0.2.35-xtx3` | `0.2.42-xtx3` |
+|---|---:|---:|
+| uncensored version, decode chat / agent | 77.3 / 84.2 | 70.1 / 78.6 |
+| uncensored version, prompt 4K / 16K / 32K | 1,618 / 2,363 / 3,239 | 1,580 / 2,448 / 3,313 |
+| original, decode chat / agent | 81.4 / 85.0 | 71.9 / 75.0 |
+| original, prompt 4K / 16K / 32K | 1,673 / 2,522 / 3,152 | 1,546 / 2,433 / 3,252 |
+
+The table gives the median over all chat answers. Compared question by question (three questions, median per question, geometric mean of the ratios), `0.2.42-xtx3` writes 5.6 % (uncensored version) and 10.8 % (original) more slowly in chat.
+
+**The cause: less of the model is pinned in RAM.** Most of the model's experts sit in RAM, about 40 GiB, and the card fetches them from there. Up to 0.2.35 the engine pinned all of it for the card. Since 0.2.37 it pins at most 85 % of the kernel limit `ttm.pages_limit` under Linux, less the conversation memory that is already pinned; here that leaves 22 to 25 GiB. The limit is a protection against stalls and heavy swapping on machines where pinning too much causes them. `STRATA_ARENA_PIN_GIB=0`, a switch documented by Strata, turns it off and pins everything again. Measured at full power, 15 answers of 100 tokens per fresh load, mean over the loads:
+
+| Decode, tokens/s (loads) | `0.2.35-xtx3` | `0.2.42-xtx3` | `0.2.42-xtx3`, everything pinned with the switch |
+|---|---:|---:|---:|
+| uncensored version | 75.5 (5) | 73.8 (3) | **80.2** (2) |
+| original | 78.8 (5) | 71.8 (3) | 77.3 (2) |
+
+The counter-test, lifting the kernel limit the engine reads instead of setting the switch, gives the same: 80.3 (uncensored version) and 78.3 (original) tokens/s in three loads each. The unchanged release packages, original, 2 loads each: 0.2.42 writes at 72.5 tokens/s, with the switch at 78.2; 0.2.35 (engine 0.1.84) at 71.5. The limit came with the source of 0.2.37, so it also fits the slower writing of my build on 0.2.37, which I did not measure again. The unchanged 0.2.37 release was not affected, because it runs on this card with engine 0.1.84. The unevenness on 0.2.39 and the gap to the release there are not explained by it.
+
+- **Not in use yet:** with the switch 0.2.42 is only measured for writing speed in this short test, not in `strata_bench.py`. Long prompts, continuous load and available RAM with everything pinned are still to be checked, so `0.2.35-xtx3` stays for now.
+- **More RAM:** with the uncensored version 0.2.42 leaves less memory free: 7.9 against 8.5 GiB after loading and at least 4.6 against 6.3 GiB during long prompts (`0.2.35-xtx3`), two rounds each.
+- **Against the build in use, `0.2.35-xtx3`, before the switch-over:** uncensored version reading 16K / 58K / 128K 2,460 / 3,466 / 3,581 against 2,380 / 3,352 / 3,542 tokens/s (chain comparison, two rounds); tool call, image input and control vector as before, every hidden number found; 250,000 tokens in 72.9 to 73.4 s; self-rescue passed; 90 minutes of continuous load with 1,316 requests and no error, 188 of 188 hidden numbers, available RAM never below 5.8 GiB.
+- **Cold start** (median): 20.5 s with both versions.
+- Data: [`messen/daten/2026-12-25-strata-xtx-0.2.42/`](../messen/daten/2026-12-25-strata-xtx-0.2.42/) (README inside).
+
 ## Follow-up 23 Dec 2026: Strata 0.2.39, tested and not put into use, `0.2.35-xtx3` stays
 
 Engine and control 0.1.91, with a new engine package for the RX 7900. The focus according to the release notes is a new model, DeepSeek-V4.1-Flash-1214; for Flash-Next they name no change. My patch applied unchanged. The release chain stopped after its checks and did not switch over, so there are no operating measurements (power, cold start, waiting times) on this version. I did not measure 0.2.38; 0.2.40 keeps the engine of 0.2.39.
@@ -44,7 +82,7 @@ The release measures the same as with 0.2.35, my own build does not. After the s
 | original, decode chat / agent | 78.9 / 82.9 | 72.5 / 81.4 |
 | original, prompt 4K / 16K / 32K | 1,703 / 2,532 / 3,170 | 1,539 / 2,456 / 3,101 |
 
-In chat `0.2.37-xtx3` writes 5 % (uncensored version) and 8 % (original) more slowly, in each of the three runs; the agent run scatters more. The uncensored version reads 16K and 32K 3 to 4 % faster, the original reads 2 to 10 % more slowly. I do not know the cause yet. The unchanged release is not affected, it runs with the older engine.
+In chat `0.2.37-xtx3` writes 5 % (uncensored version) and 8 % (original) more slowly, in each of the three runs; the agent run scatters more. The uncensored version reads 16K and 32K 3 to 4 % faster, the original reads 2 to 10 % more slowly. I did not know the cause then; it turned up on 0.2.42, see the follow-up of 25 Dec 2026. The unchanged release is not affected, it runs with the older engine.
 
 - **Against the build in use, `0.2.35-xtx3`, before the switch-over:** reading (uncensored version 16K / 58K / 128K: 2,505 / 3,496 / 3,608 against 2,418 / 3,417 / 3,559 tokens/s, median of two rounds), tool call, image input and control vector as before, hidden numbers 26 of 26; 250,000 tokens in 72.6 to 74.0 s; self-rescue checked with the uncensored version; 90 minutes of continuous load with 1,421 requests and no errors, 203 of 203 hidden numbers, available RAM never below 2.6 GiB (`0.2.35-xtx3`: 5.6 GiB).
 - **Adopted** on 22 Dec 2026 at 07:11 by the release chain, both versions passed the acceptance test; **taken back** the same day at 14:47 because of the slower writing. `0.2.35-xtx3` runs again, both versions checked afterwards. The chain's short comparison with the build before did not show the slower writing; it only came out in `strata_bench.py`.
