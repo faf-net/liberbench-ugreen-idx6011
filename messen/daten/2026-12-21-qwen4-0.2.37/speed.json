@@ -1,0 +1,1435 @@
+{
+ "date": "2026-12-21",
+ "context_tokens": 262144,
+ "card": "RX 7900 XTX, 24 GB, eGPU dock, full power",
+ "temperature": 0,
+ "thinking": false,
+ "new_tokens_when_writing": 256,
+ "models": {
+  "qwen4-q4ks-uncensored": {
+   "name": "Qwen4-35B-A3B Q4_K_S, uncensored version",
+   "engine": "Strata 0.2.37 (engine strata-q4-lite 0.1.89), KV int8, MTP draft head, image input on the CPU, K/V of the first 32768 tokens on the card",
+   "median_tps": {
+    "write_64": 131.6,
+    "write_4096": 126.7,
+    "write_16384": 124.7,
+    "read_32768": 3234.5,
+    "read_131072": 3083.6
+   },
+   "needle_242k_s": 80.4,
+   "needle_found": true,
+   "tasks_passed_of_20": 18,
+   "runs": [
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 107,
+     "tps": 135.6,
+     "watts": 275.6,
+     "clock_max_mhz": 3139
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 108,
+     "tps": 129.9,
+     "watts": 273.6,
+     "clock_max_mhz": 3129
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 107,
+     "tps": 134.1,
+     "watts": 281.8,
+     "clock_max_mhz": 3128
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 106,
+     "tps": 126.2,
+     "watts": 277.8,
+     "clock_max_mhz": 3127
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 109,
+     "tps": 128.8,
+     "watts": 234.0,
+     "clock_max_mhz": 3133
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 110,
+     "tps": 130.6,
+     "watts": 275.6,
+     "clock_max_mhz": 3133
+    },
+    {
+     "load": 4,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 108,
+     "tps": 136.7,
+     "watts": 276.2,
+     "clock_max_mhz": 3135
+    },
+    {
+     "load": 4,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 110,
+     "tps": 136.2,
+     "watts": 278.2,
+     "clock_max_mhz": 3123
+    },
+    {
+     "load": 5,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 111,
+     "tps": 123.3,
+     "watts": 279.2,
+     "clock_max_mhz": 3121
+    },
+    {
+     "load": 5,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 110,
+     "tps": 132.6,
+     "watts": 282.8,
+     "clock_max_mhz": 3121
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4093,
+     "tps": 128.3,
+     "watts": 277.6,
+     "clock_max_mhz": 3127
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4115,
+     "tps": 128.5,
+     "watts": 277.4,
+     "clock_max_mhz": 3129
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4083,
+     "tps": 89.4,
+     "watts": 250.8,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4101,
+     "tps": 90.5,
+     "watts": 255.6,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4087,
+     "tps": 125.0,
+     "watts": 280.1,
+     "clock_max_mhz": 3132
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4084,
+     "tps": 132.8,
+     "watts": 270.3,
+     "clock_max_mhz": 3139
+    },
+    {
+     "load": 4,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4035,
+     "tps": 134.7,
+     "watts": 271.9,
+     "clock_max_mhz": 3127
+    },
+    {
+     "load": 4,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4040,
+     "tps": 124.9,
+     "watts": 279.7,
+     "clock_max_mhz": 3126
+    },
+    {
+     "load": 5,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4014,
+     "tps": 131.8,
+     "watts": 274.3,
+     "clock_max_mhz": 3120
+    },
+    {
+     "load": 5,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4035,
+     "tps": 122.1,
+     "watts": 274.0,
+     "clock_max_mhz": 3098
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16459,
+     "tps": 128.2,
+     "watts": 281.6,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16443,
+     "tps": 130.9,
+     "watts": 285.1,
+     "clock_max_mhz": 3118
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16195,
+     "tps": 125.6,
+     "watts": 291.6,
+     "clock_max_mhz": 3132
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16173,
+     "tps": 106.1,
+     "watts": 284.1,
+     "clock_max_mhz": 3145,
+     "outlier": true
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16182,
+     "tps": 118.9,
+     "watts": 284.0,
+     "clock_max_mhz": 3126
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16189,
+     "tps": 130.2,
+     "watts": 290.4,
+     "clock_max_mhz": 3121
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16219,
+     "tps": 127.9,
+     "watts": 291.5,
+     "clock_max_mhz": 3120
+    },
+    {
+     "load": 4,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16195,
+     "tps": 123.8,
+     "watts": 288.1,
+     "clock_max_mhz": 3123
+    },
+    {
+     "load": 4,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16212,
+     "tps": 120.7,
+     "watts": 277.4,
+     "clock_max_mhz": 3123
+    },
+    {
+     "load": 5,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16057,
+     "tps": 123.4,
+     "watts": 290.7,
+     "clock_max_mhz": 3137
+    },
+    {
+     "load": 5,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16053,
+     "tps": 120.0,
+     "watts": 283.2,
+     "clock_max_mhz": 3146
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4112,
+     "tps": 2103.5,
+     "watts": 278.0,
+     "clock_max_mhz": 2968
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4128,
+     "tps": 2105.8,
+     "watts": 275.0,
+     "clock_max_mhz": 2973
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4086,
+     "tps": 2493.7,
+     "watts": 258.3,
+     "clock_max_mhz": 3049
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4095,
+     "tps": 2516.7,
+     "watts": 268.7,
+     "clock_max_mhz": 2944
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4080,
+     "tps": 2538.4,
+     "watts": 240.0,
+     "clock_max_mhz": 3159
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4058,
+     "tps": 2562.7,
+     "watts": 247.7,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 4,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4069,
+     "tps": 2491.1,
+     "watts": 265.3,
+     "clock_max_mhz": 2950
+    },
+    {
+     "load": 4,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4115,
+     "tps": 2105.9,
+     "watts": 266.0,
+     "clock_max_mhz": 2925,
+     "outlier": true
+    },
+    {
+     "load": 4,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4088,
+     "tps": 2523.0,
+     "watts": 254.7,
+     "clock_max_mhz": 2948
+    },
+    {
+     "load": 5,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4011,
+     "tps": 2441.6,
+     "watts": 266.7,
+     "clock_max_mhz": 3157
+    },
+    {
+     "load": 5,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4037,
+     "tps": 2488.6,
+     "watts": 259.3,
+     "clock_max_mhz": 2951
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32697,
+     "tps": 3256.3,
+     "watts": 292.2,
+     "clock_max_mhz": 2947
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32721,
+     "tps": 3276.5,
+     "watts": 289.6,
+     "clock_max_mhz": 3007
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32493,
+     "tps": 3268.2,
+     "watts": 294.3,
+     "clock_max_mhz": 2895
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32275,
+     "tps": 3210.8,
+     "watts": 289.9,
+     "clock_max_mhz": 2952
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32450,
+     "tps": 3280.7,
+     "watts": 291.3,
+     "clock_max_mhz": 2888
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32442,
+     "tps": 3223.6,
+     "watts": 282.6,
+     "clock_max_mhz": 3158
+    },
+    {
+     "load": 4,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32347,
+     "tps": 3245.4,
+     "watts": 294.7,
+     "clock_max_mhz": 2912
+    },
+    {
+     "load": 4,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32350,
+     "tps": 3219.2,
+     "watts": 290.2,
+     "clock_max_mhz": 2992
+    },
+    {
+     "load": 5,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 31915,
+     "tps": 3207.8,
+     "watts": 295.5,
+     "clock_max_mhz": 2901
+    },
+    {
+     "load": 5,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 31978,
+     "tps": 3208.8,
+     "watts": 294.1,
+     "clock_max_mhz": 2924
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 130567,
+     "tps": 3103.9,
+     "watts": 282.4,
+     "clock_max_mhz": 3159
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 129335,
+     "tps": 3083.6,
+     "watts": 286.3,
+     "clock_max_mhz": 3085
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 129809,
+     "tps": 3095.4,
+     "watts": 283.3,
+     "clock_max_mhz": 3017
+    },
+    {
+     "load": 4,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 129388,
+     "tps": 3067.5,
+     "watts": 283.5,
+     "clock_max_mhz": 2908
+    },
+    {
+     "load": 5,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 127920,
+     "tps": 3069.6,
+     "watts": 283.7,
+     "clock_max_mhz": 2917
+    }
+   ]
+  },
+  "qwen4-heretic-iq4xs": {
+   "name": "Qwen4-35B-A3B Heretic IQ4_XS (synthetic0x)",
+   "engine": "Strata 0.2.37 (engine strata-q4-lite 0.1.89), KV int8, no draft head, no image input",
+   "median_tps": {
+    "write_64": 120.6,
+    "write_4096": 117.7,
+    "write_16384": 115.8,
+    "read_32768": 4385.9,
+    "read_131072": 4283.9
+   },
+   "needle_242k_s": 58.6,
+   "needle_found": true,
+   "tasks_passed_of_20": 20,
+   "runs": [
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 111,
+     "tps": 121.8,
+     "watts": 290.5,
+     "clock_max_mhz": 3142
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 109,
+     "tps": 120.7,
+     "watts": 282.0,
+     "clock_max_mhz": 3141
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 108,
+     "tps": 119.7,
+     "watts": 273.0,
+     "clock_max_mhz": 3139
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 110,
+     "tps": 120.4,
+     "watts": 283.8,
+     "clock_max_mhz": 3141
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 108,
+     "tps": 120.4,
+     "watts": 279.2,
+     "clock_max_mhz": 3142
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 111,
+     "tps": 120.7,
+     "watts": 288.0,
+     "clock_max_mhz": 3141
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4033,
+     "tps": 118.0,
+     "watts": 284.3,
+     "clock_max_mhz": 3142
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 3991,
+     "tps": 117.9,
+     "watts": 301.3,
+     "clock_max_mhz": 3142
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4106,
+     "tps": 116.5,
+     "watts": 295.5,
+     "clock_max_mhz": 3140
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4034,
+     "tps": 117.0,
+     "watts": 301.3,
+     "clock_max_mhz": 3139
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4070,
+     "tps": 117.7,
+     "watts": 275.8,
+     "clock_max_mhz": 3146
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4070,
+     "tps": 117.7,
+     "watts": 301.5,
+     "clock_max_mhz": 3142
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16028,
+     "tps": 116.0,
+     "watts": 307.5,
+     "clock_max_mhz": 3142
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 15930,
+     "tps": 115.5,
+     "watts": 305.5,
+     "clock_max_mhz": 3144
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16301,
+     "tps": 116.1,
+     "watts": 306.2,
+     "clock_max_mhz": 3141
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16232,
+     "tps": 115.1,
+     "watts": 317.9,
+     "clock_max_mhz": 3145
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16112,
+     "tps": 115.7,
+     "watts": 302.8,
+     "clock_max_mhz": 3138
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16165,
+     "tps": 116.6,
+     "watts": 309.2,
+     "clock_max_mhz": 3142
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4028,
+     "tps": 3328.1,
+     "watts": 315.0,
+     "clock_max_mhz": 2794
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4044,
+     "tps": 3377.6,
+     "watts": 213.5,
+     "clock_max_mhz": 3014
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4089,
+     "tps": 3291.7,
+     "watts": 286.0,
+     "clock_max_mhz": 2770
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4097,
+     "tps": 3417.6,
+     "watts": 271.5,
+     "clock_max_mhz": 2825
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4041,
+     "tps": 3319.6,
+     "watts": 304.5,
+     "clock_max_mhz": 2803
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4081,
+     "tps": 3415.9,
+     "watts": 255.0,
+     "clock_max_mhz": 2882
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32021,
+     "tps": 4394.0,
+     "watts": 311.4,
+     "clock_max_mhz": 2783
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32009,
+     "tps": 4366.0,
+     "watts": 322.6,
+     "clock_max_mhz": 2804
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32599,
+     "tps": 4448.4,
+     "watts": 323.2,
+     "clock_max_mhz": 2842
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32434,
+     "tps": 4377.8,
+     "watts": 317.9,
+     "clock_max_mhz": 2802
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32159,
+     "tps": 4451.3,
+     "watts": 315.2,
+     "clock_max_mhz": 2796
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32205,
+     "tps": 4346.0,
+     "watts": 324.7,
+     "clock_max_mhz": 2800
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 127335,
+     "tps": 4283.9,
+     "watts": 321.4,
+     "clock_max_mhz": 2807
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 130308,
+     "tps": 3913.4,
+     "watts": 290.8,
+     "clock_max_mhz": 2888
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 128794,
+     "tps": 4300.5,
+     "watts": 319.2,
+     "clock_max_mhz": 2860
+    }
+   ]
+  },
+  "flash-next-iq3xxs-cv": {
+   "name": "Qwen3.8-Flash-Next 125B IQ3_XXS, uncensored (control vector)",
+   "engine": "strata-xtx 0.2.35-xtx3, KV int8, MTP draft head, image input",
+   "median_tps": {
+    "write_64": 65.2,
+    "write_4096": 62.4,
+    "write_16384": 64.5,
+    "read_32768": 3229.7,
+    "read_131072": 3541.5
+   },
+   "needle_242k_s": 70.9,
+   "needle_found": true,
+   "tasks_passed_of_20": 20,
+   "runs": [
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 96,
+     "tps": 56.0,
+     "watts": 237.0,
+     "clock_max_mhz": 3114,
+     "outlier": true
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 95,
+     "tps": 66.0,
+     "watts": 254.4,
+     "clock_max_mhz": 3091
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 92,
+     "tps": 68.3,
+     "watts": 264.9,
+     "clock_max_mhz": 3091
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 92,
+     "tps": 44.6,
+     "watts": 220.9,
+     "clock_max_mhz": 3141
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 93,
+     "tps": 46.9,
+     "watts": 225.0,
+     "clock_max_mhz": 3098
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 93,
+     "tps": 55.1,
+     "watts": 243.4,
+     "clock_max_mhz": 3115,
+     "outlier": true
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 92,
+     "tps": 64.3,
+     "watts": 256.6,
+     "clock_max_mhz": 3099
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 94,
+     "tps": 67.0,
+     "watts": 267.7,
+     "clock_max_mhz": 3102
+    },
+    {
+     "load": 6,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 93,
+     "tps": 43.4,
+     "watts": 220.6,
+     "clock_max_mhz": 3115
+    },
+    {
+     "load": 6,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 92,
+     "tps": 47.7,
+     "watts": 227.9,
+     "clock_max_mhz": 3088
+    },
+    {
+     "load": 7,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 96,
+     "tps": 56.1,
+     "watts": 235.2,
+     "clock_max_mhz": 3110,
+     "outlier": true
+    },
+    {
+     "load": 7,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 96,
+     "tps": 69.5,
+     "watts": 261.9,
+     "clock_max_mhz": 3100
+    },
+    {
+     "load": 7,
+     "kind": "write",
+     "target_tokens": 64,
+     "prompt_tokens": 93,
+     "tps": 66.6,
+     "watts": 268.6,
+     "clock_max_mhz": 3090
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4095,
+     "tps": 64.5,
+     "watts": 246.0,
+     "clock_max_mhz": 3108
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4106,
+     "tps": 62.6,
+     "watts": 223.6,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4099,
+     "tps": 50.2,
+     "watts": 226.6,
+     "clock_max_mhz": 3084
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4093,
+     "tps": 51.6,
+     "watts": 227.2,
+     "clock_max_mhz": 3111
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4092,
+     "tps": 64.5,
+     "watts": 248.5,
+     "clock_max_mhz": 3139
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4041,
+     "tps": 67.3,
+     "watts": 257.6,
+     "clock_max_mhz": 3081
+    },
+    {
+     "load": 6,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4068,
+     "tps": 48.9,
+     "watts": 228.5,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 6,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4086,
+     "tps": 51.4,
+     "watts": 235.9,
+     "clock_max_mhz": 3099
+    },
+    {
+     "load": 7,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4130,
+     "tps": 62.2,
+     "watts": 229.7,
+     "clock_max_mhz": 3093
+    },
+    {
+     "load": 7,
+     "kind": "write",
+     "target_tokens": 4096,
+     "prompt_tokens": 4136,
+     "tps": 64.2,
+     "watts": 229.1,
+     "clock_max_mhz": 3108
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16312,
+     "tps": 65.6,
+     "watts": 263.1,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 1,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16280,
+     "tps": 63.4,
+     "watts": 254.0,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16441,
+     "tps": 67.8,
+     "watts": 258.5,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 2,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16375,
+     "tps": 64.5,
+     "watts": 260.4,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16303,
+     "tps": 64.6,
+     "watts": 260.0,
+     "clock_max_mhz": 3159
+    },
+    {
+     "load": 3,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16235,
+     "tps": 61.1,
+     "watts": 251.0,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 6,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16266,
+     "tps": 52.2,
+     "watts": 237.9,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 6,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16303,
+     "tps": 50.5,
+     "watts": 227.5,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 7,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16397,
+     "tps": 69.3,
+     "watts": 260.6,
+     "clock_max_mhz": 3158
+    },
+    {
+     "load": 7,
+     "kind": "write",
+     "target_tokens": 16384,
+     "prompt_tokens": 16394,
+     "tps": 67.8,
+     "watts": 264.8,
+     "clock_max_mhz": 3159
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4082,
+     "tps": 1474.3,
+     "watts": 227.0,
+     "clock_max_mhz": 2916
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4109,
+     "tps": 772.8,
+     "watts": 202.6,
+     "clock_max_mhz": 3100,
+     "outlier": true
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4096,
+     "tps": 1550.6,
+     "watts": 233.2,
+     "clock_max_mhz": 2951
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4108,
+     "tps": 619.2,
+     "watts": 172.5,
+     "clock_max_mhz": 3161,
+     "outlier": true
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4116,
+     "tps": 763.9,
+     "watts": 200.4,
+     "clock_max_mhz": 3046
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4107,
+     "tps": 770.7,
+     "watts": 203.0,
+     "clock_max_mhz": 3058
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4131,
+     "tps": 759.8,
+     "watts": 198.9,
+     "clock_max_mhz": 3049
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4141,
+     "tps": 776.9,
+     "watts": 205.1,
+     "clock_max_mhz": 3053
+    },
+    {
+     "load": 6,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4090,
+     "tps": 1406.9,
+     "watts": 253.8,
+     "clock_max_mhz": 2907
+    },
+    {
+     "load": 6,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4115,
+     "tps": 768.1,
+     "watts": 199.1,
+     "clock_max_mhz": 3055,
+     "outlier": true
+    },
+    {
+     "load": 6,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4088,
+     "tps": 1446.6,
+     "watts": 244.4,
+     "clock_max_mhz": 2850
+    },
+    {
+     "load": 7,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4158,
+     "tps": 755.2,
+     "watts": 200.7,
+     "clock_max_mhz": 3134,
+     "outlier": true
+    },
+    {
+     "load": 7,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4085,
+     "tps": 1525.8,
+     "watts": 225.4,
+     "clock_max_mhz": 3154
+    },
+    {
+     "load": 7,
+     "kind": "read",
+     "target_tokens": 4096,
+     "prompt_tokens": 4107,
+     "tps": 771.8,
+     "watts": 196.0,
+     "clock_max_mhz": 3104
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32544,
+     "tps": 3270.2,
+     "watts": 292.2,
+     "clock_max_mhz": 3162
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32644,
+     "tps": 3246.9,
+     "watts": 286.3,
+     "clock_max_mhz": 3162
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32663,
+     "tps": 3202.8,
+     "watts": 288.6,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32656,
+     "tps": 3230.4,
+     "watts": 289.9,
+     "clock_max_mhz": 3162
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32631,
+     "tps": 3245.6,
+     "watts": 280.6,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32582,
+     "tps": 3243.4,
+     "watts": 289.6,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 6,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32587,
+     "tps": 3181.7,
+     "watts": 285.1,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 6,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32673,
+     "tps": 3229.0,
+     "watts": 291.0,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 7,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32882,
+     "tps": 2643.3,
+     "watts": 271.6,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 7,
+     "kind": "read",
+     "target_tokens": 32768,
+     "prompt_tokens": 32815,
+     "tps": 2613.2,
+     "watts": 271.4,
+     "clock_max_mhz": 3160
+    },
+    {
+     "load": 1,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 130188,
+     "tps": 3541.5,
+     "watts": 310.8,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 2,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 130625,
+     "tps": 3521.7,
+     "watts": 307.8,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 3,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 130645,
+     "tps": 3553.5,
+     "watts": 312.4,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 6,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 130692,
+     "tps": 3584.2,
+     "watts": 309.6,
+     "clock_max_mhz": 3161
+    },
+    {
+     "load": 7,
+     "kind": "read",
+     "target_tokens": 131072,
+     "prompt_tokens": 131214,
+     "tps": 3420.3,
+     "watts": 308.8,
+     "clock_max_mhz": 3162
+    }
+   ]
+  }
+ }
+}

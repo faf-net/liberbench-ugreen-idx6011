@@ -306,7 +306,7 @@ Two bigger quants and four other models or versions ran on the same card from 20
 > **What every alternative is measured against:** a model only qualifies here if its **German is excellent**, it holds **256K of context** and it runs as an **uncensored version**. Speed alone is not enough.
 
 > [!WARNING]
-> **Qwen4-35B-A3B is clearly worse in German than Flash-Next 125B (Qwen3.8).** In a blind comparison of twelve German tasks Flash-Next scored **56 of 60** points, Qwen4 only **38 to 44**, also in the larger quantizations Q4_K_M (43) and Q8_0 (44). Typical were English and wrongly formed words. Qwen4 decodes faster at 84 to 94 tokens/s and passes a similar number of tasks, but fails the first criterion. [Measurement and method](messen/daten/2026-12-04-qwen4-35b-a3b/README.md)
+> **Qwen4-35B-A3B is clearly worse in German than Flash-Next 125B (Qwen3.8).** In a blind comparison of twelve German tasks Flash-Next scored **56 of 60** points, Qwen4 only **38 to 44**, also in the larger quantizations Q4_K_M (43) and Q8_0 (44). Typical were English and wrongly formed words. Qwen4 decodes faster (84 to 94 tokens/s, on Strata 0.2.37 116 to 132) and passes a similar number of tasks, but fails the first criterion. [Measurement and method](messen/daten/2026-12-04-qwen4-35b-a3b/README.md) · [speed on Strata 0.2.37](messen/daten/2026-12-21-qwen4-0.2.37/README.md)
 
 | Candidate | Writing | Why not | Details |
 |---|---:|---|---|
@@ -315,7 +315,7 @@ Two bigger quants and four other models or versions ran on the same card from 20
 | Tencent Hy4-Flash, 220 billion parameters | 12.7–13.4 tokens/s (7.0–7.5 on Strata 0.2.18) | a fifth of the speed; censored, takes no control vector; quality not measured | [Hy4-Flash](messen/daten/2026-11-22-hy4-flash/README.md) · [re-test on 0.2.20](messen/daten/2026-11-23-hy4-0.2.20/README.md) |
 | Uncensored Flash-Next from OrcaRouter (IQ3_XXS, 85 GB) | 5–10 % slower | 89 instead of 97 of 102 tasks, losing mostly on tool calls and safety; needs a RAM budget | [OrcaRouter](messen/daten/2026-11-23-orcarouter/README.md) |
 | Inkling 2 Mini from Thinking Machines | about 75 tokens/s up to 256K on 0.2.25 (on 0.2.20 9.5 with long prompts) | weaker in German (blind comparison: 3 wins against 6); 96 tasks on 0.2.25, as many as the 125B model | [on 0.2.19/0.2.20](messen/daten/2026-11-23-inkling-2-mini/README.md) · [on 0.2.25](messen/daten/2026-12-04-inkling-0.2.25/README.md) |
-| Qwen4-35B-A3B at 256K context (Heretic and original; IQ4_XS, Q4_K_M, Q8_0; llama.cpp and Strata 0.2.27) | 84–94 tokens/s as IQ4_XS | clearly weaker in German: 38 to 44 against 56 of 60 points in a blind comparison, as Q4_K_M and Q8_0 too, English and wrongly formed words; reads 200,000 tokens in 91 s on Strata 0.2.27 and 201 s on llama.cpp instead of 60 s; level on the task set (94 to 99) | [Qwen4](messen/daten/2026-12-04-qwen4-35b-a3b/README.md) |
+| Qwen4-35B-A3B at 256K context (Heretic and original; IQ4_XS, Q4_K_M, Q8_0; llama.cpp and Strata 0.2.27) | 84–94 tokens/s as IQ4_XS; on Strata 0.2.37 116–121 (Heretic IQ4_XS) and 125–132 (Q4_K_S) | clearly weaker in German: 38 to 44 against 56 of 60 points in a blind comparison, as Q4_K_M and Q8_0 too, English and wrongly formed words; reads 200,000 tokens in 91 s on Strata 0.2.27 and 201 s on llama.cpp instead of 60 s; level on the task set (94 to 99) | [Qwen4](messen/daten/2026-12-04-qwen4-35b-a3b/README.md) · [on 0.2.37](messen/daten/2026-12-21-qwen4-0.2.37/README.md) |
 
 ![Qwen4-35B-A3B against Flash-Next at 256K](bilder/qwen4-en.png)
 
