@@ -486,7 +486,7 @@ def seite(sp):
     A(bild(D.betrieb, sp))
     P(T(f"Zum Vergleich ein dichtes 70B-Modell (Llama 3.3, Q4) auf derselben Karte: <b>{z(gpu['schreiben_tps_median'], sp, 1)} Token je Sekunde</b>, weil für jedes Token alle Gewichte gelesen werden und die Hälfte davon hinter der CPU liegt.",
         f"For comparison, a dense 70B model (Llama 3.3, Q4) on the same card: <b>{z(gpu['schreiben_tps_median'], sp, 1)} tokens per second</b>, because every token reads all weights and half of them sit behind the CPU."))
-    gemessen(("messen/betrieb.py", f"{GH}/blob/main/messen/betrieb.py"), ("messen/werksmodell.py", f"{GH}/blob/main/messen/werksmodell.py"), (f"messen/daten/{D.XTX_0234}/", f"{GH}/tree/main/messen/daten/{D.XTX_0234}"))
+    gemessen(("messen/betrieb.py", f"{GH}/blob/main/messen/betrieb.py"), ("messen/werksmodell.py", f"{GH}/blob/main/messen/werksmodell.py"), (f"messen/daten/{D.XTX_DATEN}/", f"{GH}/tree/main/messen/daten/{D.XTX_DATEN}"))
 
     nach("geprueft")
     vorspann(T(f"{n_versionen} Strata-Versionen seit 0.2.0-beta, alle auf derselben Karte gemessen. Seit dem 03.12.2026 läuft jede neue Version am Tag ihres Erscheinens durch meine Prüfkette, ohne dass ich eingreife, und geht nur bei Grün in Betrieb.",
