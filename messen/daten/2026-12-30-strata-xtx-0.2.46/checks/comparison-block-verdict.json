@@ -1,0 +1,106 @@
+{
+ "version": "0.2.46",
+ "alt": "0.2.45",
+ "gruen": true,
+ "gruende": [],
+ "hinweise": [
+  "xtx-liber: 1 langsame Ladung(en) [74.9, 73.7, 68.5, 77.2]"
+ ],
+ "nachmessung": "voll",
+ "nachmessung_gruende": [
+  "Stufe 4 liber schreiben: Ableger 66.4 gegen Betrieb 69.1 (-3.9 %)",
+  "xtx-liber max: 1 langsame Ladung(en)",
+  "neu-liber max: 2 langsame Ladung(en)",
+  "alt-liber max: 1 langsame Ladung(en)",
+  "alt-faber max: 1 langsame Ladung(en)"
+ ],
+ "stufe4": "<pfad>",
+ "stufe4_abstaende": [
+  {
+   "modell": "liber",
+   "messung": "schreiben",
+   "betrieb": 69.1,
+   "ableger": 66.4,
+   "abstand": -0.0391
+  },
+  {
+   "modell": "liber",
+   "messung": "4K",
+   "betrieb": 726.2,
+   "ableger": 745.0,
+   "abstand": 0.0258
+  },
+  {
+   "modell": "liber",
+   "messung": "16K",
+   "betrieb": 2340.1,
+   "ableger": 2339.6,
+   "abstand": -0.0002
+  },
+  {
+   "modell": "liber",
+   "messung": "58K",
+   "betrieb": 3381.9,
+   "ableger": 3332.1,
+   "abstand": -0.0147
+  },
+  {
+   "modell": "liber",
+   "messung": "128K",
+   "betrieb": 3516.9,
+   "ableger": 3529.4,
+   "abstand": 0.0036
+  },
+  {
+   "modell": "faber",
+   "messung": "schreiben",
+   "betrieb": 69.8,
+   "ableger": 69.5,
+   "abstand": -0.005
+  },
+  {
+   "modell": "faber",
+   "messung": "4K",
+   "betrieb": 804.7,
+   "ableger": 822.5,
+   "abstand": 0.0222
+  },
+  {
+   "modell": "faber",
+   "messung": "16K",
+   "betrieb": 2518.8,
+   "ableger": 2511.2,
+   "abstand": -0.003
+  },
+  {
+   "modell": "faber",
+   "messung": "58K",
+   "betrieb": 3492.0,
+   "ableger": 3483.7,
+   "abstand": -0.0024
+  }
+ ],
+ "grenzen": {
+  "langsam": 0.9,
+  "paket": {
+   "prosa": 0.97,
+   "dokument": 0.95
+  },
+  "nachmessung": 0.03
+ },
+ "betrieb_vergleich": {
+  "betrieb": "0.2.45",
+  "grenze": -0.03,
+  "text": "liber: Chat -1,0 %, 58K lesen -0,6 %, RAM tief 4,88 GiB; faber: Chat -1,0 %, 58K lesen -0,2 %, RAM tief 2,99 GiB",
+  "modelle": {
+   "liber": {
+    "abstand": -0.0096,
+    "runden": 8
+   },
+   "faber": {
+    "abstand": -0.0096,
+    "runden": 8
+   }
+  }
+ }
+}

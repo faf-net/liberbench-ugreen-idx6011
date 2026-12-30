@@ -1,0 +1,1566 @@
+{
+ "what": "0.2.45-xtx3 against 0.2.35-xtx3, 29 Dec 2026, card at full power, fresh loads in alternation, the same texts per round",
+ "settings_0.2.45": {
+  "steered": [
+   "STRATA_ARENA_PIN_GIB=0",
+   "STRATA_KV_AUTO_RESIDENT=0",
+   "own hipBLASLt table"
+  ],
+  "plain": [
+   "STRATA_ARENA_PIN_GIB=0",
+   "own hipBLASLt table"
+  ]
+ },
+ "steered": {
+  "0.2.35-xtx3": [
+   {
+    "ram_laden": 8.41,
+    "chat": {
+     "tps": 72.81,
+     "ms_schritt": 29.56,
+     "einzeln": [
+      72.3,
+      61.8,
+      85.1,
+      82.8,
+      62.7,
+      86.7,
+      85.5,
+      50.9,
+      89.9,
+      73.4,
+      64.0,
+      86.5,
+      86.1,
+      55.4,
+      84.9
+     ]
+    },
+    "dok": {
+     "tps": 58.07,
+     "ms_schritt": 32.07,
+     "einzeln": [
+      55.0,
+      68.0,
+      58.0,
+      53.3
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3341,
+      3420
+     ],
+     "prompt": 58048,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 55.7,
+      "ms_schritt": 29.8,
+      "einzeln": [
+       46.3,
+       69.9
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3546
+     ],
+     "prompt": 128348,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 61.26,
+      "ms_schritt": 24.55,
+      "einzeln": [
+       61.3
+      ]
+     }
+    },
+    "zurueck_s": [
+     0.2,
+     0.6
+    ],
+    "ram_ende": 4.83,
+    "ram_tief": 4.76,
+    "plaetze": 8914,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 8.46,
+    "chat": {
+     "tps": 76.51,
+     "ms_schritt": 28.09,
+     "einzeln": [
+      79.7,
+      66.4,
+      89.9,
+      89.7,
+      61.5,
+      87.0,
+      84.6,
+      64.6,
+      83.3,
+      85.5,
+      66.4,
+      83.0,
+      78.3,
+      64.8,
+      82.8
+     ]
+    },
+    "dok": {
+     "tps": 67.14,
+     "ms_schritt": 26.13,
+     "einzeln": [
+      64.1,
+      69.3,
+      66.6,
+      68.8
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3337,
+      3422
+     ],
+     "prompt": 58048,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 53.17,
+      "ms_schritt": 29.97,
+      "einzeln": [
+       45.6,
+       63.7
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3537
+     ],
+     "prompt": 128348,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 60.51,
+      "ms_schritt": 26.44,
+      "einzeln": [
+       60.5
+      ]
+     }
+    },
+    "zurueck_s": [
+     0.2,
+     0.6
+    ],
+    "ram_ende": 4.9,
+    "ram_tief": 4.77,
+    "plaetze": 8914,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 8.4,
+    "chat": {
+     "tps": 75.89,
+     "ms_schritt": 28.44,
+     "einzeln": [
+      85.9,
+      64.7,
+      83.8,
+      79.5,
+      63.4,
+      83.0,
+      85.9,
+      60.4,
+      85.3,
+      86.9,
+      56.4,
+      87.9,
+      91.4,
+      67.0,
+      84.5
+     ]
+    },
+    "dok": {
+     "tps": 68.38,
+     "ms_schritt": 25.71,
+     "einzeln": [
+      62.4,
+      71.1,
+      70.1,
+      70.8
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3469,
+      3342
+     ],
+     "prompt": 58049,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 63.02,
+      "ms_schritt": 26.23,
+      "einzeln": [
+       59.8,
+       66.6
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3504
+     ],
+     "prompt": 128349,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 60.15,
+      "ms_schritt": 28.18,
+      "einzeln": [
+       60.2
+      ]
+     }
+    },
+    "zurueck_s": [
+     0.2,
+     0.6
+    ],
+    "ram_ende": 4.91,
+    "ram_tief": 4.77,
+    "plaetze": 8914,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 8.43,
+    "chat": {
+     "tps": 76.93,
+     "ms_schritt": 28.06,
+     "einzeln": [
+      84.1,
+      66.1,
+      84.1,
+      77.3,
+      69.1,
+      71.8,
+      89.2,
+      60.3,
+      87.3,
+      90.4,
+      66.0,
+      80.7,
+      93.9,
+      69.7,
+      84.1
+     ]
+    },
+    "dok": {
+     "tps": 68.91,
+     "ms_schritt": 25.35,
+     "einzeln": [
+      62.5,
+      71.8,
+      71.6,
+      70.7
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3380,
+      3419
+     ],
+     "prompt": 58049,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 64.69,
+      "ms_schritt": 25.24,
+      "einzeln": [
+       61.3,
+       68.5
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3551
+     ],
+     "prompt": 128349,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 56.39,
+      "ms_schritt": 29.8,
+      "einzeln": [
+       56.4
+      ]
+     }
+    },
+    "zurueck_s": [
+     0.2,
+     0.6
+    ],
+    "ram_ende": 4.89,
+    "ram_tief": 4.82,
+    "plaetze": 8914,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 8.4,
+    "chat": {
+     "tps": 77.32,
+     "ms_schritt": 28.2,
+     "einzeln": [
+      82.0,
+      64.6,
+      84.5,
+      87.7,
+      66.4,
+      91.3,
+      92.9,
+      60.4,
+      82.9,
+      88.2,
+      64.2,
+      82.8,
+      86.6,
+      64.1,
+      86.6
+     ]
+    },
+    "dok": {
+     "tps": 70.88,
+     "ms_schritt": 25.74,
+     "einzeln": [
+      62.2,
+      69.4,
+      78.9,
+      75.3
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3403,
+      3413
+     ],
+     "prompt": 58047,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 65.95,
+      "ms_schritt": 25.38,
+      "einzeln": [
+       63.1,
+       69.1
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3547
+     ],
+     "prompt": 128347,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 58.65,
+      "ms_schritt": 28.18,
+      "einzeln": [
+       58.7
+      ]
+     }
+    },
+    "zurueck_s": [
+     0.2,
+     0.6
+    ],
+    "ram_ende": 4.92,
+    "ram_tief": 4.75,
+    "plaetze": 8914,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 8.45,
+    "chat": {
+     "tps": 76.29,
+     "ms_schritt": 28.29,
+     "einzeln": [
+      81.1,
+      65.9,
+      90.0,
+      87.3,
+      59.2,
+      87.1,
+      83.8,
+      58.2,
+      90.9,
+      90.4,
+      66.5,
+      82.9,
+      86.3,
+      62.7,
+      80.9
+     ]
+    },
+    "dok": {
+     "tps": 70.86,
+     "ms_schritt": 25.75,
+     "einzeln": [
+      74.7,
+      68.2,
+      69.0,
+      71.8
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3363,
+      3410
+     ],
+     "prompt": 58048,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 62.21,
+      "ms_schritt": 27.24,
+      "einzeln": [
+       59.2,
+       65.6
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3552
+     ],
+     "prompt": 128348,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 53.56,
+      "ms_schritt": 30.36,
+      "einzeln": [
+       53.6
+      ]
+     }
+    },
+    "zurueck_s": [
+     0.2,
+     0.6
+    ],
+    "ram_ende": 4.93,
+    "ram_tief": 4.78,
+    "plaetze": 8914,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   }
+  ],
+  "0.2.45-xtx3": [
+   {
+    "ram_laden": 8.41,
+    "chat": {
+     "tps": 78.99,
+     "ms_schritt": 26.82,
+     "einzeln": [
+      83.3,
+      70.1,
+      89.7,
+      81.5,
+      64.7,
+      93.4,
+      87.3,
+      68.9,
+      90.9,
+      81.7,
+      63.4,
+      88.9,
+      89.1,
+      65.6,
+      88.5
+     ]
+    },
+    "dok": {
+     "tps": 71.23,
+     "ms_schritt": 25.73,
+     "einzeln": [
+      71.6,
+      64.5,
+      78.3,
+      71.9
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3301,
+      3379
+     ],
+     "prompt": 58048,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 64.46,
+      "ms_schritt": 25.75,
+      "einzeln": [
+       63.1,
+       65.9
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3520
+     ],
+     "prompt": 128348,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 63.83,
+      "ms_schritt": 25.27,
+      "einzeln": [
+       63.8
+      ]
+     }
+    },
+    "zurueck_s": [
+     2.0,
+     0.7
+    ],
+    "ram_ende": 5.22,
+    "ram_tief": 4.83,
+    "plaetze": 8630,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 8.44,
+    "chat": {
+     "tps": 79.35,
+     "ms_schritt": 26.7,
+     "einzeln": [
+      80.7,
+      68.1,
+      88.9,
+      82.6,
+      65.3,
+      93.3,
+      88.1,
+      68.5,
+      89.1,
+      83.3,
+      68.7,
+      86.2,
+      91.9,
+      66.6,
+      88.4
+     ]
+    },
+    "dok": {
+     "tps": 70.77,
+     "ms_schritt": 24.96,
+     "einzeln": [
+      66.0,
+      74.9,
+      76.5,
+      66.9
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3412,
+      3381
+     ],
+     "prompt": 58048,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 61.19,
+      "ms_schritt": 26.68,
+      "einzeln": [
+       60.3,
+       62.1
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3481
+     ],
+     "prompt": 128348,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 64.24,
+      "ms_schritt": 25.31,
+      "einzeln": [
+       64.2
+      ]
+     }
+    },
+    "zurueck_s": [
+     2.0,
+     0.7
+    ],
+    "ram_ende": 5.3,
+    "ram_tief": 4.79,
+    "plaetze": 8630,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 8.56,
+    "chat": {
+     "tps": 78.6,
+     "ms_schritt": 26.95,
+     "einzeln": [
+      80.9,
+      67.2,
+      88.7,
+      84.0,
+      64.8,
+      93.3,
+      88.4,
+      68.7,
+      90.5,
+      82.7,
+      69.0,
+      75.7,
+      91.2,
+      66.3,
+      87.1
+     ]
+    },
+    "dok": {
+     "tps": 71.13,
+     "ms_schritt": 24.14,
+     "einzeln": [
+      68.2,
+      71.0,
+      71.0,
+      74.5
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3372,
+      3380
+     ],
+     "prompt": 58049,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 68.5,
+      "ms_schritt": 23.93,
+      "einzeln": [
+       66.8,
+       70.3
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3554
+     ],
+     "prompt": 128349,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 65.92,
+      "ms_schritt": 24.08,
+      "einzeln": [
+       65.9
+      ]
+     }
+    },
+    "zurueck_s": [
+     2.0,
+     0.7
+    ],
+    "ram_ende": 5.36,
+    "ram_tief": 5.01,
+    "plaetze": 8630,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 8.59,
+    "chat": {
+     "tps": 79.4,
+     "ms_schritt": 26.68,
+     "einzeln": [
+      81.1,
+      69.2,
+      89.1,
+      83.7,
+      64.0,
+      93.3,
+      88.1,
+      68.1,
+      89.8,
+      83.0,
+      68.8,
+      88.7,
+      91.2,
+      65.6,
+      87.7
+     ]
+    },
+    "dok": {
+     "tps": 72.46,
+     "ms_schritt": 25.95,
+     "einzeln": [
+      64.7,
+      73.5,
+      77.1,
+      76.0
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3452,
+      3378
+     ],
+     "prompt": 58049,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 62.7,
+      "ms_schritt": 26.25,
+      "einzeln": [
+       60.8,
+       64.8
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3554
+     ],
+     "prompt": 128349,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 62.36,
+      "ms_schritt": 26.08,
+      "einzeln": [
+       62.4
+      ]
+     }
+    },
+    "zurueck_s": [
+     2.0,
+     0.6
+    ],
+    "ram_ende": 5.51,
+    "ram_tief": 5.11,
+    "plaetze": 8630,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 8.63,
+    "chat": {
+     "tps": 78.38,
+     "ms_schritt": 27.03,
+     "einzeln": [
+      81.8,
+      66.1,
+      89.2,
+      84.3,
+      61.3,
+      93.5,
+      86.1,
+      67.6,
+      91.1,
+      81.5,
+      68.1,
+      88.9,
+      86.2,
+      64.9,
+      88.6
+     ]
+    },
+    "dok": {
+     "tps": 68.65,
+     "ms_schritt": 25.39,
+     "einzeln": [
+      66.7,
+      68.1,
+      68.9,
+      71.0
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3429,
+      3361
+     ],
+     "prompt": 58047,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 66.74,
+      "ms_schritt": 25.08,
+      "einzeln": [
+       64.8,
+       68.8
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3547
+     ],
+     "prompt": 128347,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 66.94,
+      "ms_schritt": 23.71,
+      "einzeln": [
+       66.9
+      ]
+     }
+    },
+    "zurueck_s": [
+     2.1,
+     0.7
+    ],
+    "ram_ende": 5.62,
+    "ram_tief": 5.17,
+    "plaetze": 8630,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 8.5,
+    "chat": {
+     "tps": 79.52,
+     "ms_schritt": 26.64,
+     "einzeln": [
+      83.4,
+      69.7,
+      89.7,
+      83.7,
+      64.6,
+      93.4,
+      88.2,
+      66.8,
+      90.4,
+      82.9,
+      69.0,
+      85.8,
+      91.4,
+      65.6,
+      88.9
+     ]
+    },
+    "dok": {
+     "tps": 74.25,
+     "ms_schritt": 24.6,
+     "einzeln": [
+      73.5,
+      75.8,
+      73.1,
+      74.7
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3436,
+      3373
+     ],
+     "prompt": 58048,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 70.08,
+      "ms_schritt": 23.88,
+      "einzeln": [
+       67.8,
+       72.5
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3526
+     ],
+     "prompt": 128348,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 68.72,
+      "ms_schritt": 23.86,
+      "einzeln": [
+       68.7
+      ]
+     }
+    },
+    "zurueck_s": [
+     2.0,
+     0.7
+    ],
+    "ram_ende": 5.22,
+    "ram_tief": 4.75,
+    "plaetze": 8630,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   }
+  ]
+ },
+ "plain": {
+  "0.2.35-xtx3": [
+   {
+    "ram_laden": 4.92,
+    "chat": {
+     "tps": 79.19,
+     "ms_schritt": 26.72,
+     "einzeln": [
+      82.5,
+      63.7,
+      94.4,
+      88.8,
+      63.3,
+      100.5,
+      80.1,
+      64.9,
+      96.9,
+      87.0,
+      64.2,
+      98.9,
+      77.5,
+      68.0,
+      91.0
+     ]
+    },
+    "dok": {
+     "tps": 74.79,
+     "ms_schritt": 25.05,
+     "einzeln": [
+      65.5,
+      79.8,
+      83.2,
+      73.2
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3492,
+      3453
+     ],
+     "prompt": 58049,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 66.96,
+      "ms_schritt": 25.75,
+      "einzeln": [
+       64.9,
+       69.1
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3563
+     ],
+     "prompt": 128349,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 70.08,
+      "ms_schritt": 24.18,
+      "einzeln": [
+       70.1
+      ]
+     }
+    },
+    "zurueck_s": [
+     16.6,
+     1.6
+    ],
+    "ram_ende": 3.55,
+    "ram_tief": 3.34,
+    "plaetze": 10721,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 4.95,
+    "chat": {
+     "tps": 78.47,
+     "ms_schritt": 26.96,
+     "einzeln": [
+      82.0,
+      67.7,
+      91.5,
+      87.8,
+      67.7,
+      97.4,
+      80.1,
+      65.9,
+      99.7,
+      85.3,
+      65.6,
+      73.6,
+      77.6,
+      65.1,
+      96.7
+     ]
+    },
+    "dok": {
+     "tps": 68.33,
+     "ms_schritt": 25.79,
+     "einzeln": [
+      64.0,
+      68.7,
+      69.6,
+      71.5
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3358,
+      3447
+     ],
+     "prompt": 58048,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 61.68,
+      "ms_schritt": 27.6,
+      "einzeln": [
+       54.7,
+       70.7
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3571
+     ],
+     "prompt": 128348,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 70.74,
+      "ms_schritt": 24.37,
+      "einzeln": [
+       70.7
+      ]
+     }
+    },
+    "zurueck_s": [
+     16.7,
+     1.4
+    ],
+    "ram_ende": 3.63,
+    "ram_tief": 3.23,
+    "plaetze": 10721,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 5.07,
+    "chat": {
+     "tps": 79.4,
+     "ms_schritt": 26.87,
+     "einzeln": [
+      83.1,
+      64.5,
+      93.9,
+      86.5,
+      66.8,
+      92.6,
+      79.3,
+      65.6,
+      95.0,
+      85.1,
+      64.9,
+      101.1,
+      83.2,
+      63.7,
+      97.5
+     ]
+    },
+    "dok": {
+     "tps": 69.19,
+     "ms_schritt": 25.27,
+     "einzeln": [
+      61.2,
+      72.8,
+      70.2,
+      74.2
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3375,
+      3453
+     ],
+     "prompt": 58049,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 60.9,
+      "ms_schritt": 27.6,
+      "einzeln": [
+       55.4,
+       67.6
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3566
+     ],
+     "prompt": 128349,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 71.38,
+      "ms_schritt": 23.95,
+      "einzeln": [
+       71.4
+      ]
+     }
+    },
+    "zurueck_s": [
+     1.0,
+     0.3
+    ],
+    "ram_ende": 2.76,
+    "ram_tief": 2.76,
+    "plaetze": 10721,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 4.9,
+    "chat": {
+     "tps": 78.01,
+     "ms_schritt": 27.23,
+     "einzeln": [
+      82.9,
+      63.3,
+      93.4,
+      86.7,
+      59.0,
+      100.7,
+      80.1,
+      64.1,
+      95.9,
+      85.9,
+      65.6,
+      84.8,
+      87.1,
+      60.3,
+      99.9
+     ]
+    },
+    "dok": {
+     "tps": 70.29,
+     "ms_schritt": 26.19,
+     "einzeln": [
+      70.9,
+      69.4,
+      63.9,
+      78.4
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3366,
+      3457
+     ],
+     "prompt": 58047,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 58.71,
+      "ms_schritt": 29.24,
+      "einzeln": [
+       49.1,
+       73.1
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3573
+     ],
+     "prompt": 128347,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 59.69,
+      "ms_schritt": 25.58,
+      "einzeln": [
+       59.7
+      ]
+     }
+    },
+    "zurueck_s": [
+     17.2,
+     1.4
+    ],
+    "ram_ende": 3.59,
+    "ram_tief": 3.29,
+    "plaetze": 10721,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   }
+  ],
+  "0.2.45-xtx3": [
+   {
+    "ram_laden": 5.3,
+    "chat": {
+     "tps": 83.85,
+     "ms_schritt": 25.2,
+     "einzeln": [
+      87.3,
+      70.5,
+      99.8,
+      93.6,
+      67.9,
+      103.0,
+      91.6,
+      67.8,
+      101.4,
+      97.7,
+      65.3,
+      97.1,
+      86.8,
+      65.5,
+      100.3
+     ]
+    },
+    "dok": {
+     "tps": 73.49,
+     "ms_schritt": 23.44,
+     "einzeln": [
+      70.6,
+      73.5,
+      73.9,
+      76.1
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3399,
+      3489
+     ],
+     "prompt": 58049,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 71.13,
+      "ms_schritt": 23.63,
+      "einzeln": [
+       68.6,
+       73.9
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3601
+     ],
+     "prompt": 128349,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 72.89,
+      "ms_schritt": 23.45,
+      "einzeln": [
+       72.9
+      ]
+     }
+    },
+    "zurueck_s": [
+     2.3,
+     0.4
+    ],
+    "ram_ende": 3.74,
+    "ram_tief": 3.73,
+    "plaetze": 10449,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 5.08,
+    "chat": {
+     "tps": 81.81,
+     "ms_schritt": 25.47,
+     "einzeln": [
+      87.1,
+      71.6,
+      100.0,
+      93.4,
+      68.0,
+      103.1,
+      91.4,
+      68.3,
+      79.4,
+      83.2,
+      66.7,
+      97.0,
+      83.8,
+      67.4,
+      95.1
+     ]
+    },
+    "dok": {
+     "tps": 75.81,
+     "ms_schritt": 23.5,
+     "einzeln": [
+      76.4,
+      74.2,
+      70.0,
+      83.9
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3457,
+      3493
+     ],
+     "prompt": 58048,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 72.41,
+      "ms_schritt": 23.91,
+      "einzeln": [
+       70.7,
+       74.2
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3565
+     ],
+     "prompt": 128348,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 71.4,
+      "ms_schritt": 23.74,
+      "einzeln": [
+       71.4
+      ]
+     }
+    },
+    "zurueck_s": [
+     2.2,
+     0.4
+    ],
+    "ram_ende": 3.59,
+    "ram_tief": 3.51,
+    "plaetze": 10449,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 5.03,
+    "chat": {
+     "tps": 83.03,
+     "ms_schritt": 25.22,
+     "einzeln": [
+      87.4,
+      67.1,
+      98.1,
+      96.6,
+      71.7,
+      100.2,
+      86.7,
+      67.7,
+      97.3,
+      84.0,
+      68.0,
+      94.2,
+      89.6,
+      68.0,
+      98.2
+     ]
+    },
+    "dok": {
+     "tps": 84.96,
+     "ms_schritt": 24.05,
+     "einzeln": [
+      81.2,
+      88.3,
+      86.6,
+      84.0
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3441,
+      3481
+     ],
+     "prompt": 58049,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 65.78,
+      "ms_schritt": 25.77,
+      "einzeln": [
+       62.6,
+       69.3
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3571
+     ],
+     "prompt": 128349,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 67.14,
+      "ms_schritt": 25.03,
+      "einzeln": [
+       67.1
+      ]
+     }
+    },
+    "zurueck_s": [
+     2.7,
+     0.4
+    ],
+    "ram_ende": 3.58,
+    "ram_tief": 3.49,
+    "plaetze": 10449,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   },
+   {
+    "ram_laden": 5.23,
+    "chat": {
+     "tps": 82.83,
+     "ms_schritt": 25.76,
+     "einzeln": [
+      86.1,
+      68.9,
+      99.0,
+      91.9,
+      66.4,
+      102.2,
+      86.7,
+      66.7,
+      100.5,
+      92.6,
+      67.4,
+      97.9,
+      85.0,
+      66.7,
+      99.6
+     ]
+    },
+    "dok": {
+     "tps": 71.08,
+     "ms_schritt": 24.96,
+     "einzeln": [
+      65.7,
+      69.5,
+      70.2,
+      80.5
+     ]
+    },
+    "58K": {
+     "lesen_tps": [
+      3402,
+      3477
+     ],
+     "prompt": 58047,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 66.05,
+      "ms_schritt": 25.55,
+      "einzeln": [
+       65.1,
+       67.0
+      ]
+     }
+    },
+    "128K": {
+     "lesen_tps": [
+      3540
+     ],
+     "prompt": 128347,
+     "ganz_gelesen": true,
+     "nadel": true,
+     "schreiben": {
+      "tps": 62.31,
+      "ms_schritt": 25.27,
+      "einzeln": [
+       62.3
+      ]
+     }
+    },
+    "zurueck_s": [
+     2.1,
+     0.4
+    ],
+    "ram_ende": 3.63,
+    "ram_tief": 3.56,
+    "plaetze": 10449,
+    "arena": "voll",
+    "tabelle": true,
+    "gueltig": true,
+    "fehlerzeilen": 0
+   }
+  ]
+ }
+}

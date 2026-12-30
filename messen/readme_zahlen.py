@@ -66,7 +66,7 @@ def bloecke(sp):
     vergleich = "\n".join(zeilen)
 
     # Auf einen Blick
-    lang = sorted(strom[m]["schreiben"]["tps"] for m in ("faber", "liber"))
+    lang = sorted(lade(f"strom-{m}.json")["phasen"]["schreiben"]["tps"] for m in ("faber", "liber"))   # Tempo vom Bau im Betrieb, die Leistung unten bleibt die letzte leise Messung
     tief = [v["dec"] for v in tiefe["faber"].values()]
     alle = [xtx["agent"], xtx["chat"], *lang, *tief]
     ab16 = [v["pre"] for m in tiefe for k, v in tiefe[m].items() if int(k) >= 16384]
@@ -88,8 +88,8 @@ def bloecke(sp):
           "| Context | 256K, the needle was found 7 of 7 times up to 250K with both versions |"),
         T(f"| Speicher | {spanne(*belegt)} GiB der 64 GB RAM belegt, die 24-GB-Karte ist voll |",
           f"| Memory | {spanne(*belegt)} GiB of the 64 GB RAM in use, the 24 GB card is full |"),
-        T(f"| Strom | {spanne(*wh, n=1, sep=' bis ')} Wh je 1.000 geschriebene Token; NAS und Dock ziehen beim Schreiben {spanne(*usv, sep=' bis ')} W, im Leerlauf {spanne(*leer)} W |",
-          f"| Power | {spanne(*wh, n=1, sep=' to ')} Wh per 1,000 tokens written; NAS and dock draw {spanne(*usv, sep=' to ')} W while writing, {spanne(*leer)} W idle |"),
+        T(f"| Strom | {spanne(*wh, n=1, sep=' bis ')} Wh je 1.000 geschriebene Token; NAS und Dock ziehen beim Schreiben {spanne(*usv, sep=' bis ')} W, im Leerlauf {spanne(*leer)} W (leise Karte, zuletzt auf 0.2.34 am 18.12.2026 gemessen) |",
+          f"| Power | {spanne(*wh, n=1, sep=' to ')} Wh per 1,000 tokens written; NAS and dock draw {spanne(*usv, sep=' to ')} W while writing, {spanne(*leer)} W idle (card on its quiet setting, last measured on 0.2.34 on 18 Dec 2026) |"),
         T("| Größtes Risiko | ein Dock-Abriss bei geladenem Modell startet das NAS neu (Kernel-Fehler, entschärft) |",
           "| Biggest risk | a dock dropout with a model loaded reboots the NAS (kernel bug, mitigated) |"),
     ])

@@ -1,0 +1,40 @@
+# Eigenbau strata-xtx 0.2.46-xtx3 auf Strata 0.2.46, in Betrieb seit 30.12.2026, 16:47 (davor 0.2.45-xtx3 vom 29. bis 30.12.2026 und 0.2.35-xtx3; die Betriebszeiten aller Bauten stehen in docs/releases.de.md).
+# Derselbe Patch wie seit 0.2.19-xtx3. Gegenüber konfig/strata-xtx-0.2.35 sind im "env" der Laufkonfigurationen zwei Einstellungen neu, die dritte zeigt auf eine andere Datei:
+#   STRATA_ARENA_PIN_GIB=0        bindet wieder alle Modelldaten fest im RAM (seit 0.2.37 bindet Strata unter Linux sonst nur einen Teil, #11607). Das hebt einen Schutz vor Hängern auf: den freien RAM bei langen Prompts selbst messen.
+#   STRATA_KV_AUTO_RESIDENT=0     nur liber: Der Gesprächsspeicher bleibt eingeteilt wie bis 0.2.35.
+#   STRATA_HIPBLASLT_TUNING       zeigt auf gfx1100-hipblaslt-100401.txt aus diesem Ordner, auf dieser Karte mit Stratas tools/hip/tune_hipblaslt gemessen. Die gleichnamige Datei im Release-Paket 0.2.46 passt nicht zu dessen eigener Bibliothek: Keine der 8 verwendeten Rechenformen wird getroffen.
+# "sampling": {"temperature": 0} hält Anfragen ohne Sampling-Angabe greedy (#7070).
+# Engine und Server: mit xtx_bauen.py aus https://github.com/faf-net/strata-xtx gebaut, Ausgabe <ausgabe>/engine und <ausgabe>/control.
+# Was das Einlesen beschleunigt, schaltet die Engine auf einer RX 7900 XTX / XT selbst ein (STRATA_GFX1100_DEFAULTS=0 schaltet es ab).
+# faber nutzt --kv-resident 32768 und einen Gesprächs-Cache von 4 Plätzen / 9.216 MiB; das braucht 64 GB RAM.
+
+macros:
+  strataxtx0246: >-
+    docker run --rm --name ls-${MODEL_ID} --network host
+    --device /dev/kfd --device /dev/dri --group-add 44 --group-add 105
+    --security-opt seccomp=unconfined --ipc host --ulimit memlock=-1 --ulimit stack=67108864
+    -v /pfad/zu/strata-data:/strata/data
+    -v /pfad/zu/konfig/strata-xtx-0.2.46:/strata/konfig
+    -v /pfad/zu/ausgabe/engine:/opt/engine -v /pfad/zu/ausgabe/control:/opt/strata
+    -e STRATA_ENGINE=/opt/engine/strata -w /opt/strata strata-hip:v0.1.45
+    /opt/strata/python/bin/python3 serve/server.py --engine strata --port ${PORT} --config
+
+models:
+  faber:
+    name: "Flash-Next 125B (strata-xtx 0.2.46-xtx3, IQ3_XXS)"
+    aliases: [arbeit]
+    cmd: ${strataxtx0246} /strata/konfig/faber.json
+    cmdStop: docker stop -t 80 ls-${MODEL_ID}
+    proxy: http://127.0.0.1:${PORT}
+    checkEndpoint: /health
+    ttl: 1800
+
+  # liber ist das unzensierte Modell: dieselben Gewichte wie faber, ein Steuervektor entfernt die Ablehnungen (siehe docs/steuervektor.de.md).
+  # Die Vektordatei ist nicht Teil dieses Repos; sie wird unter /strata/data/vektor/ erwartet.
+  liber:
+    name: "Flash-Next 125B unzensiert (strata-xtx 0.2.46-xtx3, IQ3_XXS)"
+    cmd: ${strataxtx0246} /strata/konfig/liber.json
+    cmdStop: docker stop -t 80 ls-${MODEL_ID}
+    proxy: http://127.0.0.1:${PORT}
+    checkEndpoint: /health
+    ttl: 1800

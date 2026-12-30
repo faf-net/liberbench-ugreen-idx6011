@@ -13,7 +13,7 @@ A large language model, “Qwen3.8-Flash-Next” with 125 billion parameters, wh
 Everything here was measured on my machine unless marked otherwise. This repository contains **no Strata code**,
 only the build recipe, launch configs, UGOS fixes, helper scripts and benchmark tools.
 
-**As of 25 Dec 2026:** In use is [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.35-xtx3`, a build of my own of Strata 0.2.35 that carries the [switches for prompt reading](docs/schalter.md) in its code, on UGOS Pro 1.21 with kernel 6.18.15. The numbers on this page were measured on 0.2.37. The newest version I tested is 0.2.42 (25 Dec 2026): my build on it passed every test and ran here for a few hours, but it writes 5.6 to 10.8 % more slowly in chat than the one on 0.2.35, so I went back the same day. The cause is a new limit in Strata: since 0.2.37 its source pins only part of the model in RAM for the card. With one switch, which lifts this protective limit, 0.2.42 wrote about as fast as 0.2.35 or faster in a short test; I will check that in full before it goes into use. My build on 0.2.37 wrote 5 to 8 % more slowly as well. Since 0.2.35 I measure with the card at full power; in use it stays quiet. What each release brought is in [docs/releases.md](docs/releases.md).
+**As of 30 Dec 2026:** In use is [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.46-xtx3`, a build of my own of Strata 0.2.46 that carries the [switches for prompt reading](docs/schalter.md) in its code, on UGOS Pro 1.21 with kernel 6.18.15. The numbers on this page were measured on this version unless something else is stated. On 0.2.37 and 0.2.42 my own build wrote more slowly than on 0.2.35, because since 0.2.37 Strata pins only part of the model in RAM for the card. One setting in the run config pins all of it again. With the new settings my build writes at 79.0 instead of 76.0 tokens/s in chat (uncensored version) and 82.9 instead of 78.8 tokens/s (original), measured on 0.2.45 against 0.2.35. 0.2.46 is as fast as 0.2.45. On top comes a tuning table that I measured on this card myself, because the one shipped does not fit the library in the package. I measure with the card at full power; in use it stays quiet. What each release brought is in [docs/releases.md](docs/releases.md).
 
 In this report "own build" always means strata-xtx and "release" the unchanged Strata. The builds are named `<Strata version>-xtx<patch level>`; the number after xtx only goes up when my patch changes. In configs, scripts and file names the three versions of the model go by short names:
 
@@ -33,19 +33,19 @@ A language model with 125 billion parameters runs on a graphics card attached to
 | | Goal | measured | in short | in detail |
 |---|---|---|---|---|
 | 1 | **Smart** | **96–98** of 102 tasks passed, in 6 runs each, both versions | my own task set of code, logic, facts and instructions | [How exact are the numbers?](#how-exact-are-the-numbers) |
-| 2 | **Fast** | **0.3 s** to the first word, then up to **76 tokens/s** | one page of text in 1.8 s, ten pages in 5 s | [At a glance](#at-a-glance), [Two people at the same time](#two-people-at-the-same-time) |
+| 2 | **Fast** | **0.3 s** to the first word, then up to **87 tokens/s** | one page of text in 1.5–1.6 s, ten pages in 5–6 s | [At a glance](#at-a-glance), [Two people at the same time](#two-people-at-the-same-time) |
 | 3 | **Large context** | **256K** tokens; the hidden number found 7 of 7 times up to 250K | a book of more than 300 pages fits in at once | [Throughput vs context depth](#throughput-vs-context-depth-1k-to-248k) |
 | 4 | **Good German** | **56** of 60 points, graded blind | Qwen4 reached only 38 to 44 in the same test and was ruled out for that reason | [Six alternatives](#six-alternatives-that-did-not-make-it) |
 | 5 | **Uncensored** | **15** of 15 sensitive questions answered (the original: 11, plus 3 evasions, 1 refusal) | the same weights without the built-in refusals; this is the version in daily use | [docs/steuervektor.md](docs/steuervektor.md) |
-| 6 | **Continuously tested and measured, improved by our own build** | **29** Strata releases, all on the same card; strata-xtx reads short texts 1.8 times as fast as the original, medium ones +23 %, long ones +35 % | only what passes every test goes into use | [Strata releases on this card](#strata-releases-on-this-card), [strata-xtx against the standard release](#strata-xtx-against-the-standard-release) |
+| 6 | **Continuously tested and measured, improved by our own build** | **32** Strata releases, all on the same card; strata-xtx reads short texts 2.1 times as fast as the original, medium ones +32 %, long ones +44 % | only what passes every test goes into use | [Strata releases on this card](#strata-releases-on-this-card), [strata-xtx against the standard release](#strata-xtx-against-the-standard-release) |
 
 **The NAS stays a NAS:** while the model writes, files come off the NAS at 1,174 instead of 1,175 MB/s, and a 4K video is converted alongside at least 5 times faster than real time ([The NAS at work while the model writes](#the-nas-at-work-while-the-model-writes)).
 <!-- /zahlen:ziele -->
 
 **Three limits:**
 
-- **Memory is tight:** 3.9 to 7.7 GiB free with the model loaded ([where the memory goes](#how-long-a-long-prompt-takes-and-where-the-memory-goes)).
-- **Waiting with very long prompts and for a second person:** 250,000 tokens take 78 s to the first word, a second person waits 6.2 s in the median, 8.0 s at most ([Two people at the same time](#two-people-at-the-same-time)).
+- **Memory is tight:** 5.1 to 8.4 GiB free with the model loaded ([where the memory goes](#how-long-a-long-prompt-takes-and-where-the-memory-goes)).
+- **Waiting with very long prompts and for a second person:** 250,000 tokens take 79 s to the first word, a second person waits 6.1 to 7.2 s in the median, 8.1 s at most ([Two people at the same time](#two-people-at-the-same-time)).
 - **Dock dropout:** with a model loaded the NAS reboots; mitigated, not solved ([Dock and link](#dock-and-link-what-you-need-to-know), followed by the biggest open risk).
 
 ### 1 to 6 ensure and enable:
@@ -86,7 +86,7 @@ The first measurement against Ollama (October 2026, Strata 0.1.44.1), which show
 **Why a 125B model fits on a 24 GB card:** Flash-Next is a Mixture-of-Experts model; only a few experts run per
 token. Strata keeps the frequently used experts in VRAM and the rest in system RAM, and computes missing experts
 on the CPU instead of copying them over the x4 link. The iDX's fast LPDDR5X is what makes this work: with the model
-loaded, 53–57 GiB of the 64 GB are in use. A dense 70B model on the same hardware is slow (measured: 2.7 T/s, see below), because
+loaded, 54–57 GiB of the 64 GB are in use. A dense 70B model on the same hardware is slow (measured: 2.7 T/s, see below), because
 it has to read all weights for every token.
 
 **Two GPUs, cleanly separated:** the Arc iGPU (`renderD128`) handles media, the XTX (`renderD129`) only runs
@@ -97,11 +97,11 @@ container. UGOS (1.21.1) lists the card under Control Panel → Hardware & Power
 
 ![Time to first token from 4K to 250K](bilder/kontext-en.png)
 
-Reading grows almost linearly with the prompt. In October 2026 (Strata 0.2.2) it took 5.5 s at 4K, 26 s at 32K, 1.8 min at 128K and 3.6 min at 250K. **With strata-xtx** (`0.2.37-xtx3`) on 22 Dec 2026 it takes 2.6 s at 4K, 6.6 s at 16K, 18.1 s at 65K, 37.0 s at 130K and 75 s at 248K. Compared with the unchanged release (needle test, the same prompt, the needle found every time; my own build on 22 Dec, the release on 4 Dec with engine 0.1.73, which reads as fast as the new one): 34 against 45 s at 128,000 tokens and 78 against 102 s at 250,000 tokens (the 0.2.20 release still took 73 and 175 s). Strata's conversation cache keeps an agent session from paying this again on every turn: in `strata_bench.py`'s agent run only 5 tokens per session are read twice.
+Reading grows almost linearly with the prompt. In October 2026 (Strata 0.2.2) it took 5.5 s at 4K, 26 s at 32K, 1.8 min at 128K and 3.6 min at 250K. **With strata-xtx** (`0.2.46-xtx3`) on 30 Dec 2026 it takes 2.5 s at 4K, 6.5 s at 16K, 18.8 s at 65K, 37.9 s at 130K and 78 s at 248K. Compared with the unchanged 0.2.46 release (needle test, the same prompt, the same day, the needle found every time): 34 against 51 s at 128,000 tokens and 79 against 111 s at 250,000 tokens (the 0.2.20 release still took 73 and 175 s). Strata's conversation cache keeps an agent session from paying this again on every turn: in `strata_bench.py`'s agent run about 4,430 tokens per session are read twice on 0.2.46; on 0.2.42 it was 5. In the second and third turn Strata now reads the whole, still short conversation again, and from the fourth turn on the cache works as before. The unchanged release does the same.
 
 ![RAM and VRAM with the 125B model in daily use loaded](bilder/speicher-en.png)
 
-With the uncensored version in daily use (`liber`, with image input) loaded and idle, the engine holds 43.5 GiB of the 62.3 GiB RAM (the expert weights that do not fit on the card and the conversation cache as it fills, at most 4.5 GiB and only while 1.5 GiB stay free), the NAS services and the kernel 10.9 GiB, and 8.0 GiB stay available. On the card the expert cache takes 13.6 GiB of 24 GiB, the MTP draft 1.1 GiB, everything else 8.6 GiB, 0.7 GiB stay free. The original (`faber`) keeps the K/V of the first 32K tokens in pinned RAM and has a conversation cache of 9 instead of 4.5 GiB: its engine holds 47.8 GiB and 4.6 GiB stay available, while its expert cache on the card gets 16.5 GiB. That is why the uncensored version, not the original, runs every day. Measured on 22 Dec 2026 on `0.2.37-xtx3` (`messen/daten/2026-12-22-strata-xtx-0.2.37/`). Since the first own build on 0.2.15 the engine has held practically the same amount; how much stays available depends on the other NAS services. The earlier measurements are in the data folders of the individual versions. With 64 GB RAM this is about the limit: a second large service next to it needs the conversation cache made smaller.
+With the uncensored version in daily use (`liber`, with image input) loaded and idle, the engine holds 43.4 GiB of the 62.3 GiB RAM (the expert weights that do not fit on the card and the conversation cache as it fills, at most 4.5 GiB and only while 1.5 GiB stay free), the NAS services and the kernel 10.5 GiB, and 8.4 GiB stay available. On the card the expert cache takes 14.0 GiB of 24 GiB, the MTP draft 1.3 GiB, everything else 7.8 GiB, 1.0 GiB stay free. The original (`faber`) keeps the K/V of the first 32K tokens in pinned RAM and has a conversation cache of 9 instead of 4.5 GiB: its engine holds 47.7 GiB and 5.1 GiB stay available, while its expert cache on the card gets 16.9 GiB. That is why the uncensored version, not the original, runs every day. With long prompts the available RAM falls to 4.9 GiB (uncensored version) and 3.0 GiB (original). Measured on 30 Dec 2026 on `0.2.46-xtx3` (`messen/daten/2026-12-30-strata-xtx-0.2.46/`). Since the first own build on 0.2.15 the engine has held practically the same amount; how much stays available depends on the other NAS services. The earlier measurements are in the data folders of the individual versions. With 64 GB RAM this is about the limit: a second large service next to it needs the conversation cache made smaller.
 
 ### A dense 70B model on the same card: 2.7 tokens/s
 
@@ -112,7 +112,7 @@ Llama 3.3 70B Instruct (Q4_K_M, 42.5 GB) with llama.cpp Vulkan, as many layers o
 | 42 of 81 | 22.1 GiB | 2.69 | 138 W | 14.3 Wh |
 | none (CPU only) | – | 1.44 | 101 W | 19.5 Wh |
 
-With 40 and 38 layers on the card it was 2.58 and 2.48 tokens/s. The MoE model writes 24 times faster and needs about a tenth of the energy per token. A dense model touches all its weights for every token, and half of them sit behind the CPU here.
+With 40 and 38 layers on the card it was 2.58 and 2.48 tokens/s. The MoE model writes 27 times faster and needs about a tenth of the energy per token. A dense model touches all its weights for every token, and half of them sit behind the CPU here.
 
 Two dense models that fit entirely into video memory (Qwen3.8-27B and Gemma 4 31B, both Q4) write at 37 tokens/s at 386 and 399 W: 2.9 and 3.0 Wh per 1,000 tokens, twice the 125B model.
 
@@ -233,11 +233,11 @@ How long you wait for the first word and how fast the model writes.
 <!-- zahlen:blick -->
 | | |
 |---|---|
-| Writing | 65 to 76 tokens/s, depending on the text: 76.4 in an agent run, 74.1 with short chat answers, 72–73 with long answers, 65–69 right after a fresh long prompt |
-| Reading a prompt | **2,350–3,600 tokens/s from 16K on**: 18 s for 65K tokens, 1.2 to 1.3 min for 248K |
+| Writing | 62 to 87 tokens/s, depending on the text: 86.8 in an agent run, 82.7 with short chat answers, 69–74 with long answers, 62–72 right after a fresh long prompt |
+| Reading a prompt | **2,300–3,550 tokens/s from 16K on**: 19 s for 65K tokens, 1.2 to 1.3 min for 248K |
 | Context | 256K, the needle was found 7 of 7 times up to 250K with both versions |
-| Memory | 54–58 GiB of the 64 GB RAM in use, the 24 GB card is full |
-| Power | 1.5 Wh per 1,000 tokens written; NAS and dock draw 378 to 384 W while writing, 59–61 W idle |
+| Memory | 54–57 GiB of the 64 GB RAM in use, the 24 GB card is full |
+| Power | 1.5 Wh per 1,000 tokens written; NAS and dock draw 378 to 384 W while writing, 59–61 W idle (card on its quiet setting, last measured on 0.2.34 on 18 Dec 2026) |
 | Biggest risk | a dock dropout with a model loaded reboots the NAS (kernel bug, mitigated) |
 <!-- /zahlen:blick -->
 
@@ -245,7 +245,7 @@ All values in this table are measured with strata-xtx. What the unchanged releas
 
 ### Cold start
 
-From an unloaded card to the first token: median 20.5 s in five runs on `0.2.37-xtx3` on 22 Dec (19.5 to 23.5 s, 23.5 s with a cold disk). The uncensored version: median 21.6 s. On my earlier builds from 0.2.16 on it was 18.5 to 25.5 s, with single outliers up to 58.6 s, practically as long as on the 0.2.14 release (18.5–19.5 s). Dropping the page cache before the first run made hardly any difference (21.6 s on 19 Nov).
+From an unloaded card to the first token: median 21.5 s on `0.2.46-xtx3` on 30 Dec (20.5 to 25.5 s, 25.5 s with a cold disk). The uncensored version: median 19.5 s. On my earlier builds from 0.2.16 on it was 18.5 to 25.5 s, with single outliers up to 58.6 s, practically as long as on the 0.2.14 release (18.5–19.5 s). Dropping the page cache before the first run made hardly any difference (21.6 s on 19 Nov).
 
 ![The NAS keeps working while the model writes](bilder/parallel-en.png)
 
@@ -255,14 +255,14 @@ From an unloaded card to the first token: median 20.5 s in five runs on `0.2.37-
 
 | | Wait for the first word (median) | Decode tok/s (median) |
 |---|---:|---:|
-| one person alone | 0.2 s | 76.3 |
-| two at once, person A | 6.6 s | 70.3 |
-| two at once, person B | 6.8 s | 75.5 |
-| alternating between two models | 19.5 s | – |
+| one person alone | 0.2 s | 71.3 |
+| two at once, person A | 6.1 s | 72.9 |
+| two at once, person B | 7.2 s | 84.8 |
+| alternating between two models | 18.8 s | – |
 
-Strata answers one request after the other: the second person waits until the first answer is finished, 6.1 s in the median and 8.6 s at most with answers of up to 400 tokens (measured on faber), and then gets the full speed. If two people use two different models, the card reloads on every change, about 20 s each time. For shared use, one model for everyone. Measured on 22 Dec 2026 on `0.2.37-xtx3`: the two waited 6.1 and 6.2 s in the median; a model change took 17.7 to 24.4 s. On 29 Nov a model change once took 49 and once 69 s: the engine then read the model's 40 GiB from disk at 1.5 instead of 8.4 GiB/s, because the other model had pushed them out of the page cache – 62 GiB of RAM do not hold both. On the 0.2.14 release the second person waited 9.5 s.
+Strata answers one request after the other: the second person waits until the first answer is finished, 6.1 to 7.2 s in the median and 8.1 s at most with answers of up to 400 tokens (measured on faber), and then gets the full speed. If two people use two different models, the card reloads on every change, 19 s in the median. For shared use, one model for everyone. Measured on 30 Dec 2026 on `0.2.46-xtx3`. On 29 Nov a model change once took 49 and once 69 s: the engine then read the model's 40 GiB from disk at 1.5 instead of 8.4 GiB/s, because the other model had pushed them out of the page cache – 62 GiB of RAM do not hold both. On the 0.2.14 release the second person waited 9.5 s.
 
-Scripts: `messen/betrieb.py`, `messen/dicht70.py`, `messen/werksmodell.py`, `messen/transkodieren.sh`, `messen/zwei.py`. Raw data: `messen/daten/2026-12-22-strata-xtx-0.2.37/` (`0.2.37-xtx3`), `messen/daten/2026-12-19-strata-xtx-0.2.35/` (`0.2.35-xtx3`), `messen/daten/2026-12-18-strata-xtx-0.2.34/` (`0.2.34-xtx3`), `messen/daten/2026-12-16-strata-xtx-0.2.33/` (`0.2.33-xtx3`), `messen/daten/2026-12-16-strata-xtx-0.2.32/` (`0.2.32-xtx3`), `messen/daten/2026-12-14-strata-xtx-0.2.31/` (`0.2.31-xtx3`), `messen/daten/2026-12-13-strata-xtx-0.2.30/` (`0.2.30-xtx3`), `messen/daten/2026-12-08-strata-xtx-0.2.29/` (`0.2.29-xtx3`), `messen/daten/2026-12-05-strata-xtx-0.2.28/` (`0.2.28-xtx3`), `messen/daten/2026-12-04-strata-xtx-0.2.25/` (`0.2.25-xtx3`), `messen/daten/2026-11-29-strata-xtx-0.2.23/` (`0.2.23-xtx3`), `messen/daten/2026-11-26-strata-xtx-0.2.22/` (`0.2.22-xtx3`), `messen/daten/2026-11-24-strata-xtx-0.2.21/` (`0.2.21-xtx3`), `messen/daten/2026-11-23-strata-xtx-0.2.20/` (`0.2.20-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.19/` (`0.2.19-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.18/` (own build on 0.2.18), `messen/daten/2026-11-21-strata-xtx-0.2.17/` (own build on 0.2.17), `messen/daten/2026-11-19-strata-xtx-0.2.16/` (own build on 0.2.16, with the load test), `messen/daten/2026-11-18-strata-xtx/` (own build on 0.2.15), `messen/daten/2026-11-16-betrieb/` (release 0.2.14) and `messen/daten/2026-11-15-betrieb/`.
+Scripts: `messen/betrieb.py`, `messen/dicht70.py`, `messen/werksmodell.py`, `messen/transkodieren.sh`, `messen/zwei.py`. Raw data: `messen/daten/2026-12-30-strata-xtx-0.2.46/` (`0.2.46-xtx3`), `messen/daten/2026-12-22-strata-xtx-0.2.37/` (`0.2.37-xtx3`), `messen/daten/2026-12-19-strata-xtx-0.2.35/` (`0.2.35-xtx3`), `messen/daten/2026-12-18-strata-xtx-0.2.34/` (`0.2.34-xtx3`), `messen/daten/2026-12-16-strata-xtx-0.2.33/` (`0.2.33-xtx3`), `messen/daten/2026-12-16-strata-xtx-0.2.32/` (`0.2.32-xtx3`), `messen/daten/2026-12-14-strata-xtx-0.2.31/` (`0.2.31-xtx3`), `messen/daten/2026-12-13-strata-xtx-0.2.30/` (`0.2.30-xtx3`), `messen/daten/2026-12-08-strata-xtx-0.2.29/` (`0.2.29-xtx3`), `messen/daten/2026-12-05-strata-xtx-0.2.28/` (`0.2.28-xtx3`), `messen/daten/2026-12-04-strata-xtx-0.2.25/` (`0.2.25-xtx3`), `messen/daten/2026-11-29-strata-xtx-0.2.23/` (`0.2.23-xtx3`), `messen/daten/2026-11-26-strata-xtx-0.2.22/` (`0.2.22-xtx3`), `messen/daten/2026-11-24-strata-xtx-0.2.21/` (`0.2.21-xtx3`), `messen/daten/2026-11-23-strata-xtx-0.2.20/` (`0.2.20-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.19/` (`0.2.19-xtx3`), `messen/daten/2026-11-22-strata-xtx-0.2.18/` (own build on 0.2.18), `messen/daten/2026-11-21-strata-xtx-0.2.17/` (own build on 0.2.17), `messen/daten/2026-11-19-strata-xtx-0.2.16/` (own build on 0.2.16, with the load test), `messen/daten/2026-11-18-strata-xtx/` (own build on 0.2.15), `messen/daten/2026-11-16-betrieb/` (release 0.2.14) and `messen/daten/2026-11-15-betrieb/`.
 
 ## Goal 3: Large context
 
@@ -271,7 +271,7 @@ Scripts: `messen/betrieb.py`, `messen/dicht70.py`, `messen/werksmodell.py`, `mes
 ### Throughput vs context depth (1K to 248K)
 
 One fresh prompt per run, then 256 new tokens; engine timings, median of 2–3 runs. My own build
-`0.2.37-xtx3` was measured on 22 Dec 2026 with the card at full power (`messen/daten/tiefe-20261222-0.2.37.jsonl`), the 0.2.14 release on 16 Nov 2026 with the same production config
+`0.2.46-xtx3` was measured on 30 Dec 2026 with the card at full power (`messen/daten/tiefe-20261230-0.2.46.jsonl`), the 0.2.14 release on 16 Nov 2026 with the same production config
 (`messen/daten/tiefe-20261116.jsonl`). "Without MTP head" is the release with `--mtp` removed (a native pack still
 needs `--spec`, but gets almost no drafts).
 
@@ -279,18 +279,18 @@ needs `--spec`, but gets almost no drafts).
 
 | Prompt tokens | Decode **strata-xtx** | Decode release 0.2.14 | Decode release 0.2.14 without MTP head | Prefill **strata-xtx** | Prefill release 0.2.14 | Prefill release 0.2.14 without MTP head | MTP acceptance (release 0.2.14) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 995 | 68.8 | 58.3 | 43.3 | 736 | 468 | 486 | 41 % |
-| 4,069 | 68.6 | 59.4 | 45.1 | 1,540 | 803 | 841 | 45 % |
-| 16,251 | 67.4 | 58.5 | 44.2 | 2,447 | 1,365 | 1,468 | 47 % |
-| 65,027 | 66.9 | 57.2 | 45.4 | **3,594** | 1,362 | 1,431 | 50 % |
-| 129,846 | 66.2 | 54.9 | 45.0 | **3,507** | 1,324 | 1,373 | 52 % |
-| 248,162 | 65.0 | 51.2 | 42.7 | **3,327** | 1,216 | 1,234 | 41 % |
+| 995 | 72.3 | 58.3 | 43.3 | 914 | 468 | 486 | 41 % |
+| 4,069 | 61.9 | 59.4 | 45.1 | 1,651 | 803 | 841 | 45 % |
+| 16,251 | 64.6 | 58.5 | 44.2 | 2,492 | 1,365 | 1,468 | 47 % |
+| 65,119 | 63.0 | 57.2 | 45.4 | **3,462** | 1,362 | 1,431 | 50 % |
+| 129,852 | 67.6 | 54.9 | 45.0 | **3,430** | 1,324 | 1,373 | 52 % |
+| 248,137 | 63.6 | 51.2 | 42.7 | **3,202** | 1,216 | 1,234 | 41 % |
 
-strata-xtx was measured as `0.2.37-xtx3` on 22 Dec, the release here is 0.2.14 of 16 Nov: there is no depth series with the 0.2.37 release; the comparison on the same base and the same day is in the [table at the top](#strata-xtx-against-the-standard-release). The prompt tokens are those of the own build's run. The uncensored version (`liber`) reads 611 / 1,315 / 2,393 / 3,567 / 3,588 / 3,285 tokens/s on my own build and writes 58.6 / 60.3 / 61.6 / 57.0 / 65.4 / 64.8 tokens/s at the same six depths. Without the MTP head my own build reads equally fast (815 to 3,611 tokens/s) and writes 53.6 / 53.3 / 53.6 / 53.4 / 53.1 / 49.5 tokens/s; so from 16K on the head adds 25 to 31 % to decode, and 46–53 % of its drafts are accepted. Against the depth series of my earlier builds (one file per version in `messen/daten/tiefe-*.jsonl`) reading stays within a few per cent; decode moves between days by more than between versions.
+strata-xtx was measured as `0.2.46-xtx3` on 30 Dec, the release here is 0.2.14 of 16 Nov: there is no depth series with the 0.2.46 release; the comparison on the same base and the same day is in the [table at the top](#strata-xtx-against-the-standard-release). The prompt tokens are those of the own build's run. The uncensored version (`liber`) reads 774 / 1,504 / 2,311 / 3,428 / 3,512 / 3,329 tokens/s on my own build and writes 72.0 / 68.4 / 66.2 / 63.3 / 65.8 / 64.3 tokens/s at the same six depths. Without the MTP head my own build reads equally fast (977 to 3,608 tokens/s) and writes 56.5 / 54.7 / 54.2 / 53.4 / 52.7 / 53.3 tokens/s; so from 16K on the head adds 18 to 28 % to decode, and 46–54 % of its drafts are accepted. Against the depth series of my earlier builds (one file per version in `messen/daten/tiefe-*.jsonl`) reading stays within a few per cent; decode moves between days by more than between versions.
 
-My own build reads 1.6 to 2.7 times as fast as the release at every depth, at 2,450–3,600 tok/s from 16K on. In this series it decodes at 65–69 tok/s, the release on 16 Nov at 51–59 tok/s; most of that gap is the scatter between days: alternating directly on 22 Dec, release and own build decode at 74.0 and 74.1 tok/s in chat and at 80.6 and 76.4 tok/s in an agent run (see [Strata releases](#strata-releases-on-this-card)). On the release decode drops little with depth (58 → 51 tok/s
-with MTP), MTP adds 20–35 % at every depth there, prefill stays at 1,210–1,470 tok/s from 16K on, over the x4 link. The comparison with the first run of 17 Oct on 0.1.44.1 is in [docs/geschichte.md](docs/geschichte.md#throughput-vs-context-depth-the-first-run-of-17-oct-2026). **Recall** (Strata's `needle_bench.py`, 22 Dec 2026 on `0.2.37-xtx3`): the code word was found
-every time at 32K and 128K at depths of 10, 50 and 90 % and at 250K at a depth of 50 %, by the original and by the uncensored version, 7 of 7 each (`messen/daten/2026-12-22-strata-xtx-0.2.37/needles-*.json`).
+My own build reads 1.8 to 2.6 times as fast as the release at every depth, at 2,490–3,460 tok/s from 16K on. In this series it decodes at 62–72 tok/s, the release on 16 Nov at 51–59 tok/s; most of that gap is the scatter between days: alternating directly on 30 Dec, release and own build decode at 83.9 and 82.7 tok/s in chat and at 83.8 and 86.8 tok/s in an agent run (see [Strata releases](#strata-releases-on-this-card)). On the release decode drops little with depth (58 → 51 tok/s
+with MTP), MTP adds 20–35 % at every depth there, prefill stays at 1,210–1,470 tok/s from 16K on, over the x4 link. The comparison with the first run of 17 Oct on 0.1.44.1 is in [docs/geschichte.md](docs/geschichte.md#throughput-vs-context-depth-the-first-run-of-17-oct-2026). **Recall** (Strata's `needle_bench.py`, 30 Dec 2026 on `0.2.46-xtx3`): the code word was found
+every time at 32K and 128K at depths of 10, 50 and 90 % and at 250K at a depth of 50 %, by the original and by the uncensored version, 7 of 7 each (`messen/daten/2026-12-30-strata-xtx-0.2.46/needles-*.json`).
 
 ![MTP acceptance vs context depth](bilder/mtp-annahme-en.png)
 
@@ -329,7 +329,7 @@ Every new Strata release is measured on the day it comes out; the own build stra
 
 ### Strata releases on this card
 
-**Every Strata release since 0.2.0-beta except 0.2.36, 0.2.38 and 0.2.41 is tested here, 31 releases up to 0.2.42.** (0.2.40 only changes the app and the control package; the engine stays that of 0.2.39.) Since 3 Dec 2026 every new release goes through my test chain on the day it comes out, without me stepping in, and goes into use only if everything is green:
+**Every Strata release since 0.2.0-beta except 0.2.36, 0.2.38, 0.2.41, 0.2.43 and 0.2.44 is tested here, 32 releases up to 0.2.46.** (0.2.40 only changes the app and the control package; the engine stays that of 0.2.39. On 0.2.45 I mainly measured my own build, against 0.2.35 and 0.2.46.) Since 3 Dec 2026 every new release goes through my test chain on the day it comes out, without me stepping in, and goes into use only if everything is green:
 
 | Stage | What is checked |
 |---|---|
@@ -342,7 +342,7 @@ Every new Strata release is measured on the day it comes out; the own build stra
 | Comparison block | previous and new release and my build, each loaded fresh five times, in the format of the release notes |
 | Switch-over | only if everything is green, then an acceptance test and a full re-measurement |
 
-The chart shows the speed of every release up to 0.2.37, measured with the identical run config and only engine and control swapped. The diamonds show my own build, which has been in use since 18 Nov 2026, measured alternating with the release; the open red diamond at 0.2.19 shows where reading would have landed without `0.2.19-xtx3`. 0.2.26 and 0.2.27 have no speed run of their own because they keep the engine of 0.2.25 for this model. Two caveats: the chart shows speed, not quality (for that see [How exact are the numbers?](#how-exact-are-the-numbers)), and values move more between two days than between two releases.
+The chart shows the speed of every release up to 0.2.46, measured with the identical run config and only engine and control swapped; on 0.2.46 the release and my own build both have all model data pinned in RAM (`STRATA_ARENA_PIN_GIB=0`). The diamonds show my own build, which has been in use since 18 Nov 2026, measured alternating with the release; the open red diamond at 0.2.19 shows where reading would have landed without `0.2.19-xtx3`. 0.2.26 and 0.2.27 have no speed run of their own because they keep the engine of 0.2.25 for this model. Two caveats: the chart shows speed, not quality (for that see [How exact are the numbers?](#how-exact-are-the-numbers)), and values move more between two days than between two releases.
 
 ![Strata releases on the same card](bilder/versionen-en.png)
 
@@ -353,39 +353,41 @@ The latest releases; all earlier ones with tables and raw data in [docs/releases
 | 0.2.34 | 18 Dec | tested as a release (engine 0.1.84, control 0.1.84); reading 846 / 2,005 / 2,422 tokens/s at 4K / 16K / 32K (release 0.2.33: 835 / 1,993 / 2,329); in the format of the release notes prose 65.5 against 64.8, document 68.0 against 66.5 tokens/s for 0.2.33 (uncensored version); again a new engine for the card, faster on the RX 7900 class according to the release notes, here as fast as 0.2.33; besides, Qwen4 on the main engine on every AMD card and the Radeon 890M | – |
 | own build strata-xtx `0.2.34-xtx3` | 18 Dec | **in production** from 18 Dec, 15:16, to 19 Dec, 19:39, switched over by my release chain; reads **1,701 / 2,532 / 3,243** tokens/s at 4K / 16K / 32K (release 0.2.34 in the same runs: 846 / 2,005 / 2,422), decodes at 81.2 instead of 69.8 tokens/s in chat; the task set's prompt of 247,954 tokens in 71 to 72 s; task set 98 (original) and 98 (uncensored version); 90 minutes of continuous load without an error; self-rescue checked with the uncensored version ([docs/releases.md](docs/releases.md)) | – |
 | 0.2.35 | 19 Dec | tested as a release (engine 0.1.84 from the 0.2.34 package, control 0.1.85); reading 848 / 2,009 / 2,435 tokens/s at 4K / 16K / 32K (release 0.2.34: 846 / 2,005 / 2,422); in the format of the release notes at full power prose 66.4 against 67.1, document 70.1 against 70.7 tokens/s for 0.2.34 (uncensored version); no new engine package for the card, the focus according to the release notes is Qwen4, as fast as before for this model | – |
-| own build strata-xtx `0.2.35-xtx3` | 19 Dec | **in production, current** (since 19 Dec, 19:39; in between `0.2.37-xtx3` on 22 Dec from 07:11 to 14:47 and `0.2.42-xtx3` on 25 Dec from 03:22 to 11:58); built from the 0.2.35 source (engine 0.1.85); at full power reads **1,695 / 2,534 / 3,212** tokens/s at 4K / 16K / 32K (release 0.2.35 in the same runs: 846 / 1,999 / 2,425), decodes at 81.6 instead of 74.4 tokens/s in chat; the task set's 247,954-token prompt in 73 to 74 s; task set 98 (original) and 97 (uncensored version); 90 minutes of continuous load without an error; self-rescue checked with the uncensored version ([docs/releases.md](docs/releases.md)) | – |
+| own build strata-xtx `0.2.35-xtx3` | 19 Dec | **in production** from 19 Dec, 19:39, to 29 Dec, 23:11 (in between `0.2.37-xtx3` on 22 Dec from 07:11 to 14:47 and `0.2.42-xtx3` on 25 Dec from 03:22 to 11:58); built from the 0.2.35 source (engine 0.1.85); at full power reads **1,695 / 2,534 / 3,212** tokens/s at 4K / 16K / 32K (release 0.2.35 in the same runs: 846 / 1,999 / 2,425), decodes at 81.6 instead of 74.4 tokens/s in chat; the task set's 247,954-token prompt in 73 to 74 s; task set 98 (original) and 97 (uncensored version); 90 minutes of continuous load without an error; self-rescue checked with the uncensored version ([docs/releases.md](docs/releases.md)) | – |
 | 0.2.37 | 22 Dec | tested as a release (engine 0.1.84 from the 0.2.34 package, control 0.1.89); reading 850 / 2,005 / 2,399 tokens/s at 4K / 16K / 32K (release 0.2.35: 848 / 2,009 / 2,435); in the format of the release notes at full power prose 66.9 against 65.8, document 71.6 against 68.2 tokens/s for 0.2.35 (uncensored version); no new engine package for the card, the focus according to the release notes is Qwen4 | – |
 | own build strata-xtx **`0.2.37-xtx3`** | 22 Dec | in production on 22 Dec from 07:11 to 14:47, then back to `0.2.35-xtx3` because of the slower writing; built from the 0.2.37 source (engine 0.1.89); at full power reads **1,548 / 2,451 / 3,220** tokens/s at 4K / 16K / 32K (release 0.2.37 in the same runs: 846 / 1,998 / 2,389), decodes at 74.1 tokens/s in chat like the release (74.0) and more slowly than my previous build; the task set's 247,954-token prompt in 73 to 74 s; task set 96 (original) and 98 (uncensored version); 90 minutes of continuous load without an error; self-rescue checked with the uncensored version ([docs/releases.md](docs/releases.md)) | – |
 | 0.2.39 | 23 Dec | tested as a release (engine 0.1.91, control 0.1.91), again a new engine package for this card; at full power reads 777 / 1,934 / 2,365 tokens/s at 4K / 16K / 32K, decodes at 79.3 tokens/s in chat; in the format of the release notes prose 67.3 against 66.8, document 71.2 against 67.1 tokens/s for 0.2.37 (uncensored version); the focus according to the release notes is DeepSeek-V4.1-Flash-1214 | – |
 | own build strata-xtx **`0.2.39-xtx3`** | 23 Dec | tested, **not put into use**: writing speed too uneven from load to load with the uncensored version; at full power reads **1,582 / 2,433 / 3,269** tokens/s at 4K / 16K / 32K, decodes at 73.6 tokens/s in chat (release 0.2.39 in the same runs: 79.3); task set 95 (original) and 97 (uncensored version); 90 minutes of continuous load without an error ([docs/releases.md](docs/releases.md)) | – |
 | 0.2.42 | 25 Dec | tested as a release (engine 0.1.94, control 0.1.94), again a new engine package for this card; at full power reads 772 / 1,928 / 2,371 tokens/s at 4K / 16K / 32K, decodes at 74.8 tokens/s in chat; in the format of the release notes prose 69.8 against 70.7, document 73.4 against 72.5 tokens/s for 0.2.39 (uncensored version); the focus according to the release notes is NemoChonk-Nano-95B | [#11607](https://github.com/Niko1221/Strata/issues/11607) |
 | own build strata-xtx **`0.2.42-xtx3`** | 25 Dec | in production on 25 Dec from 03:22 to 11:58, then back to `0.2.35-xtx3` because of the slower writing: 70.1 instead of 77.3 (uncensored version) and 71.9 instead of 81.4 tokens/s (original) in chat, measured directly against each other; cause: since 0.2.37 Strata pins only part of the model in RAM; at full power reads **1,567 / 2,428 / 3,248** tokens/s at 4K / 16K / 32K; task set 98 (original) and 95 (uncensored version); 90 minutes of continuous load without an error ([docs/releases.md](docs/releases.md)) | [#11607](https://github.com/Niko1221/Strata/issues/11607) |
+| 0.2.46 | 30 Dec | tested as a release (engine 0.1.98, control 0.1.98), a new engine package for this card; at full power reads 830 / 1,897 / 2,259 tokens/s at 4K / 16K / 32K, decodes at 83.9 tokens/s in chat, with all model data pinned in RAM; according to the release notes the Linux packages for AMD cards are repacked, which fixes a crash at start-up of 0.2.45 | – |
+| own build strata-xtx **`0.2.46-xtx3`** | 30 Dec | **in production, current** (since 30 Dec, 16:47; from 29 Dec, 23:11, the build on 0.2.45 ran); built from the 0.2.46 source (engine 0.1.98), with three settings in the run config; at full power reads **1,737 / 2,499 / 3,256** tokens/s at 4K / 16K / 32K (release 0.2.46 in the same runs: 830 / 1,897 / 2,259), decodes at 82.7 tokens/s in chat; the task set's 247,954-token prompt in 72 to 74 s; task set 98 each (original and uncensored version); 90 minutes of continuous load without an error; self-rescue checked with the uncensored version ([docs/releases.md](docs/releases.md)) | [#11607](https://github.com/Niko1221/Strata/issues/11607) |
 
 ### strata-xtx against the standard release
 
-What runs here is not the Strata release but my own build [strata-xtx](https://github.com/faf-net/strata-xtx): the same Strata with a small patch that, on this card, turns on by itself what speeds up prompt reading. What that brings over the unchanged release, both on Strata 0.2.37 and measured on the same machine on 22 Dec 2026, the card at full power:
+What runs here is not the Strata release but my own build [strata-xtx](https://github.com/faf-net/strata-xtx): the same Strata with a small patch that, on this card, turns on by itself what speeds up prompt reading. What that brings over the unchanged release, both on Strata 0.2.46 and measured on the same machine on 30 Dec 2026, the card at full power:
 
 <!-- zahlen:vergleich -->
-| | Release 0.2.37 | **strata-xtx** `0.2.37-xtx3` |
+| | Release 0.2.46 | **strata-xtx** `0.2.46-xtx3` |
 |---|---:|---:|
-| Reading a prompt, 4K | 846 tokens/s | **1,548 tokens/s** (1.8×) |
-| Reading a prompt, 16K | 1,998 tokens/s | **2,451 tokens/s** (1.2×) |
-| Reading a prompt, 32K | 2,389 tokens/s | **3,220 tokens/s** (1.3×) |
-| Wait for the first word, prompt of 128,000 tokens | 45 s | **34 s** |
-| Wait for the first word, prompt of 250,000 tokens | 102 s | **78 s** |
-| Decode in chat | 74.0 tokens/s | 74.1 tokens/s |
-| Decode in an agent run | 80.6 tokens/s | 76.4 tokens/s |
+| Reading a prompt, 4K | 830 tokens/s | **1,737 tokens/s** (2.1×) |
+| Reading a prompt, 16K | 1,897 tokens/s | **2,499 tokens/s** (1.3×) |
+| Reading a prompt, 32K | 2,259 tokens/s | **3,256 tokens/s** (1.4×) |
+| Wait for the first word, prompt of 128,000 tokens | 51 s | **34 s** |
+| Wait for the first word, prompt of 250,000 tokens | 111 s | **79 s** |
+| Decode in chat | 83.9 tokens/s | 82.7 tokens/s |
+| Decode in an agent run | 83.8 tokens/s | 86.8 tokens/s |
 | Quality, my own task set (102 tasks) | same (compared on 0.2.16) | 96–98 in 6 runs each, both versions |
 | Memory, cold start | same | same |
 <!-- /zahlen:vergleich -->
 
-- **Reading:** `tools/strata_bench.py --long`, median of three alternating runs, since 0.2.35 with the card at full power. **Wait:** `tools/needle_bench.py` with the original, the hidden number found every time. The 0.2.37 release has no new engine package for the card; it keeps engine 0.1.84 from 0.2.34, with control 0.1.89; my own build is built from the 0.2.37 source (engine 0.1.89). I did not repeat the needle test of the release: the 45 and 102 s are from 4 Dec with engine 0.1.73; today's engine reads at least as fast in the quiet run (850 / 2,005 / 2,399 against 835 / 1,993 / 2,329 tokens/s with 0.2.33).
-- **Decode:** On 0.2.35 my own build still wrote 10 to 12 % faster than the release, on 0.2.37 no longer. Measured directly against each other on 22 Dec 2026, three alternating runs each, `0.2.37-xtx3` writes more slowly than `0.2.35-xtx3` in chat: 72.3 against 75.7 tokens/s with the uncensored version, 72.5 against 78.9 with the original ([docs/releases.md](docs/releases.md)). On 0.2.42 I found the cause, a limit on the memory pinned for the card ([follow-up 25 Dec](docs/releases.md)); until the way around it is fully checked, `0.2.35-xtx3` runs here.
-- **Quality:** on 0.2.37 96 with the original and 98 with the uncensored version, on 0.2.35 98 with the original and 97 with the uncensored version, on 0.2.34 98 each, on 0.2.33, 0.2.32 and 0.2.31 97 of 102 with the original and with the uncensored version alike; on 0.2.30 96 to 97 with the original and 96 to 98 with the uncensored version, in six runs each, and on 0.2.29 96 to 98 for both ([How exact are the numbers?](#how-exact-are-the-numbers)). Across my builds on 0.2.15 to 0.2.37 both land at 95 to 98 depending on the run, and on the unchanged 0.2.16 release it was the same. Counts re-graded on 3 Dec 2026 ([why](docs/releases.md#correction-3-dec-2026-re-graded-task-counts)).
-- **Memory and cold start** are compared against the 0.2.14 release of 16 Nov; I did not measure either separately for the 0.2.37 release.
+- **Reading:** `tools/strata_bench.py --long`, median of three alternating runs, since 0.2.35 with the card at full power. **Wait:** `tools/needle_bench.py` with the original, the hidden number found every time. Both run with `STRATA_ARENA_PIN_GIB=0`, the release with the tuning table from its package, my own build with mine. With my table the release also reads 16K and 32K about 5 % faster (1,993 and 2,379 tokens/s), and 4K at the same speed.
+- **Decode:** In chat my own build writes at 82.7 and the release at 83.9 tokens/s, in the agent run at 86.8 against 83.8. The single runs spread more than these values differ. On 0.2.37 and 0.2.42 my own build wrote more slowly than on 0.2.35, because Strata pins only part of the model in RAM. `STRATA_ARENA_PIN_GIB=0` fixes that: measured directly against each other, `0.2.45-xtx3` writes at 79.0 against 76.0 tokens/s for `0.2.35-xtx3` in chat (uncensored version) and 82.9 against 78.8 (original), and `0.2.46-xtx3` is as fast as `0.2.45-xtx3` ([docs/releases.md](docs/releases.md)).
+- **Quality:** on 0.2.46 98 each with the original and the uncensored version, on 0.2.37 96 with the original and 98 with the uncensored version, on 0.2.35 98 with the original and 97 with the uncensored version, on 0.2.34 98 each, on 0.2.33, 0.2.32 and 0.2.31 97 of 102 with the original and with the uncensored version alike; on 0.2.30 96 to 97 with the original and 96 to 98 with the uncensored version, in six runs each, and on 0.2.29 96 to 98 for both ([How exact are the numbers?](#how-exact-are-the-numbers)). Across my builds on 0.2.15 to 0.2.46 both land at 95 to 98 depending on the run, and on the unchanged 0.2.16 release it was the same. Counts re-graded on 3 Dec 2026 ([why](docs/releases.md#correction-3-dec-2026-re-graded-task-counts)).
+- **Memory and cold start** are compared against the 0.2.14 release of 16 Nov; I did not measure either separately for the 0.2.46 release.
 - **The price:** the answers are not bit for bit the same, and the card draws 25 to 30 W more while reading. Because reading takes half as long, the energy per token read is still about half as high.
 
-![Release 0.2.37 against strata-xtx 0.2.37-xtx3: reading at 4K, 16K and 32K, waiting time at 128K and 250K tokens, decode in chat and in an agent run](bilder/eigenbau-en.png)
+![Release 0.2.46 against strata-xtx 0.2.46-xtx3: reading at 4K, 16K and 32K, waiting time at 128K and 250K tokens, decode in chat and in an agent run](bilder/eigenbau-en.png)
 
 What my own build does differently, how it is checked and how it came about: [section below](#my-own-build-strata-xtx-the-prompt-reading-switches-in-the-code). Further down, every speed figure says whether it was measured with strata-xtx or with a release.
 
@@ -393,10 +395,10 @@ What my own build does differently, how it is checked and how it came about: [se
 
 Strata's engine ships with switches (environment variables) for reading the prompt that stay off on the RX 7900 XTX, because several of them change the rounding. On newer cards Strata turns comparable ones on by itself. My own build [strata-xtx](https://github.com/faf-net/strata-xtx) does the same for exactly one case: Linux, a single visible graphics card, and that card a discrete gfx1100 one. The patch is small, about 215 lines in five files; everything else is unchanged Strata.
 
-- **What it turns on:** a table of 28 switches. The engine newly sets 27 of them, one is already on in the release. On top, a bare `--prefill auto` may take chunks of up to 32,768 tokens; since `0.2.19-xtx3` the table also holds Strata's own switch `STRATA_GFX11_CHUNK=1` for this, because otherwise 0.2.19 holds the big chunks back behind a RAM guard ([docs/releases.md](docs/releases.md)). In the run config, `env` only holds the hipBLASLt table (`STRATA_HIPBLASLT_TUNING`) and no switch for prompt reading any more.
+- **What it turns on:** a table of 28 switches. The engine newly sets 27 of them, one is already on in the release. On top, a bare `--prefill auto` may take chunks of up to 32,768 tokens; since `0.2.19-xtx3` the table also holds Strata's own switch `STRATA_GFX11_CHUNK=1` for this, because otherwise 0.2.19 holds the big chunks back behind a RAM guard ([docs/releases.md](docs/releases.md)). In the run config, `env` no longer holds a switch for prompt reading, only the hipBLASLt table and, since 0.2.45, one or two memory settings ([settings](#strata-settings-that-measurably-matter)).
 - **Who wins:** a switch I set myself is never overwritten. `STRATA_GFX1100_DEFAULTS=0` turns the whole table off; the engine then reads like the release (measured on 0.2.19: 1,511 instead of 2,537 tokens/s at 16K, 1,430 instead of 3,433 at 58K).
 - **Self-rescue:** if the engine reports non-finite values and Strata's own second attempt does not help, the server starts it once more without the table and carries on in the slower mode. Since `0.2.19-xtx3` the restart also turns off Strata's own RDNA3 defaults (`STRATA_GFX11_DEFAULTS=0`). Checked with Strata's fault injection, with both versions on 0.2.17 and with the uncensored version on 0.2.18 and 0.2.19: the request that triggers it ends with an error itself (HTTP 503), then one restart, the following requests answered, a 16K prompt read at about 1,300 tokens/s afterwards, the number found.
-- **What I checked before adopting it (`0.2.37-xtx3`, 22 Dec 2026, card at full power):** speed against the build in use (`0.2.35-xtx3`: reading 16K to 128K 1 to 4 % faster with the uncensored version) and, before the switch-over, alternating with the unchanged 0.2.35 and 0.2.37 packages in the format of the release notes; the numbers are in the [table at the top](#strata-xtx-against-the-standard-release) and in [docs/releases.md](docs/releases.md). The task set scores 96 of 102 with the original and 98 with the uncensored version; on `0.2.30-xtx3` it was 96 to 97 and 96 to 98 in six runs on one day (across my builds on 0.2.15 to 0.2.37 both land at 95 to 98 depending on the run, and 97 on the unchanged 0.2.16 release); both read the 247,954-token prompt in 72.6 to 74.0 s. In five repeats each on 0.2.16, the model passed two of the tasks sometimes and sometimes not on own build and release alike, so the scores move by one or two between runs. 90 minutes of continuous load ran without an error (1,421 requests, 203 of 203 hidden numbers found, not a single non-finite value in the log, available RAM never below 2.6 GiB). Tool calls, image input and the control vector work as on the release. Self-rescue is checked with the uncensored version.
+- **What I checked before adopting it (`0.2.46-xtx3`, 30 Dec 2026, card at full power):** speed against the build in use in eight fresh loads each (`0.2.45-xtx3`: reading, and decode in chat and about a document, at most 1.6 % apart with both versions) and against the unchanged 0.2.46 package; the numbers are in the [table at the top](#strata-xtx-against-the-standard-release) and in [docs/releases.md](docs/releases.md). The task set scores 98 of 102 with both versions; across my builds on 0.2.15 to 0.2.46 both land at 95 to 98 depending on the run, and on the unchanged 0.2.16 release it was 97. Both read the 247,954-token prompt in 72.3 to 74.1 s. In five repeats each on 0.2.16, the model passed two of the tasks sometimes and sometimes not on own build and release alike, so the scores move by one or two between runs. 90 minutes of continuous load ran without an error (1,092 requests, 156 of 156 hidden numbers found, not a single non-finite value in the log, available RAM never below 6.3 GiB). Tool calls, image input and the control vector work as on the release. Self-rescue is checked with the uncensored version.
 - **Price:** the answers are not bit for bit the same as without the table, and the card draws 25 to 30 W more while reading (see [Power](#what-the-faster-reading-costs-in-power)).
 
 I test every new Strata release unchanged first, then build my own build on it, and switch over only when the checks have passed with both versions. Build path, patch and the patched source per release are in the [strata-xtx](https://github.com/faf-net/strata-xtx) repository; how it came about is in [docs/schalter.md](docs/schalter.md). The first measurement of the 28 switches on the 0.2.14 release (17/18 Nov 2026) is in [docs/geschichte.md](docs/geschichte.md#how-it-came-about-28-environment-switches-on-the-0214-release-1718-nov-2026).
@@ -407,12 +409,14 @@ I test every new Strata release unchanged first, then build my own build on it, 
 |---|---|---|
 | `--pcie-frac` | 0 | the CPU computes missing experts instead of copying them over x4; no speed loss, spares the link |
 | `--kv` | int8 | halves the KV cache, 256k context fits |
-| `--max-context` | 262144 | the trained maximum; **strata-xtx reads 250,000 tokens in 78 s**, the release in 102 s (measured on 4 Dec 2026 with engine 0.1.73) |
+| `--max-context` | 262144 | the trained maximum; **strata-xtx reads 250,000 tokens in 79 s**, the release in 111 s |
 | `--mtp` | MTP draft head | draft tokens speed up writing |
 | `--conversation-cache-mib` | 4608 | parks a session of up to ~120,000 tokens while another request runs (parked in 0.16 s, restored in 0.06 s) |
-| `STRATA_HIPBLASLT_TUNING` | `tools/hip/gfx1100-hipblaslt-100200.txt` | must match the hipBLASLt version, otherwise prompt reading is ~45 % slower |
+| `STRATA_HIPBLASLT_TUNING` | `gfx1100-hipblaslt-100401.txt`, measured myself ([`konfig/strata-xtx-0.2.46/`](konfig/strata-xtx-0.2.46/)) | must match the hipBLASLt library; the file from the 0.2.46 package hits none of the 8 shapes here. Mine covers 7 of 8 and also makes the release about 5 % faster at 16K and 32K. |
+| `STRATA_ARENA_PIN_GIB` | 0 | pins all model data in RAM, as up to 0.2.35; without it my own build writes more slowly. Lifts a protection against stalls ([#11607](https://github.com/Niko1221/Strata/issues/11607)) |
+| `STRATA_KV_AUTO_RESIDENT` | 0, uncensored version only | keeps the conversation memory on the card; otherwise less than 4 GiB RAM stay free with long prompts |
 | Quantization | IQ3_XXS instead of IQ3_S | 53 instead of 60 GiB RAM for the engine (measured in October 2026); IQ3_S leaves no room for other NAS services |
-| Own build [strata-xtx](https://github.com/faf-net/strata-xtx) instead of the release engine | not a setting: the engine turns its prompt-reading switches on by itself | reading at 4K / 16K / 32K **1,548 / 2,451 / 3,220** instead of 846 / 1,998 / 2,389 tokens/s (release 0.2.37), decode in chat the same, 5 % slower in an agent run, the same task-set score; the run config no longer holds a switch for this ([section below](#my-own-build-strata-xtx-the-prompt-reading-switches-in-the-code)) |
+| Own build [strata-xtx](https://github.com/faf-net/strata-xtx) instead of the release engine | not a setting: the engine turns its prompt-reading switches on by itself | reading at 4K / 16K / 32K **1,737 / 2,499 / 3,256** instead of 830 / 1,897 / 2,259 tokens/s (release 0.2.46), decode in chat 82.7 instead of 83.9, in an agent run 86.8 instead of 83.8 tokens/s; the run config no longer holds a switch for this ([section below](#my-own-build-strata-xtx-the-prompt-reading-switches-in-the-code)) |
 
 `--pool-workers` only applied up to 0.2.0; the row and the measurement are in [docs/geschichte.md](docs/geschichte.md#--pool-workers-up-to-020).
 
@@ -509,7 +513,7 @@ Strata's `setup.py` creates models, packs and the MTP head; they are bind-mounte
 are in `konfig/`, a llama-swap example in `konfig/llama-swap.yaml`. Put the host names the server is reached under
 into `allowed_hosts` (Strata checks the Host header against DNS rebinding).
 
-The configs in `konfig/arbeit.json`, `konfig/schnell.json` and `konfig/llama-swap.yaml` are the first version for the engine I built myself in October. **What runs today is in [`konfig/strata-xtx-0.2.35/`](konfig/strata-xtx-0.2.35/)** (`faber.json`, `liber.json`, the llama-swap macro): the same run configs as since 0.2.3.1; `env` only holds the hipBLASLt table (`STRATA_HIPBLASLT_TUNING`) and no switch for prompt reading, and since 0.2.22 `"sampling": {"temperature": 0}` keeps requests without sampling greedy (#7070). Engine and control come from my own build [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.35-xtx3` on Strata 0.2.35, which brings the switches itself. The models are named `faber` (IQ3_XXS, was `arbeit`) and `liber` (the same weights, uncensored); `velox` (IQ2_XS, was `schnell`) only serves for comparison now and keeps running on the 0.2.14 release ([`konfig/strata-0.2.14/`](konfig/strata-0.2.14/)).
+The configs in `konfig/arbeit.json`, `konfig/schnell.json` and `konfig/llama-swap.yaml` are the first version for the engine I built myself in October. **What runs today is in [`konfig/strata-xtx-0.2.46/`](konfig/strata-xtx-0.2.46/)** (`faber.json`, `liber.json`, the llama-swap macro and the hipBLASLt table): the same run configs as since 0.2.3.1; `env` holds no switch for prompt reading, only the hipBLASLt table (`STRATA_HIPBLASLT_TUNING`), `STRATA_ARENA_PIN_GIB=0` and, for `liber`, `STRATA_KV_AUTO_RESIDENT=0`, and since 0.2.22 `"sampling": {"temperature": 0}` keeps requests without sampling greedy (#7070). Engine and control come from my own build [strata-xtx](https://github.com/faf-net/strata-xtx) `0.2.46-xtx3` on Strata 0.2.46, which brings the switches itself. The models are named `faber` (IQ3_XXS, was `arbeit`) and `liber` (the same weights, uncensored); `velox` (IQ2_XS, was `schnell`) only serves for comparison now and keeps running on the 0.2.14 release ([`konfig/strata-0.2.14/`](konfig/strata-0.2.14/)).
 
 #### Full speed in the Docker image
 
@@ -537,7 +541,7 @@ version 1.19 brought kernel 6.18 with about 700 amdgpu firmware files. 1.21 fina
 
 ### Build
 
-From 21 Oct to 18 Nov 2026 engine and control came from Strata's release packages. Since 18 Nov I build the engine myself again: unchanged Strata source plus the small patch, with the build path from the [strata-xtx](https://github.com/faf-net/strata-xtx) repository (a lean build image, about five minutes); the ROCm libraries and control still come from the release packages, except for `serve/server.py`: that one file comes from the patch, the self-rescue lives in it. The image built here is still the container both run in: it brings ROCm, and the packages are mounted into it (see the llama-swap macro in `konfig/strata-xtx-0.2.35/`). The rest of this section describes the first own build from October.
+From 21 Oct to 18 Nov 2026 engine and control came from Strata's release packages. Since 18 Nov I build the engine myself again: unchanged Strata source plus the small patch, with the build path from the [strata-xtx](https://github.com/faf-net/strata-xtx) repository (a lean build image, about five minutes); the ROCm libraries and control still come from the release packages, except for `serve/server.py`: that one file comes from the patch, the self-rescue lives in it. The image built here is still the container both run in: it brings ROCm, and the packages are mounted into it (see the llama-swap macro in `konfig/strata-xtx-0.2.46/`). The rest of this section describes the first own build from October.
 
 ```bash
 docker build -t strata-hip:v0.1.45 --build-arg STRATA_REF=v0.1.45 .
@@ -568,7 +572,8 @@ Compiling took 83 s; downloading takes longer.
   konfig/arbeit.json            Flash-Next IQ3_XXS, 256k, reasoning effort high
   konfig/schnell.json           Flash-Next IQ2_XS
   konfig/llama-swap.yaml        one endpoint, one model at a time, unload after 60 min
-  konfig/strata-xtx-0.2.35/     what runs today: launch configs without switches, with the sampling block, and llama-swap macro for my own build strata-xtx 0.2.35-xtx3
+  konfig/strata-xtx-0.2.46/     what runs today: launch configs without switches for prompt reading, with the sampling block, llama-swap macro and hipBLASLt table for my own build strata-xtx 0.2.46-xtx3
+  konfig/strata-xtx-0.2.35/     the same for 0.2.35-xtx3 (in use from 19 Dec to 29 Dec 2026)
   konfig/strata-xtx-0.2.37/     the same for 0.2.37-xtx3 (in use on 22 Dec 2026 from 07:11 to 14:47)
   konfig/strata-xtx-0.2.42/     the same for 0.2.42-xtx3 (in use on 25 Dec 2026 from 03:22 to 11:58)
   konfig/strata-xtx-<version>/  the same for each release before, 0.2.33 to 0.2.16, with the times in use in docs/geschichte.md
@@ -625,7 +630,7 @@ Compiling took 83 s; downloading takes longer.
 ```
   messen/daten/                 raw data: depth sweep, strata_bench.py and needle_bench.py results
   messen/daten/qualitaet/       the three runs (gzip) and the comparison results
-  messen/daten/<date>-<topic>/  one folder per measurement or release, most with a README inside; newest: 2026-12-25-strata-xtx-0.2.42/
+  messen/daten/<date>-<topic>/  one folder per measurement or release, most with a README inside; newest: 2026-12-30-strata-xtx-0.2.46/
   messen/daten/tiefe-<date>-<version>.jsonl  speed vs context depth, one file per release
   messen/daten/README.md        every data folder and depth file with one sentence each
   messen/schalter.py            write the 28 switches into a run config, remove them, check (state of 18 Nov, for the unchanged release)

@@ -6,6 +6,66 @@ In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modell
 
 Die neueste zuerst. Jede Version ist gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Übersichtstabelle und Diagramm: [README](../README.de.md#strata-versionen-auf-dieser-karte).
 
+## Nachtrag 30.12.2026: Strata 0.2.46, `0.2.46-xtx3` in Betrieb
+
+Engine und Control 0.1.98. Laut Release-Notes sind die Linux-Pakete für AMD-Karten auf ROCm 7.14.1 neu gepackt; das behebt einen Absturz beim Start, den das Paket 0.2.45 auf manchen Rechnern hatte. Für Flash-Next nennen sie keine Änderung. Mein Patch passte unverändert. Die Release-Kette hat alles geprüft und am 30.12.2026 um 16:47 Uhr umgestellt. 0.2.43 und 0.2.44 habe ich nicht gemessen. Auf 0.2.45 (Engine 0.1.97) lief mein Bau vom 29.12., 23:11 Uhr, bis dahin im Betrieb; veröffentlicht habe ich ihn nicht, weil er dieselbe fehlerhafte Bibliothek enthält wie das Paket.
+
+| Median | Release 0.2.46 | `0.2.46-xtx3` |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 Läufe im Wechsel bei voller Leistung: Prompt 4K / 16K / 32K, Token/s | 830 / 1.897 / 2.259 | **1.737 / 2.499 / 3.256** |
+| dieselben Läufe: Schreiben Chat / Agent, Token/s | 83,9 / 83,8 | 82,7 / 86,8 |
+| Aufgabensatz, bestanden von 102 | nicht bewertet | unzensierte Fassung 98, Original 98 |
+
+### Drei Einstellungen
+
+Seit dem Bau auf 0.2.45 stehen im `env` der Laufkonfiguration drei Einstellungen. Die ersten beiden sind neu, die dritte gab es schon auf 0.2.35, sie zeigt jetzt auf eine andere Datei:
+
+| Einstellung | Für | Wirkung |
+|---|---|---|
+| `STRATA_ARENA_PIN_GIB=0` | beide Fassungen | bindet alle Modelldaten fest im RAM, wie bis 0.2.35. Ohne sie bindet Strata unter Linux nur einen Teil, und das Schreiben wird langsamer ([#11607](https://github.com/Niko1221/Strata/issues/11607)). Sie hebt einen Schutz vor Hängern auf. |
+| `STRATA_KV_AUTO_RESIDENT=0` | nur unzensierte Fassung | lässt den Gesprächsspeicher auf der Karte. Sonst lagert Strata einen Teil in den RAM aus, und bei langen Prompts bleiben weniger als 4 GiB frei. |
+| `STRATA_HIPBLASLT_TUNING` | beide Fassungen | zeigt auf eine Rechentabelle, die ich auf dieser Karte gemessen habe |
+
+Die Tabelle sagt der Bibliothek hipBLASLt, welche Rechenroutine auf der Karte am schnellsten ist. Strata legt dem Paket 0.2.46 eine für die RX 7900 bei, sie passt aber nicht zu der Bibliothek im selben Paket: Von den 8 Rechenformen, die dieses Modell beim Einlesen braucht, trifft sie keine. Mit Stratas eigenem Werkzeug `tools/hip/tune_hipblaslt` ist eine passende in unter einer Minute gemessen; sie trifft 7 von 8. Meine liegt in [`konfig/strata-xtx-0.2.46/`](../konfig/strata-xtx-0.2.46/).
+
+Drei Läufe je Seite im Wechsel, Original, volle Leistung, Median:
+
+| Token/s | Release, Tabelle aus dem Paket | Release, meine Tabelle | `0.2.46-xtx3`, meine Tabelle |
+|---|---:|---:|---:|
+| Prompt 4K / 16K / 32K | 830 / 1.897 / 2.259 | 834 / 1.993 / 2.379 | **1.737 / 2.499 / 3.256** |
+| Schreiben Chat / Agent | 83,9 / 83,8 | 89,1 / 84,1 | 82,7 / 86,8 |
+
+Meine Tabelle bringt dem Release bei 16K und 32K rund 5 %. Mit derselben Tabelle auf beiden Seiten liest mein Bau 4K / 16K / 32K um 108 / 25 / 37 % schneller. Beim Schreiben streuen die einzelnen Läufe stärker, als die Mediane auseinanderliegen; im Chat lag das Release mit meiner Tabelle vorn.
+
+### Gegen die Bauten davor
+
+Volle Leistung, frische Ladungen im Wechsel, je Runde dieselben Texte, Mittel über die Ladungen:
+
+| Token/s | `0.2.35-xtx3` | `0.2.45-xtx3` |
+|---|---:|---:|
+| unzensierte Fassung (je 6 Ladungen), Schreiben im Chat | 76,0 | **79,0** |
+| unzensierte Fassung, Schreiben an einem Dokument | 67,4 | 71,4 |
+| unzensierte Fassung, Einlesen 58K / 128K | 3.393 / 3.540 | 3.388 / 3.530 |
+| Original (je 4 Ladungen), Schreiben im Chat | 78,8 | **82,9** |
+| Original, Schreiben an einem Dokument | 70,7 | 76,3 |
+| Original, Einlesen 58K / 128K | 3.425 / 3.568 | 3.455 / 3.569 |
+
+`0.2.46-xtx3` ist so schnell wie `0.2.45-xtx3`: In 8 Ladungen je Seite liegen Einlesen und Schreiben im Chat und an einem Dokument bei beiden Fassungen höchstens 1,6 % auseinander. Direkt nach einem langen Prompt schreibt er etwas langsamer: die unzensierte Fassung nach 128K mit 64,9 statt 67,7 Token/s, das Original nach 58K mit 68,4 statt 70,0.
+
+### Gesprächs-Cache in den ersten Runden
+
+Im Agentenlauf von `strata_bench.py` liest Strata 0.2.46 in der zweiten und dritten Runde den ganzen Verlauf neu, ab der vierten Runde (rund 8.700 Token) greift der Cache wieder. Je Sitzung sind das rund 4.430 doppelt gelesene Token, auf 0.2.42 waren es 5. Release und Eigenbau verhalten sich gleich. Die Ursache habe ich nicht untersucht.
+
+### Prüfungen
+
+- **Lange Prompts:** 250.000 Token in 72,3 bis 74,1 s, die versteckte Zahl jedes Mal gefunden.
+- **Verfügbarer RAM bei langen Prompts:** mindestens 4,9 GiB mit der unzensierten Fassung, 3,0 GiB mit dem Original.
+- **Dauerlast:** 90 Minuten mit der unzensierten Fassung, 1.092 Anfragen ohne Fehler, 156 von 156 versteckten Zahlen, kein nicht-endlicher Wert, verfügbarer RAM nie unter 6,3 GiB.
+- **Selbstrettung** mit der unzensierten Fassung bestanden; danach liest der Server 16K mit 1.354 Token/s.
+- **Tool-Call, Bildeingang und Steuervektor** wie bisher.
+- **Kaltstart** (Median): 19,5 s mit der unzensierten Fassung, 21,5 s mit dem Original.
+- Daten: [`messen/daten/2026-12-30-strata-xtx-0.2.46/`](../messen/daten/2026-12-30-strata-xtx-0.2.46/) (README darin).
+
 ## Nachtrag 25.12.2026: Strata 0.2.42, der Eigenbau schreibt langsamer, zurück auf `0.2.35-xtx3`; Ursache gefunden
 
 Engine und Control 0.1.94, mit einem neuen Engine-Paket für die RX 7900. Schwerpunkt der Release-Notes ist NemoChonk-Nano-95B; für Flash-Next nennen sie keine Änderung. Mein Patch passte unverändert. Die Release-Kette hat alles geprüft und um 03:22 Uhr umgestellt; um 11:58 Uhr bin ich auf `0.2.35-xtx3` zurückgegangen. 0.2.41 habe ich nicht gemessen; 0.2.40 behält die Engine von 0.2.39.

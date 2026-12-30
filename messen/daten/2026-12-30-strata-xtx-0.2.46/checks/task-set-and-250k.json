@@ -1,0 +1,70 @@
+{
+ "aufgabensatz": {
+  "liber": {
+   "label": "liber-xtx-20261230-1309",
+   "exit": 0,
+   "sekunden": 1283
+  },
+  "faber": {
+   "label": "faber-xtx-20261230-1309",
+   "exit": 0,
+   "sekunden": 1355
+  }
+ },
+ "lang_250k": {
+  "t-k-q-liber": [
+   {
+    "prompt_token": 247954,
+    "s": 72.3,
+    "token_je_s": 3439.0,
+    "nadel": true,
+    "ram_min_gib": 8.13
+   },
+   {
+    "prompt_token": 247954,
+    "s": 72.7,
+    "token_je_s": 3419.0,
+    "nadel": true,
+    "ram_min_gib": 8.24
+   }
+  ],
+  "t-k-s-liber": [
+   {
+    "prompt_token": 247954,
+    "s": 72.6,
+    "token_je_s": 3423.3,
+    "nadel": true,
+    "ram_min_gib": 8.26
+   },
+   {
+    "prompt_token": 247954,
+    "s": 72.7,
+    "token_je_s": 3419.0,
+    "nadel": true,
+    "ram_min_gib": 8.01
+   }
+  ],
+  "t-k-q-faber": [
+   {
+    "prompt_token": 247954,
+    "s": 74.1,
+    "token_je_s": 3356.1,
+    "nadel": true,
+    "ram_min_gib": 5.0
+   }
+  ],
+  "t-k-s-faber": [
+   {
+    "prompt_token": 247954,
+    "s": 74.0,
+    "token_je_s": 3358.4,
+    "nadel": true,
+    "ram_min_gib": 4.75
+   }
+  ]
+ },
+ "fehlerzeilen": {
+  "t-k-q-liber": 0,
+  "t-k-q-faber": 0
+ }
+}

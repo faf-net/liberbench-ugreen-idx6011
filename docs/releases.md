@@ -6,6 +6,66 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
+## Follow-up 30 Dec 2026: Strata 0.2.46, `0.2.46-xtx3` in use
+
+Engine and control 0.1.98. According to the release notes the Linux packages for AMD cards are repacked on ROCm 7.14.1; that fixes a crash at start-up which the 0.2.45 package had on some machines. For Flash-Next they name no change. My patch applied unchanged. The release chain checked everything and switched over on 30 Dec 2026 at 16:47. I did not measure 0.2.43 and 0.2.44. On 0.2.45 (engine 0.1.97) my build was in use from 29 Dec, 23:11, until then; I did not publish it, because it contains the same faulty library as the package.
+
+| Median | Release 0.2.46 | `0.2.46-xtx3` |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 alternating runs at full power: prompt 4K / 16K / 32K, tokens/s | 830 / 1,897 / 2,259 | **1,737 / 2,499 / 3,256** |
+| the same runs: decode chat / agent, tokens/s | 83.9 / 83.8 | 82.7 / 86.8 |
+| task set, passed of 102 | not graded | uncensored version 98, original 98 |
+
+### Three settings
+
+Since the build on 0.2.45 the `env` of the run config holds three settings. The first two are new; the third already existed on 0.2.35 and now points to a different file:
+
+| Setting | For | Effect |
+|---|---|---|
+| `STRATA_ARENA_PIN_GIB=0` | both versions | pins all model data in RAM, as up to 0.2.35. Without it Strata pins only part of it under Linux, and decode gets slower ([#11607](https://github.com/Niko1221/Strata/issues/11607)). It lifts a protection against stalls. |
+| `STRATA_KV_AUTO_RESIDENT=0` | uncensored version only | keeps the conversation memory on the card. Otherwise Strata moves part of it to RAM, and with long prompts less than 4 GiB stay free. |
+| `STRATA_HIPBLASLT_TUNING` | both versions | points to a tuning table that I measured on this card |
+
+The table tells the hipBLASLt library which compute routine is fastest on the card. Strata ships one for the RX 7900 with the 0.2.46 package, but it does not fit the library in the same package: of the 8 shapes this model needs for reading, it hits none. With Strata's own tool `tools/hip/tune_hipblaslt` a matching one is measured in under a minute; it hits 7 of 8. Mine is in [`konfig/strata-xtx-0.2.46/`](../konfig/strata-xtx-0.2.46/).
+
+Three runs per side in alternation, original, full power, median:
+
+| tokens/s | release, table from the package | release, my table | `0.2.46-xtx3`, my table |
+|---|---:|---:|---:|
+| prompt 4K / 16K / 32K | 830 / 1,897 / 2,259 | 834 / 1,993 / 2,379 | **1,737 / 2,499 / 3,256** |
+| decode chat / agent | 83.9 / 83.8 | 89.1 / 84.1 | 82.7 / 86.8 |
+
+My table gives the release about 5 % at 16K and 32K. With the same table on both sides my build reads 4K / 16K / 32K 108 / 25 / 37 % faster. In decode the single runs spread more than the medians differ; in chat the release with my table was ahead.
+
+### Against the builds before it
+
+Full power, fresh loads in alternation, the same texts per round, mean over the loads:
+
+| Tokens/s | `0.2.35-xtx3` | `0.2.45-xtx3` |
+|---|---:|---:|
+| uncensored version (6 loads each), decode in chat | 76.0 | **79.0** |
+| uncensored version, writing about a document | 67.4 | 71.4 |
+| uncensored version, reading 58K / 128K | 3,393 / 3,540 | 3,388 / 3,530 |
+| original (4 loads each), decode in chat | 78.8 | **82.9** |
+| original, writing about a document | 70.7 | 76.3 |
+| original, reading 58K / 128K | 3,425 / 3,568 | 3,455 / 3,569 |
+
+`0.2.46-xtx3` is as fast as `0.2.45-xtx3`: over 8 loads per side, reading and decode in chat and about a document are at most 1.6 % apart with both versions. Right after a long prompt it writes slightly more slowly: the uncensored version after 128K at 64.9 instead of 67.7 tokens/s, the original after 58K at 68.4 instead of 70.0.
+
+### Conversation cache in the first turns
+
+In `strata_bench.py`'s agent run Strata 0.2.46 reads the whole conversation again in the second and third turn; from the fourth turn on (about 8,700 tokens) the cache works again. That is about 4,430 tokens read twice per session; on 0.2.42 it was 5. Release and own build behave the same. I have not looked into the cause.
+
+### Checks
+
+- **Long prompts:** 250,000 tokens in 72.3 to 74.1 s, the hidden number found every time.
+- **Available RAM with long prompts:** at least 4.9 GiB with the uncensored version, 3.0 GiB with the original.
+- **Continuous load:** 90 minutes with the uncensored version, 1,092 requests without an error, 156 of 156 hidden numbers, no non-finite value, available RAM never below 6.3 GiB.
+- **Self-rescue** passed with the uncensored version; afterwards the server reads 16K at 1,354 tokens/s.
+- **Tool call, image input and control vector** as before.
+- **Cold start** (median): 19.5 s with the uncensored version, 21.5 s with the original.
+- Data: [`messen/daten/2026-12-30-strata-xtx-0.2.46/`](../messen/daten/2026-12-30-strata-xtx-0.2.46/) (README inside).
+
 ## Follow-up 25 Dec 2026: Strata 0.2.42, my own build writes more slowly, back to `0.2.35-xtx3`; cause found
 
 Engine and control 0.1.94, with a new engine package for the RX 7900. The focus according to the release notes is NemoChonk-Nano-95B; for Flash-Next they name no change. My patch applied unchanged. The release chain checked everything and switched over at 03:22; at 11:58 I went back to `0.2.35-xtx3`. I did not measure 0.2.41; 0.2.40 keeps the engine of 0.2.39.

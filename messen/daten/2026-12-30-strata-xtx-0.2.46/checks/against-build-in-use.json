@@ -1,0 +1,72 @@
+{
+ "gruen": true,
+ "gruende": [],
+ "werte": {
+  "liber": {
+   "langsame Ladungen": [
+    0,
+    0
+   ],
+   "gewertet": 8,
+   "Schreiben Chat": [
+    -0.96,
+    -2.2
+   ],
+   "Schreiben Dokument": [
+    -1.02,
+    -2.51
+   ],
+   "Schreiben Dokument je Schritt": [
+    -0.81,
+    -2.16
+   ],
+   "Lesen 58K": [
+    -0.62,
+    -1.27
+   ],
+   "Lesen 128K": [
+    0.1,
+    -0.75
+   ],
+   "RAM tief GiB": [
+    4.87,
+    4.88
+   ],
+   "runden": 8
+  },
+  "faber": {
+   "langsame Ladungen": [
+    0,
+    0
+   ],
+   "gewertet": 8,
+   "Schreiben Chat": [
+    -0.96,
+    -2.39
+   ],
+   "Schreiben Dokument": [
+    -1.55,
+    -3.87
+   ],
+   "Schreiben Dokument je Schritt": [
+    -1.54,
+    -4.2
+   ],
+   "Lesen 58K": [
+    -0.23,
+    -0.81
+   ],
+   "Lesen 128K": [
+    0.2,
+    -0.56
+   ],
+   "RAM tief GiB": [
+    3.0,
+    2.99
+   ],
+   "runden": 8
+  }
+ },
+ "text": "liber: Chat -1,0 %, 58K lesen -0,6 %, RAM tief 4,88 GiB; faber: Chat -1,0 %, 58K lesen -0,2 %, RAM tief 2,99 GiB",
+ "betrieb": "0.2.45"
+}

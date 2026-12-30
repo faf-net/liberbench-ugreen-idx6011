@@ -181,10 +181,11 @@ def endmarken(s, x, marken, abstand=26):
     """Reihenname und Wert rechts neben dem letzten Punkt; nahe Marken auseinanderschieben."""
     marken = sorted(marken, key=lambda m: m[0])
     ys = [m[0] for m in marken]
-    for k in range(1, len(ys)):
-        fehl = abstand - (ys[k] - ys[k - 1])
-        if fehl > 0:
-            ys[k - 1] -= fehl / 2; ys[k] += fehl / 2
+    for _ in range(40 if len(ys) > 3 else 1):      # ab vier Marken mehrfach, sonst schiebt die letzte Korrektur eine frühere wieder zusammen (30.12.2026)
+        for k in range(1, len(ys)):
+            fehl = abstand - (ys[k] - ys[k - 1])
+            if fehl > 0:
+                ys[k - 1] -= fehl / 2; ys[k] += fehl / 2
     for (_, farbe, name, wert), y in zip(marken, ys):
         if wert is None:
             s.text(x, y + 3.5, name, 10, farbe, "sans", weight=600)
@@ -249,15 +250,18 @@ def standard(pfad):
 
 
 TIEFE_DATEI = "tiefe-20261116.jsonl"   # 16.11.2026, Strata 0.2.14; Oktober (0.1.44.1): tiefe-20261017.jsonl
-TIEFE_XTX = "tiefe-20261222-0.2.37.jsonl"   # 22.12.2026, Eigenbau 0.2.37-xtx3 auf max (Label faber-xtx, liber-xtx); 0.2.35-xtx3: tiefe-20261219-0.2.35.jsonl, 0.2.34-xtx3: tiefe-20261218-0.2.34.jsonl, 0.2.33-xtx3: tiefe-20261216-0.2.33.jsonl, 0.2.32-xtx3: tiefe-20261216-0.2.32.jsonl, 0.2.31-xtx3: tiefe-20261214-0.2.31.jsonl, 0.2.30-xtx3: tiefe-20261213-0.2.30.jsonl, 0.2.29-xtx3: tiefe-20261208-0.2.29.jsonl, 0.2.28-xtx3: tiefe-20261205-0.2.28.jsonl, 0.2.25-xtx3: tiefe-20261204-0.2.25.jsonl, 0.2.23-xtx3: tiefe-20261129-0.2.23.jsonl, 0.2.22-xtx3: tiefe-20261126-0.2.22.jsonl, 0.2.21-xtx3: tiefe-20261124-0.2.21.jsonl, 0.2.20-xtx3: tiefe-20261123-0.2.20.jsonl, 0.2.19-xtx3: tiefe-20261122-0.2.19.jsonl, 0.2.18-xtx2 am selben Tag: tiefe-20261122.jsonl, 0.2.17: tiefe-20261121.jsonl, 0.2.16: tiefe-20261119.jsonl
-XTX_DATEN = "2026-12-22-strata-xtx-0.2.37"    # Nachmessung im Betrieb auf dem Eigenbau 0.2.37-xtx3 (Karte auf max)
+TIEFE_XTX = "tiefe-20261230-0.2.46.jsonl"   # 30.12.2026, Eigenbau 0.2.46-xtx3 auf max (Label faber-xtx, liber-xtx); 0.2.42-xtx3: tiefe-20261225-0.2.42.jsonl, 0.2.37-xtx3: tiefe-20261222-0.2.37.jsonl, 0.2.35-xtx3: tiefe-20261219-0.2.35.jsonl, 0.2.34-xtx3: tiefe-20261218-0.2.34.jsonl, 0.2.33-xtx3: tiefe-20261216-0.2.33.jsonl, 0.2.32-xtx3: tiefe-20261216-0.2.32.jsonl, 0.2.31-xtx3: tiefe-20261214-0.2.31.jsonl, 0.2.30-xtx3: tiefe-20261213-0.2.30.jsonl, 0.2.29-xtx3: tiefe-20261208-0.2.29.jsonl, 0.2.28-xtx3: tiefe-20261205-0.2.28.jsonl, 0.2.25-xtx3: tiefe-20261204-0.2.25.jsonl, 0.2.23-xtx3: tiefe-20261129-0.2.23.jsonl, 0.2.22-xtx3: tiefe-20261126-0.2.22.jsonl, 0.2.21-xtx3: tiefe-20261124-0.2.21.jsonl, 0.2.20-xtx3: tiefe-20261123-0.2.20.jsonl, 0.2.19-xtx3: tiefe-20261122-0.2.19.jsonl, 0.2.18-xtx2 am selben Tag: tiefe-20261122.jsonl, 0.2.17: tiefe-20261121.jsonl, 0.2.16: tiefe-20261119.jsonl
+XTX_DATEN = "2026-12-30-strata-xtx-0.2.46"    # Nachmessung im Betrieb auf dem Eigenbau 0.2.46-xtx3 (Karte auf max)
+XTX_0242 = "2026-12-25-strata-xtx-0.2.42"     # 0.2.42-xtx3 (25.12.2026, Karte auf max)
+XTX_0239 = "2026-12-23-strata-xtx-0.2.39"     # 0.2.39-xtx3 (23.12.2026, nicht in Betrieb)
+XTX_0237 = "2026-12-22-strata-xtx-0.2.37"     # 0.2.37-xtx3 (22.12.2026, Karte auf max)
 XTX_0235 = "2026-12-19-strata-xtx-0.2.35"     # 0.2.35-xtx3 (19.12.2026, Karte auf max)
 XTX_0234 = "2026-12-18-strata-xtx-0.2.34"     # 0.2.34-xtx3 (18.12.2026)
 XTX_0233 = "2026-12-16-strata-xtx-0.2.33"     # 0.2.33-xtx3 (16.12.2026)
 XTX_0232 = "2026-12-16-strata-xtx-0.2.32"     # 0.2.32-xtx3 (15./16.12.2026)
 XTX_0231 = "2026-12-14-strata-xtx-0.2.31"     # 0.2.31-xtx3 (14.12.2026)
 XTX_0230 = "2026-12-13-strata-xtx-0.2.30"     # 0.2.30-xtx3 (13.12.2026)
-WDH_DATEN = XTX_0230                          # jüngster Bau mit wiederholtem Aufgabensatz (task-set-repeats.json); 0.2.31-xtx3 bis 0.2.37-xtx3 haben keinen eigenen
+WDH_DATEN = XTX_0230                          # jüngster Bau mit wiederholtem Aufgabensatz (task-set-repeats.json); 0.2.31-xtx3 bis 0.2.46-xtx3 haben keinen eigenen
 XTX_0229 = "2026-12-08-strata-xtx-0.2.29"     # 0.2.29-xtx3 (08.12.2026)
 XTX_0228 = "2026-12-05-strata-xtx-0.2.28"     # 0.2.28-xtx3 (05.12.2026)
 XTX_0225 = "2026-12-04-strata-xtx-0.2.25"     # 0.2.25-xtx3 (erster Lauf der Automatik)
@@ -268,10 +272,10 @@ NADEL_REL_AUS = None                          # Version, aus der der Nadeltest d
 XTX_0221 = "2026-11-24-strata-xtx-0.2.21"     # 0.2.21-xtx3 (24.11.2026)
 XTX_0220 = "2026-11-23-strata-xtx-0.2.20"     # 0.2.20-xtx3 (23.11.2026)
 XTX_0219 = "2026-11-22-strata-xtx-0.2.19"     # 0.2.19-xtx3 (Bremse #2090, Bremsendiagramm)
-XTX_VER = "0.2.37"                     # Strata-Version, auf der der Eigenbau im Betrieb läuft
-BETRIEB_NAME = "0.2.35-xtx3"           # Bau im Betrieb (22.12.2026 zurück von 0.2.37-xtx3, das im Chat langsamer schreibt)
-XTX_NAME = "0.2.37-xtx3"               # Name des zuletzt gemessenen Baus (Schema <Release>-xtx<Patchstand> seit 22.11.2026)
-XTX_TAG = {"de": "22.12.2026", "en": "22 Dec 2026"}   # Tag der Nachmessung
+XTX_VER = "0.2.46"                     # Strata-Version, auf der der Eigenbau im Betrieb läuft
+BETRIEB_NAME = "0.2.46-xtx3"           # Bau im Betrieb (seit 30.12.2026)
+XTX_NAME = "0.2.46-xtx3"               # Name des zuletzt gemessenen Baus (Schema <Release>-xtx<Patchstand> seit 22.11.2026)
+XTX_TAG = {"de": "30.12.2026", "en": "30 Dec 2026"}   # Tag der Nachmessung
 XTX_VOR = "2026-11-22-strata-xtx-0.2.18"      # Nachmessung auf der Basis 0.2.18 (0.2.18-xtx2), zum Nachschlagen
 XTX_0217 = "2026-11-21-strata-xtx-0.2.17"     # Nachmessung auf der Basis 0.2.17 (0.2.17-xtx2)
 XTX_0216 = "2026-11-19-strata-xtx-0.2.16"     # Nachmessung auf der Basis 0.2.16 (davor 2026-11-18-strata-xtx auf 0.2.15)
@@ -429,7 +433,11 @@ VERSIONEN = [("0.2.0β", "2026-10-19/strata-0.2.0-beta/strata-bench-results.json
              ("0.2.33", [f"{XTX_0233}/strata-bench-alternating/round{n}-release-0.2.33.json" for n in (1, 2, 3)]),   # 16.12. abends im Vergleichsblock (Engine 0.1.83, Control 0.1.83)
              ("0.2.34", [f"{XTX_0234}/strata-bench-alternating/round{n}-release-0.2.34.json" for n in (1, 2, 3)]),   # 18.12. im Vergleichsblock (Engine 0.1.84, Control 0.1.84)
              ("0.2.35", [f"{XTX_0235}/strata-bench-alternating/round1-release-0.2.35.json"]),   # 19.12. im Vergleichsblock, ein Lauf leise (Runde 5); Runde 1–3 auf max in strata-bench-alternating-max/ (Engine 0.1.84 wie 0.2.34, Control 0.1.85)
-             ("0.2.37", [f"{XTX_DATEN}/strata-bench-alternating/round1-release-0.2.37.json"])]   # 22.12. im Vergleichsblock, ein Lauf leise (Runde 5) (Engine 0.1.84 wie 0.2.34, Control 0.1.89); 0.2.36 nicht gemessen
+             ("0.2.37", [f"{XTX_0237}/strata-bench-alternating/round1-release-0.2.37.json"]),
+             ("0.2.39", [f"{XTX_0239}/strata-bench-alternating/round1-release-0.2.39.json"]),   # 23.12., ein Lauf leise (Engine 0.1.91); 0.2.38 nicht gemessen, 0.2.40 behält diese Engine
+             ("0.2.42", [f"{XTX_0242}/strata-bench-alternating/round1-release-0.2.42.json"]),   # 25.12., ein Lauf leise (Engine 0.1.94); 0.2.41 nicht gemessen
+             ("0.2.46", [f"{XTX_DATEN}/strata-bench-alternating/round1-release-0.2.46.json"])]   # 30.12., ein Lauf leise (Engine 0.1.98), alle Modelldaten fest im RAM; 0.2.43 und 0.2.44 nicht gemessen, 0.2.45 ohne diesen Lauf
+# 0.2.37: 22.12. im Vergleichsblock, ein Lauf leise (Runde 5) (Engine 0.1.84 wie 0.2.34, Control 0.1.89); 0.2.36 nicht gemessen
 XTX_BENCH = [f"{XTX_DATEN}/strata-bench-alternating/round1-strata-xtx-{XTX_VER}.json"]            # der Eigenbau auf derselben Basis (leise, Versionsdiagramm)
 # Seit 0.2.35 (19.12.2026) laufen die Tests bei voller Leistung: Eigenbau gegen Release aus den drei Läufen auf max
 XTX_BENCH_MAX = [f"{XTX_DATEN}/strata-bench-alternating-max/round{n}-strata-xtx-{XTX_VER}.json" for n in (1, 2, 3)]
@@ -456,6 +464,9 @@ XTX_VERLAUF = [("0.2.16", [f"{XTX_0216}/strata-bench-alternating/round{n}-strata
                ("0.2.33", [f"{XTX_0233}/strata-bench-alternating/round{n}-strata-xtx-0.2.33.json" for n in (1, 2, 3)], None),
                ("0.2.34", [f"{XTX_0234}/strata-bench-alternating/round{n}-strata-xtx-0.2.34.json" for n in (1, 2, 3)], None),
                ("0.2.35", [f"{XTX_0235}/strata-bench-alternating/round1-strata-xtx-0.2.35.json"], None),
+               ("0.2.37", [f"{XTX_0237}/strata-bench-alternating/round1-strata-xtx-0.2.37.json"], None),
+               ("0.2.39", [f"{XTX_0239}/strata-bench-alternating/round1-strata-xtx-0.2.39.json"], None),
+               ("0.2.42", [f"{XTX_0242}/strata-bench-alternating/round1-strata-xtx-0.2.42.json"], None),
                (XTX_VER, XTX_BENCH, None)]
 
 
@@ -483,11 +494,12 @@ def versionen(d, sp):
     pos = [achse.index(nm) for nm in namen]
     s = Svg()
     zahlwort = {8: ("Eight", "Acht"), 9: ("Nine", "Neun"), 10: ("Ten", "Zehn"), 11: ("Eleven", "Elf"), 12: ("Twelve", "Zwölf"), 13: ("Thirteen", "Dreizehn"), 14: ("Fourteen", "Vierzehn"), 15: ("Fifteen", "Fünfzehn"), 16: ("Sixteen", "Sechzehn"), 17: ("Seventeen", "Siebzehn"), 18: ("Eighteen", "Achtzehn")}.get(n, (str(n), str(n)))
-    titel = f"{zahlwort[0]} Strata releases on the same card, and my own build reads prompts 1.2 to 1.8 times as fast" if en else f"{zahlwort[1]} Strata-Versionen auf derselben Karte, der Eigenbau liest 1,2- bis 1,8-mal so schnell"
+    fk = eigenbau_faktoren(d)                      # Spanne über 4K, 16K, 32K (Median der drei Läufe auf max), wie die Tabelle
+    titel = f"{zahlwort[0]} Strata releases on the same card, and my own build reads prompts {z(fk[0], sp, 1)} to {z(fk[1], sp, 1)} times as fast" if en else f"{zahlwort[1]} Strata-Versionen auf derselben Karte, der Eigenbau liest {z(fk[0], sp, 1)}- bis {z(fk[1], sp, 1)}-mal so schnell"
     kopf(s, "Flash-Next 125B IQ3_XXS · RX 7900 XTX · tools/strata_bench.py --long", titel)
     felder = ((L, 456, (("agent", STAHL, True, "agent" if en else "Agent"), ("chat", ACC, False, "chat" if en else "Chat")), 100, 20,
                "A · Decode · tokens/s" if en else "A · Schreiben · Token/s", "median per release · higher is faster" if en else "Median je Version · höher ist schneller", True),
-              (544, R, (("32K", PETROL, True, "32K"), ("16K", STAHL, True, "16K"), ("4K", ACC, False, "4K")), 2800, 400,
+              (544, R, (("32K", PETROL, True, "32K"), ("16K", STAHL, True, "16K"), ("4K", ACC, False, "4K")), 3600, 400,
                "B · Prompt reading · tokens/s" if en else "B · Prompt einlesen · Token/s", "by prompt length · higher is faster" if en else "nach Prompt-Länge · höher ist schneller", False))
     for x0, x1, reihen, vmax, schritt, was, hilfe, jeder in felder:
         feld(s, x0, 104, was, hilfe)
@@ -508,15 +520,11 @@ def versionen(d, sp):
         for k, (schl, farbe, hohl, name) in enumerate(reihen):
             ys = [w[schl] for w in werte]
             s.zug([(X(i), p.Y(v)) for i, v in enumerate(ys)], farbe)
-            vorher = None   # Zahlen ausweichen lassen: liegt die Zahl davor fast auf derselben Höhe, eine Zeile weiter weg (ab 18 Versionen zu eng, 29.11.2026)
             for i, v in enumerate(ys):
                 s.punkt(X(i), p.Y(v), farbe, hohl, r=3.5)
-                if jeder:
-                    y = p.Y(v) + (-9 if k == 0 else 17)
-                    if vorher is not None and abs(y - vorher) < 10:
-                        y = (min(y, vorher) - 10) if k == 0 else (max(y, vorher) + 10)
+                if jeder and (n - 1 - i) % 4 == 0:     # ab 32 Versionen nur noch jede vierte Zahl, sonst laufen sie ineinander (30.12.2026)
+                    y = p.Y(92) if k == 0 else p.Y(53)   # feste Zeilen über und unter den Linien
                     s.text(X(i), y, z(v, sp), 8.5, farbe, "mono", "middle")
-                    vorher = y
             if jeder:
                 marken.append((p.Y(ys[-1]), farbe, name, None))
             else:                                  # der Eigenbau auf derselben Basis: Raute über dem letzten Release
@@ -526,10 +534,10 @@ def versionen(d, sp):
                 for (i, w_, hohl_), (a, b) in zip(verlauf, pts):
                     s.raute(a, b, farbe, hohl=hohl_)
                 marken.append((p.Y(xtx[schl]), farbe, name, z(xtx[schl], sp)))
+                marken.append((p.Y(ys[-1]), farbe, name + " Release" if not en else name + " release", z(ys[-1], sp)))
         endmarken(s, XA(len(achse) - 1) + 12, marken)
         if not jeder:
             s.text(XA(len(achse) - 1) + 12, p.Y(max(xtx[k_] for k_ in ("4K", "16K", "32K"))) - 22, "strata-xtx", 9, INK, "mono", weight=600)
-            s.text(XA(len(achse) - 1) + 12, p.Y(werte[-1]["16K"]) + 15, f"{z(werte[-1]['32K'], sp)} · {z(werte[-1]['16K'], sp)}", 8.5, STAHL, "mono")
             # Der Einbruch auf 0.2.19 (Frank 22.11.2026: „deutlicher an dem Punkt, wo das normale Strata langsamer wurde“): der alte
             # Patch unverändert auf 0.2.19, 16K aus dem Vergleichstest (fork_test, dieselbe Größenordnung wie strata_bench 16K)
             br = json.load(open(os.path.join(d, XTX_0219, BREMSE), encoding="utf-8"))["faber"]["xtx2_0219"]["16K"]
@@ -541,11 +549,10 @@ def versionen(d, sp):
             xr = max(x19 - 14, x0 + 8 + max(len(t_) for t_ in anm) * 8.5 * 0.62)   # 13.12.2026: rechts der y-Achse bleiben, auch wenn mit jeder Version die Abstände schrumpfen; im freien Feld unter der 4K-Linie
             s.text(xr, p.Y(540), anm[0], 8.5, rose, "mono", "end", 600)
             s.text(xr, p.Y(540) + 12, anm[1], 8.5, rose, "mono", "end")
-            s.text(XA(len(achse) - 1) + 12, p.Y(werte[-1]["4K"]) + 3, z(werte[-1]["4K"], sp), 8.5, ACC, "mono")
     s.text(L + 24, 344, "0.2.1's worker plan for hybrid CPUs lifted decode." if en else "Der Worker-Plan von 0.2.1 hob das Schreibtempo.", 15, INK, "serif", kursiv=True)
     h = fuss(s, 424, (("linie", STAHL, "Strata releases, unchanged" if en else "Strata-Releases, unverändert"), ("raute", STAHL, f"my own build strata-xtx, 0.2.16-xtx1 to {XTX_NAME}" if en else f"Eigenbau strata-xtx, 0.2.16-xtx1 bis {XTX_NAME}"), ("raute-hohl", TON["rose"][1], "0.2.19 with the old patch (comparison test)" if en else "0.2.19 mit altem Patch (Vergleichstest)")),
-             f"median per run · from 0.2.3.1: --kv-resident 32768 and 9 GiB conversation cache · 0.2.8 measured with the NAS services stopped, from 0.2.11 with them running · 0.2.14: median of four runs · 0.2.15: three runs alternating with 0.2.14 on 16 Nov · 0.2.16 to 0.2.25: three runs each alternating with my own build on 19, 21, 22 Nov (midday), 22 Nov (evening), 23, 24, 26, 29 Nov, 2 Dec and 3/4 Dec · 0.2.28 to 0.2.34 on 5, 8, 13, 14, 16 and 18 Dec · 0.2.35 and {XTX_VER} with my own build: one quiet run each on 19 and 22 Dec · release 0.2.23 on Linux: engine 0.1.69 as in 0.2.22, control 0.1.70 · 0.2.24 in use for three hours only · 0.2.36 is not in the chart, I did not measure it · 0.2.26 and 0.2.27 are not in the chart: the engine for this model stays 0.1.73 as in 0.2.25, in 0.2.28 to 0.2.31 too; new engines from 0.2.32 on · open diamond: my previous patch unchanged on 0.2.19, 16K from the comparison test (same order as strata_bench 16K) · releases were in use up to 0.2.14 (until 18 Nov 2026) · since then my own build runs, now as {BETRIEB_NAME} · decode of the own build in the same runs: chat {z(xtx['chat'], sp)}, agent {z(xtx['agent'], sp)} tokens/s · data: messen/daten/<date>-v<release>/strata-bench*/ and <date>-strata-xtx-<release>/strata-bench-alternating/" if en else
-             f"Median je Lauf · ab 0.2.3.1: --kv-resident 32768 und 9 GiB Gesprächs-Cache · 0.2.8 mit gestoppten NAS-Diensten gemessen, ab 0.2.11 mit laufenden · 0.2.14: Median aus vier Läufen · 0.2.15: drei Läufe im Wechsel mit 0.2.14 am 16.11. · 0.2.16 bis 0.2.25: je drei Läufe im Wechsel mit dem Eigenbau am 19., 21., 22.11. (mittags), 22.11. (abends), 23., 24., 26., 29.11., 02.12. und 03./04.12. · 0.2.28 bis 0.2.34 am 05., 08., 13., 14., 16. und 18.12. · 0.2.35 und {XTX_VER} mit dem Eigenbau: je ein leiser Lauf am 19. und 22.12. · Release 0.2.23 für Linux: Engine 0.1.69 wie in 0.2.22, Control 0.1.70 · 0.2.24 nur drei Stunden im Betrieb · 0.2.36 fehlt im Diagramm, ich habe es nicht gemessen · 0.2.26 und 0.2.27 fehlen im Diagramm: Die Engine für dieses Modell bleibt 0.1.73 wie in 0.2.25, auch in 0.2.28 bis 0.2.31; ab 0.2.32 neue Engines · hohle Raute: der bisherige Patch unverändert auf 0.2.19, 16K aus dem Vergleichstest (gleiche Größenordnung wie strata_bench 16K) · im Betrieb liefen Releases bis 0.2.14 (bis 18.11.2026) · seitdem läuft der Eigenbau, jetzt als {BETRIEB_NAME} · Schreibtempo des Eigenbaus in denselben Läufen: Chat {z(xtx['chat'], sp)}, Agent {z(xtx['agent'], sp)} Token/s · Daten: messen/daten/<Datum>-v<Version>/strata-bench*/ und <Datum>-strata-xtx-<Version>/strata-bench-alternating/")
+             f"median per run · from 0.2.3.1: --kv-resident 32768 and 9 GiB conversation cache · 0.2.8 measured with the NAS services stopped, from 0.2.11 with them running · 0.2.14: median of four runs · 0.2.15: three runs alternating with 0.2.14 on 16 Nov · 0.2.16 to 0.2.25: three runs each alternating with my own build on 19, 21, 22 Nov (midday), 22 Nov (evening), 23, 24, 26, 29 Nov, 2 Dec and 3/4 Dec · 0.2.28 to 0.2.34 on 5, 8, 13, 14, 16 and 18 Dec · 0.2.35, 0.2.37, 0.2.39, 0.2.42 and {XTX_VER} with my own build: one quiet run each on 19, 22, 23, 25 and 30 Dec · on {XTX_VER} the release and my own build both have all model data pinned in RAM · release 0.2.23 on Linux: engine 0.1.69 as in 0.2.22, control 0.1.70 · 0.2.24 in use for three hours only · not in the chart: 0.2.36, 0.2.38, 0.2.41, 0.2.43 and 0.2.44, which I did not measure, 0.2.40 (engine of 0.2.39) and 0.2.45, which has no such run · 0.2.26 and 0.2.27 are not in the chart: the engine for this model stays 0.1.73 as in 0.2.25, in 0.2.28 to 0.2.31 too; new engines from 0.2.32 on · open diamond: my previous patch unchanged on 0.2.19, 16K from the comparison test (same order as strata_bench 16K) · releases were in use up to 0.2.14 (until 18 Nov 2026) · since then my own build runs, now as {BETRIEB_NAME} · decode of the own build in the same runs: chat {z(xtx['chat'], sp)}, agent {z(xtx['agent'], sp)} tokens/s · data: messen/daten/<date>-v<release>/strata-bench*/ and <date>-strata-xtx-<release>/strata-bench-alternating/" if en else
+             f"Median je Lauf · ab 0.2.3.1: --kv-resident 32768 und 9 GiB Gesprächs-Cache · 0.2.8 mit gestoppten NAS-Diensten gemessen, ab 0.2.11 mit laufenden · 0.2.14: Median aus vier Läufen · 0.2.15: drei Läufe im Wechsel mit 0.2.14 am 16.11. · 0.2.16 bis 0.2.25: je drei Läufe im Wechsel mit dem Eigenbau am 19., 21., 22.11. (mittags), 22.11. (abends), 23., 24., 26., 29.11., 02.12. und 03./04.12. · 0.2.28 bis 0.2.34 am 05., 08., 13., 14., 16. und 18.12. · 0.2.35, 0.2.37, 0.2.39, 0.2.42 und {XTX_VER} mit dem Eigenbau: je ein leiser Lauf am 19., 22., 23., 25. und 30.12. · auf {XTX_VER} sind bei Release und Eigenbau alle Modelldaten fest im RAM gebunden · Release 0.2.23 für Linux: Engine 0.1.69 wie in 0.2.22, Control 0.1.70 · 0.2.24 nur drei Stunden im Betrieb · im Diagramm fehlen 0.2.36, 0.2.38, 0.2.41, 0.2.43 und 0.2.44 (nicht gemessen), 0.2.40 (Engine von 0.2.39) und 0.2.45 (ohne diesen Lauf) · 0.2.26 und 0.2.27 fehlen im Diagramm: Die Engine für dieses Modell bleibt 0.1.73 wie in 0.2.25, auch in 0.2.28 bis 0.2.31; ab 0.2.32 neue Engines · hohle Raute: der bisherige Patch unverändert auf 0.2.19, 16K aus dem Vergleichstest (gleiche Größenordnung wie strata_bench 16K) · im Betrieb liefen Releases bis 0.2.14 (bis 18.11.2026) · seitdem läuft der Eigenbau, jetzt als {BETRIEB_NAME} · Schreibtempo des Eigenbaus in denselben Läufen: Chat {z(xtx['chat'], sp)}, Agent {z(xtx['agent'], sp)} Token/s · Daten: messen/daten/<Datum>-v<Version>/strata-bench*/ und <Datum>-strata-xtx-<Version>/strata-bench-alternating/")
     return "versionen", titel, (f"Chat and agent decode speed and prompt reading speed at 4K, 16K and 32K for Strata releases 0.2.0-beta to {VERSIONEN[-1][0]} on one RX 7900 XTX; decode stays within its scatter, prompt reading at 16K and 32K rises with 0.2.14 and holds since. My own build strata-xtx on {XTX_VER} reads {z(xtx['4K'], sp)}, {z(xtx['16K'], sp)} and {z(xtx['32K'], sp)} tokens per second at 4K, 16K and 32K." if en else
                                 f"Schreibtempo für Chat und Agent und Einlesetempo bei 4K, 16K und 32K für die Strata-Versionen 0.2.0-beta bis {VERSIONEN[-1][0]} auf einer RX 7900 XTX; das Schreibtempo bleibt in seiner Streuung, das Einlesen bei 16K und 32K steigt mit 0.2.14 und hält seitdem. Der Eigenbau strata-xtx auf {XTX_VER} liest bei 4K, 16K und 32K {z(xtx['4K'], sp)}, {z(xtx['16K'], sp)} und {z(xtx['32K'], sp)} Token je Sekunde."), s, h
 
@@ -991,7 +998,7 @@ def dflash2(d, sp):
 def betriebsdatei(d, name):
     """Betriebsmessung: die Nachmessung auf Strata 0.2.14 vom 16.11.2026, wo es sie gibt, sonst die Messung vom 15.11.2026."""
     # Seit 0.2.35 misst die Nachmessung bei voller Leistung; der Betrieb läuft leise. Strom zeigt deshalb die letzte leise Messung.
-    erste = (XTX_0234,) if name.startswith("strom-") else (XTX_DATEN, XTX_0235, XTX_0234)
+    erste = (XTX_0234,) if name.startswith("strom-") else (XTX_DATEN, XTX_0242, XTX_0237, XTX_0235, XTX_0234)
     for ordner in erste + (XTX_0233, XTX_0232, XTX_0231, XTX_0230, XTX_0229, XTX_0228, XTX_0225, XTX_0222, XTX_0221, XTX_0220, XTX_0219, XTX_VOR, XTX_0217, XTX_0216, "2026-11-16-betrieb"):   # neueste Messung zuerst, auch wenn sie im Vorgängerordner liegt (21.11.2026)
         neu = os.path.join(d, ordner, name)
         if os.path.exists(neu):
@@ -1016,7 +1023,7 @@ def betrieb(d, sp):
     faktor = round(ph["schreiben"]["tps"] / bestes["schreiben_tps_median"])
     whs = z(ph["schreiben"]["wh_je_1000_token_gesamt"], sp)
     titel = f"{whs} Wh per 1,000 written tokens, and a dense 70B is {faktor} times slower" if en else f"{whs} Wh je 1.000 geschriebene Token, und ein dichtes 70B ist {faktor}-mal langsamer"
-    kopf(s, f"UGREEN iDX6011 Pro + RX 7900 XTX · measured at the UPS · 15 Nov and {XTX_TAG['en']}" if en else f"UGREEN iDX6011 Pro + RX 7900 XTX · an der USV gemessen · 15.11. und {XTX_TAG['de']}", titel)
+    kopf(s, f"UGREEN iDX6011 Pro + RX 7900 XTX · measured at the UPS · 15 Nov and 18 Dec 2026" if en else f"UGREEN iDX6011 Pro + RX 7900 XTX · an der USV gemessen · 15.11. und 18.12.2026", titel)
     feld(s, L, 104, "A · Power · watts" if en else "A · Leistung · Watt", "Flash-Next 125B (MoE) · NAS and dock together" if en else "Flash-Next 125B (MoE) · NAS und Dock zusammen")
     p = Hoch(s, L, 456, 144, 384, 600)
     p.achse(100, sp)
@@ -1044,8 +1051,8 @@ def betrieb(d, sp):
             s.text(gm, 433, f"{z(wh, sp, 1)} Wh / 1.000 Token" if not en else f"{z(wh, sp, 1)} Wh / 1,000 tokens", 8.5, ACC if fokus else MUTED, "mono", "middle", 600 if fokus else None)
     s.text(R, 172, "Dense weights must all be read for every token." if en else "Dichte Gewichte werden für jedes Token alle gelesen.", 15, INK, "serif", "end", kursiv=True)
     h = fuss(s, 458, (("balken", STAHL, "NAS and dock at the wall" if en else "NAS und Dock an der Steckdose"), ("balken", ACC, "card alone (sysfs)" if en else "Karte allein (sysfs)")),
-             f"UPS values via NUT, the first 45 s of each phase discarded · NAS and dock alone on the UPS · dense 70B: Llama 3.3 70B Instruct Q4_K_M, llama.cpp Vulkan, 8K context · Flash-Next on my own build on Strata {XTX_VER} ({XTX_TAG['en']}), the dense 70B measured on 15 Nov · messen/betrieb.py, messen/dicht70.py · data: messen/daten/{XTX_DATEN}/ and 2026-11-15-betrieb/" if en else
-             f"USV-Werte über NUT, die ersten 45 s jeder Phase verworfen · NAS und Dock allein an der USV · dichtes 70B: Llama 3.3 70B Instruct Q4_K_M, llama.cpp Vulkan, 8K Kontext · Flash-Next auf dem Eigenbau auf Strata {XTX_VER} ({XTX_TAG['de']}), das dichte 70B am 15.11. gemessen · messen/betrieb.py, messen/dicht70.py · Daten: messen/daten/{XTX_DATEN}/ und 2026-11-15-betrieb/")
+             f"UPS values via NUT, the first 45 s of each phase discarded · NAS and dock alone on the UPS · dense 70B: Llama 3.3 70B Instruct Q4_K_M, llama.cpp Vulkan, 8K context · Flash-Next on my own build on Strata 0.2.34 (18 Dec 2026), the dense 70B measured on 15 Nov · messen/betrieb.py, messen/dicht70.py · data: messen/daten/{XTX_0234}/ and 2026-11-15-betrieb/" if en else
+             f"USV-Werte über NUT, die ersten 45 s jeder Phase verworfen · NAS und Dock allein an der USV · dichtes 70B: Llama 3.3 70B Instruct Q4_K_M, llama.cpp Vulkan, 8K Kontext · Flash-Next auf dem Eigenbau auf Strata 0.2.34 (18.12.2026), das dichte 70B am 15.11. gemessen · messen/betrieb.py, messen/dicht70.py · Daten: messen/daten/{XTX_0234}/ und 2026-11-15-betrieb/")
     return "betrieb", titel, ("Power at the UPS and at the card for idle, model loaded, writing and reading, and decode speed of the MoE 125B model against a dense 70B model on the same card." if en else
                               "Leistung an der USV und an der Karte für Leerlauf, geladenes Modell, Schreiben und Einlesen, dazu das Schreibtempo des MoE-125B-Modells gegen ein dichtes 70B-Modell auf derselben Karte."), s, h
 
@@ -1145,7 +1152,7 @@ def wartezeit(d, sp):
     kalt = statistics.median(k["erste_antwort_s"] for k in lade("kaltstart-faber.json")["laeufe"])
     med = lambda name, f: statistics.median(x[f] for x in warte[name])
     s = Svg()
-    titel = T("Im Gespräch kommt die Antwort sofort, ein ganzes Buch liest das Modell in knapp einer Minute", "In a conversation the answer comes at once, a whole book takes the model just under a minute to read")
+    titel = T("Im Gespräch kommt die Antwort sofort, ein ganzes Buch liest das Modell in rund einer Minute", "In a conversation the answer comes at once, a whole book takes the model about a minute to read")
     kopf(s, T(f"Qwen3.8-Flash-Next 125B · Warten bis zum ersten Wort der Antwort · iDX6011 Pro · strata-xtx auf Strata {XTX_VER} · {XTX_TAG['de']}", f"Qwen3.8-Flash-Next 125B · wait for the first word of the answer · iDX6011 Pro · strata-xtx on Strata {XTX_VER} · {XTX_TAG['en']}"), titel)
     x0, x1, lo, hi, ya = 96, 896, 0.2, 300.0, 240
     X = lambda v: x0 + (math.log10(v) - math.log10(lo)) / (math.log10(hi) - math.log10(lo)) * (x1 - x0)
@@ -1189,8 +1196,8 @@ def wartezeit(d, sp):
     h = fuss(s, 388, None,
              T("Median aus bis zu drei Läufen, das Buch mit 300 Seiten ein Lauf · auf dem Release 0.2.14 am 16.11.2026: 50 Seiten 27 s, das Buch 2,7 min · die Zeitachse ist logarithmisch: gleiche Abstände sind gleiche Vielfache · eine Folgefrage zum selben langen Text kommt wieder nach rund 0,2 s · nach 60 Minuten ohne Anfrage wird das Modell entladen",
                "median of up to three runs, the 300-page book one run · on the 0.2.14 release on 16 Nov 2026: 50 pages 27 s, the book 2.7 min · the time axis is logarithmic: equal distances are equal multiples · a follow-up question on the same long text comes after about 0.2 s again · after 60 minutes without a request the model is unloaded"))
-    return "wartezeit", titel, T(f"Zeitstrahl der Wartezeit bis zum ersten Wort: Fragen im Gespräch unter einer halben Sekunde, eine Seite Text unter zwei Sekunden, zehn Seiten gut fünf, 50 Seiten rund 12 Sekunden, ein Buch von 300 Seiten knapp eine Minute; nach einer Pause {z(kalt, sp, 0)} Sekunden, zu zweit im Median fünf bis sieben.",
-                                 f"Timeline of the wait for the first word: questions in a conversation under half a second, one page of text under two seconds, ten pages a good five, 50 pages about 12 seconds, a 300-page book just under a minute; after a break {z(kalt, sp, 0)} seconds, two people at once five to seven in the median."), s, h
+    return "wartezeit", titel, T(f"Zeitstrahl der Wartezeit bis zum ersten Wort: Fragen im Gespräch unter einer halben Sekunde, eine Seite Text unter zwei Sekunden, zehn Seiten gut fünf, 50 Seiten rund 14 Sekunden, ein Buch von 300 Seiten rund eine Minute; nach einer Pause {z(kalt, sp, 0)} Sekunden, zu zweit im Median sechs bis sieben.",
+                                 f"Timeline of the wait for the first word: questions in a conversation under half a second, one page of text under two seconds, ten pages a good five, 50 pages about 14 seconds, a 300-page book about a minute; after a break {z(kalt, sp, 0)} seconds, two people at once six to seven in the median."), s, h
 
 
 def gegenprobe(d, sp):
@@ -1511,6 +1518,13 @@ def eigenbau_werte(d):
                       ("250K", nadel("needles-250k.json", "250k", ro), nadel("needles-250k-faber.json", "250k"))]}
 
 
+def eigenbau_faktoren(d):
+    """Kleinster und größter Vorsprung des Eigenbaus beim Einlesen (4K, 16K, 32K)."""
+    w = eigenbau_werte(d)
+    f = [w["xtx"][k] / w["rel"][k] for k in ("4K", "16K", "32K")]
+    return min(f), max(f)
+
+
 def prozent_diff(a, b):
     """Abstand in ganzen Prozent mit Vorzeichen; gerundet 0 ohne Vorzeichen."""
     n = round((a / b - 1) * 100)
@@ -1535,8 +1549,8 @@ def eigenbau(d, sp):
     kopf(s, T(f"Flash-Next 125B IQ3_XXS · RX 7900 XTX · Strata {XTX_VER}: Release gegen Eigenbau · {XTX_TAG['de']}",
               f"Flash-Next 125B IQ3_XXS · RX 7900 XTX · Strata {XTX_VER}: release against my own build · {XTX_TAG['en']}"), titel)
     feld(s, L, 104, T("A · Prompt einlesen · Token/s", "A · Prompt reading · tokens/s"), T("nach Prompt-Länge · höher ist schneller", "by prompt length · higher is faster"))
-    p = Hoch(s, L, 430, 144, 384, 3200)
-    p.achse(800, sp)
+    p = Hoch(s, L, 430, 144, 384, 3600)
+    p.achse(600, sp)
     for g, k in enumerate(("4K", "16K", "32K")):
         gm = L + (g + 0.5) * (430 - L) / 3
         p.balken(gm - 24, 40, rel[k], STAHL, z(rel[k], sp))
@@ -1561,7 +1575,7 @@ def eigenbau(d, sp):
         p.balken(gm + 15, 26, xtx[k], ACC, z(xtx[k], sp), True, True)
         s.text(gm, 404, name, 12, INK, "sans", "middle", 600)
         s.text(gm, 420, f"{prozent_diff(xtx[k], rel[k])} %", 9.5, ACC, "mono", "middle", 600)
-    s.text(L + 20, 168, T("Dieselbe Karte, kein Schalter gesetzt.", "The same card, no switch set."), 15, INK, "serif", kursiv=True)
+    s.text(L + 20, 168, T("Dieselbe Karte, dasselbe Modell.", "The same card, the same model."), 15, INK, "serif", kursiv=True)
     h = fuss(s, 444, (("balken", STAHL, T(f"Strata {XTX_VER}, unverändertes Release", f"Strata {XTX_VER}, unchanged release")), ("balken", ACC, T(f"Eigenbau strata-xtx {XTX_NAME}", f"my own build strata-xtx {XTX_NAME}"))),
              T(f"A und C: tools/strata_bench.py --long, Median aus 3 Läufen im Wechsel, jede Engine frisch geladen, Karte bei voller Leistung · B: tools/needle_bench.py, eine versteckte Zahl in der Mitte des Prompts, jedes Mal gefunden{'' if NADEL_REL_AUS == XTX_VER else f' (Release: auf {NADEL_REL_AUS} mit Engine 0.1.73 gemessen)'} · C: kurze, gut vorhersehbare Antworten; lange (1.500 Token) schreibt der Eigenbau mit {z(lang, sp)} Token/s, nach frischem langem Prompt mit {tief_von} bis {tief_bis} · Aufgabensatz auf {XTX_VER}: {a_plain} von 102 beim Original, {a_steer} bei der unzensierten Fassung · Preis: Antworten nicht Bit für Bit gleich, Karte beim Einlesen 25 bis 30 W mehr (gemessen am 18.11.) · Daten: messen/daten/{XTX_DATEN}/",
                f"A and C: tools/strata_bench.py --long, median of 3 alternating runs, each engine freshly loaded, card at full power · B: tools/needle_bench.py, one hidden number in the middle of the prompt, found every time{'' if NADEL_REL_AUS == XTX_VER else f' (release: measured on {NADEL_REL_AUS} with engine 0.1.73)'} · C: short, easily predicted answers; long ones (1,500 tokens) my own build writes at {z(lang, sp)} tokens/s, after a fresh long prompt at {tief_von} to {tief_bis} · task set on {XTX_VER}: {a_plain} of 102 with the original, {a_steer} with the uncensored version · price: answers not bit for bit the same, card draws 25 to 30 W more while reading (measured 18 Nov) · data: messen/daten/{XTX_DATEN}/"))
