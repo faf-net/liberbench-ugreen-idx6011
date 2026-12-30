@@ -1,0 +1,440 @@
+{
+ "gemessen": "2026-12-30",
+ "modell": "faber (Flash-Next 125B IQ3_XXS, strata-xtx on Strata 0.2.46); the same schedule repeated with the uncensored version (liber) under 'liber'; card on its quiet setting",
+ "ablauf": "messen/nebenlast.py with a fixed schedule: transcoding without a model at +1:00, page cache dropped at +2:00, download 1 at +2:30 without a model, model loaded at +4:30 and writing long answers (1,500 tokens) until +12:30, transcoding and download 2 from +9:00 while it writes; times in seconds from the start",
+ "download": {
+  "ohne_modell": {
+   "mb_s": 1165.2,
+   "sekunden": 15.2,
+   "start_s": 150.0,
+   "seitencache": "dropped before"
+  },
+  "waehrend_schreiben": {
+   "mb_s": 1165.7,
+   "sekunden": 15.1,
+   "start_s": 540.0,
+   "seitencache": "not dropped"
+  },
+  "protokoll": "HTTP, python3 -m http.server on the NAS serving only this one file, curl -s -o /dev/null on a second NAS in the same 10 Gbit/s network, written to /dev/null",
+  "datei_gb": 17.66,
+  "grenze_de": "der Empfänger hing mit 10 Gbit/s am selben Netz, die Leitung war damit nahezu ausgelastet",
+  "grenze_en": "the receiver sat on the same network with 10 Gbit/s, which the transfer nearly filled",
+  "fuss_de": "Datei 17,7 GB per HTTP an einen Empfänger im 10-Gbit/s-Netz",
+  "fuss_en": "17.7 GB file over HTTP to a receiver on the 10 Gbit/s network"
+ },
+ "transkodieren": {
+  "ohne_modell_bilder_s": [
+   291.0,
+   291.0,
+   290.0
+  ],
+  "waehrend_schreiben_bilder_s": [
+   155.0,
+   244.0,
+   231.0
+  ],
+  "zeiten_s": {
+   "ohne_modell": [
+    [
+     60.0,
+     66.8
+    ],
+    [
+     66.8,
+     73.4
+    ],
+    [
+     73.4,
+     80.0
+    ]
+   ],
+   "waehrend_schreiben": [
+    [
+     540.0,
+     552.7
+    ],
+    [
+     552.7,
+     561.1
+    ],
+    [
+     561.1,
+     569.5
+    ]
+   ]
+  },
+  "was": "4K HEVC (60 s, 30 frames/s, 40 Mbit/s) -> 1080p H.264, VAAPI on the Arc iGPU, messen/transkodieren.sh"
+ },
+ "schreiben_tps": {
+  "allein": [
+   63.9,
+   74.5,
+   71.5,
+   75.2,
+   72.6,
+   71.4,
+   75.0,
+   72.6,
+   74.6,
+   73.0
+  ],
+  "waehrend_nebenlast": [
+   73.5,
+   76.6
+  ],
+  "allein_median": 72.8,
+  "waehrend_nebenlast_median": 75.0,
+  "nebenlast_fenster_s": [
+   540.0,
+   569.5
+  ],
+  "anfragen": [
+   {
+    "start_s": 270.4,
+    "ende_s": 320.1,
+    "neu_token": 1500,
+    "tps": 53.4
+   },
+   {
+    "start_s": 320.1,
+    "ende_s": 344.0,
+    "neu_token": 1500,
+    "tps": 63.9
+   },
+   {
+    "start_s": 344.0,
+    "ende_s": 364.6,
+    "neu_token": 1500,
+    "tps": 74.5
+   },
+   {
+    "start_s": 364.6,
+    "ende_s": 386.0,
+    "neu_token": 1500,
+    "tps": 71.5
+   },
+   {
+    "start_s": 386.0,
+    "ende_s": 406.3,
+    "neu_token": 1500,
+    "tps": 75.2
+   },
+   {
+    "start_s": 406.3,
+    "ende_s": 427.4,
+    "neu_token": 1500,
+    "tps": 72.6
+   },
+   {
+    "start_s": 427.4,
+    "ende_s": 448.8,
+    "neu_token": 1500,
+    "tps": 71.4
+   },
+   {
+    "start_s": 448.8,
+    "ende_s": 469.3,
+    "neu_token": 1500,
+    "tps": 75.0
+   },
+   {
+    "start_s": 469.3,
+    "ende_s": 490.3,
+    "neu_token": 1500,
+    "tps": 72.6
+   },
+   {
+    "start_s": 490.3,
+    "ende_s": 510.9,
+    "neu_token": 1500,
+    "tps": 74.6
+   },
+   {
+    "start_s": 510.9,
+    "ende_s": 531.8,
+    "neu_token": 1500,
+    "tps": 73.0
+   },
+   {
+    "start_s": 531.8,
+    "ende_s": 552.7,
+    "neu_token": 1500,
+    "tps": 73.5
+   },
+   {
+    "start_s": 552.7,
+    "ende_s": 572.7,
+    "neu_token": 1500,
+    "tps": 76.6
+   },
+   {
+    "start_s": 572.7,
+    "ende_s": 593.2,
+    "neu_token": 1500,
+    "tps": 74.7
+   },
+   {
+    "start_s": 593.2,
+    "ende_s": 613.7,
+    "neu_token": 1500,
+    "tps": 74.7
+   },
+   {
+    "start_s": 613.7,
+    "ende_s": 634.6,
+    "neu_token": 1500,
+    "tps": 73.3
+   },
+   {
+    "start_s": 634.6,
+    "ende_s": 656.5,
+    "neu_token": 1500,
+    "tps": 69.9
+   },
+   {
+    "start_s": 656.5,
+    "ende_s": 677.6,
+    "neu_token": 1500,
+    "tps": 72.5
+   },
+   {
+    "start_s": 677.6,
+    "ende_s": 698.9,
+    "neu_token": 1500,
+    "tps": 71.7
+   },
+   {
+    "start_s": 698.9,
+    "ende_s": 720.2,
+    "neu_token": 1500,
+    "tps": 71.9
+   },
+   {
+    "start_s": 720.2,
+    "ende_s": 741.3,
+    "neu_token": 1500,
+    "tps": 72.7
+   },
+   {
+    "start_s": 741.3,
+    "ende_s": 761.8,
+    "neu_token": 1500,
+    "tps": 74.4
+   }
+  ],
+  "hinweis": "alone: requests that ended before +540 s, without the first one (it includes loading); during the side load: requests overlapping the window in nebenlast_fenster_s (download 2 and transcoding)"
+ },
+ "liber": {
+  "download": {
+   "ohne_modell": {
+    "mb_s": 1172.8,
+    "sekunden": 15.1,
+    "seitencache": "dropped before each run",
+    "runs_mb_s": [
+     1172.8,
+     1164.8,
+     1174.9
+    ],
+    "first_run_mb_s": 1087.0,
+    "note": "the first run was slow and was repeated three times right after the schedule, no model loaded; mb_s is the median of the repeats"
+   },
+   "waehrend_schreiben": {
+    "mb_s": 1166.6,
+    "sekunden": 15.1,
+    "start_s": 540.0,
+    "seitencache": "not dropped"
+   }
+  },
+  "transkodieren": {
+   "ohne_modell_bilder_s": [
+    291.0,
+    291.0,
+    291.0
+   ],
+   "waehrend_schreiben_bilder_s": [
+    154.0,
+    234.0,
+    245.0
+   ],
+   "zeiten_s": {
+    "ohne_modell": [
+     [
+      60.1,
+      66.8
+     ],
+     [
+      66.8,
+      73.3
+     ],
+     [
+      73.3,
+      79.9
+     ]
+    ],
+    "waehrend_schreiben": [
+     [
+      540.3,
+      553.1
+     ],
+     [
+      553.1,
+      561.6
+     ],
+     [
+      561.6,
+      569.5
+     ]
+    ]
+   }
+  },
+  "schreiben_tps": {
+   "allein": [
+    54.8,
+    66.6,
+    68.7,
+    68.9,
+    68.0,
+    69.1,
+    69.1,
+    69.2,
+    70.4
+   ],
+   "waehrend_nebenlast": [
+    69.9,
+    69.9
+   ],
+   "allein_median": 68.9,
+   "waehrend_nebenlast_median": 69.9,
+   "nebenlast_fenster_s": [
+    540.0,
+    569.5
+   ],
+   "anfragen": [
+    {
+     "start_s": 270.2,
+     "ende_s": 324.9,
+     "neu_token": 1500,
+     "tps": 51.7
+    },
+    {
+     "start_s": 324.9,
+     "ende_s": 352.8,
+     "neu_token": 1500,
+     "tps": 54.8
+    },
+    {
+     "start_s": 352.8,
+     "ende_s": 375.8,
+     "neu_token": 1500,
+     "tps": 66.6
+    },
+    {
+     "start_s": 375.8,
+     "ende_s": 398.1,
+     "neu_token": 1500,
+     "tps": 68.7
+    },
+    {
+     "start_s": 398.1,
+     "ende_s": 420.3,
+     "neu_token": 1500,
+     "tps": 68.9
+    },
+    {
+     "start_s": 420.3,
+     "ende_s": 442.8,
+     "neu_token": 1500,
+     "tps": 68.0
+    },
+    {
+     "start_s": 442.8,
+     "ende_s": 465.0,
+     "neu_token": 1500,
+     "tps": 69.1
+    },
+    {
+     "start_s": 465.0,
+     "ende_s": 487.2,
+     "neu_token": 1500,
+     "tps": 69.1
+    },
+    {
+     "start_s": 487.2,
+     "ende_s": 509.4,
+     "neu_token": 1500,
+     "tps": 69.2
+    },
+    {
+     "start_s": 509.4,
+     "ende_s": 531.1,
+     "neu_token": 1500,
+     "tps": 70.4
+    },
+    {
+     "start_s": 531.1,
+     "ende_s": 553.0,
+     "neu_token": 1500,
+     "tps": 69.9
+    },
+    {
+     "start_s": 553.0,
+     "ende_s": 575.0,
+     "neu_token": 1500,
+     "tps": 69.9
+    },
+    {
+     "start_s": 575.0,
+     "ende_s": 597.2,
+     "neu_token": 1500,
+     "tps": 68.9
+    },
+    {
+     "start_s": 597.2,
+     "ende_s": 618.9,
+     "neu_token": 1500,
+     "tps": 70.9
+    },
+    {
+     "start_s": 618.9,
+     "ende_s": 641.1,
+     "neu_token": 1500,
+     "tps": 69.0
+    },
+    {
+     "start_s": 641.1,
+     "ende_s": 663.1,
+     "neu_token": 1500,
+     "tps": 69.6
+    },
+    {
+     "start_s": 663.1,
+     "ende_s": 684.5,
+     "neu_token": 1500,
+     "tps": 71.6
+    },
+    {
+     "start_s": 684.5,
+     "ende_s": 706.4,
+     "neu_token": 1500,
+     "tps": 69.8
+    },
+    {
+     "start_s": 706.4,
+     "ende_s": 727.9,
+     "neu_token": 1500,
+     "tps": 71.4
+    },
+    {
+     "start_s": 727.9,
+     "ende_s": 750.3,
+     "neu_token": 1500,
+     "tps": 68.3
+    }
+   ]
+  }
+ },
+ "stand_de": "gemessen am 30.12.2026 auf dem Eigenbau",
+ "stand_en": "measured on 30 Dec 2026 on my own build",
+ "nicht_de": "Nicht gemessen: SMB.",
+ "nicht_en": "Not measured: SMB."
+}

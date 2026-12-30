@@ -39,7 +39,7 @@ Ein Sprachmodell mit 125 Milliarden Parametern läuft auf einer außen angeschlo
 | 5 | **Unzensiert** | **15** von 15 heiklen Fragen beantwortet (das Original: 11, dazu 3-mal ausgewichen, 1 abgelehnt) | dieselben Gewichte ohne die eingebauten Ablehnungen; im Alltag läuft diese Fassung | [docs/steuervektor.de.md](docs/steuervektor.de.md) |
 | 6 | **Stetig geprüft und gemessen, mit unserem Bau verbessert** | **32** Strata-Versionen, alle auf derselben Karte; strata-xtx liest kurze Texte 2,1-mal so schnell ein wie das Original, mittlere +32 %, lange +44 % | in Betrieb geht nur, was alle Prüfungen besteht | [Strata-Versionen auf dieser Karte](#strata-versionen-auf-dieser-karte), [strata-xtx gegen das Standard-Release](#strata-xtx-gegen-das-standard-release) |
 
-**Das NAS bleibt ein NAS:** Während das Modell schreibt, kommen Dateien mit 1.174 statt 1.175 MB/s vom NAS, und ein 4K-Video wird nebenbei mit mindestens 5-facher Echtzeit umgewandelt ([NAS-Betrieb, während das Modell schreibt](#nas-betrieb-während-das-modell-schreibt)).
+**Das NAS bleibt ein NAS:** Während das Modell schreibt, kommen Dateien unverändert mit rund 1.165 MB/s vom NAS, und ein 4K-Video wird nebenbei mit mindestens 5-facher Echtzeit umgewandelt ([NAS-Betrieb, während das Modell schreibt](#nas-betrieb-während-das-modell-schreibt)).
 <!-- /zahlen:ziele -->
 
 **Drei Grenzen:**
@@ -137,21 +137,21 @@ Auf der Karte schreibt das eingebaute Modell 11-mal so schnell und liest fünfma
 
 ![Leistung je Phase, und das MoE-Modell gegen ein dichtes 70B](bilder/betrieb-de.png)
 
-Gemessen am Original (`faber`) auf `0.2.34-xtx3` am 18.12.2026, an der USV, an der nur NAS und Dock hängen (über NUT gelesen, die ersten 45 s jeder Phase verworfen), daneben der Wert der Karte aus sysfs.
+Gemessen am Original (`faber`) auf `0.2.46-xtx3` am 30.12.2026 mit leiser Karte, so wie sie im Alltag läuft, an der USV, an der nur NAS und Dock hängen (über NUT gelesen, die ersten 45 s jeder Phase verworfen), daneben der Wert der Karte aus sysfs.
 
-| Phase (`0.2.34-xtx3`) | NAS und Dock | Karte allein |
+| Phase (`0.2.46-xtx3`) | NAS und Dock | Karte allein |
 |---|---:|---:|
-| Leerlauf, kein Modell geladen | 61 W | 21 W |
-| Modell geladen, ruhend | 61 W | 16 W |
-| Schreiben, 72,8 Token/s | 384 W | 231 W |
-| frische 82K-Prompts einlesen, 3.386 Token/s | 430 W | 296 W |
+| Leerlauf, kein Modell geladen | 59 W | 17 W |
+| Modell geladen, ruhend | 56 W | 17 W |
+| Schreiben, 72,3 Token/s | 384 W | 230 W |
+| frische 82K-Prompts einlesen, 3.336 Token/s | 424 W | 285 W |
 
-Das sind **1,5 Wh je 1.000 geschriebene Token** für NAS und Dock (1,2 Wh über Leerlauf) und 0,04 Wh je 1.000 gelesene Token (das Release ohne die Schalter: 0,07 bis 0,09 Wh, siehe die [Vergleichstabelle vom 18.11.](docs/geschichte.de.md#was-das-schnellere-einlesen-an-strom-kostet-die-messung-vom-18112026)). Seit dem 03.12. hängen an dieser USV nur noch das NAS und das Dock der Karte. Ein geladenes, ruhendes Modell kostet nichts Messbares gegenüber der leeren Karte. Beim Einlesen zogen NAS und Dock 430 W mit dem Original und 494 W mit der unzensierten Fassung, die Karte allein 296 und 300 W; der USV-Wert schwankt von Lauf zu Lauf stärker als der Wert der Karte. Beim Schreiben zog die Karte 231 W, beim Original wie bei der unzensierten Fassung.
+Das sind **1,5 Wh je 1.000 geschriebene Token** für NAS und Dock (1,2 Wh über Leerlauf) und 0,04 Wh je 1.000 gelesene Token (das Release ohne die Schalter: 0,07 bis 0,09 Wh, siehe die [Vergleichstabelle vom 18.11.](docs/geschichte.de.md#was-das-schnellere-einlesen-an-strom-kostet-die-messung-vom-18112026)). Seit dem 03.12. hängen an dieser USV nur noch das NAS und das Dock der Karte. Ein geladenes, ruhendes Modell kostet nichts Messbares gegenüber der leeren Karte. Beim Einlesen zogen NAS und Dock 424 W mit dem Original und 447 W mit der unzensierten Fassung, die Karte allein 285 und 293 W; der USV-Wert schwankt von Lauf zu Lauf stärker als der Wert der Karte. Beim Schreiben zog die Karte 230 W mit dem Original und 222 W mit der unzensierten Fassung.
 
 | Fassung des 125B-Modells | Stand | Schreiben T/s | NAS und Dock | je 1.000 geschriebene Token |
 |---|---|---:|---:|---:|
-| IQ3_XXS (`faber`) | `0.2.34-xtx3`, 18.12. | 72,8 | 384 W | 1,5 Wh |
-| IQ3_XXS, unzensiert (`liber`) | `0.2.34-xtx3`, 18.12. | 71,7 | 378 W | 1,5 Wh |
+| IQ3_XXS (`faber`) | `0.2.46-xtx3`, 30.12. | 72,3 | 384 W | 1,5 Wh |
+| IQ3_XXS, unzensiert (`liber`) | `0.2.46-xtx3`, 30.12. | 69,5 | 379 W | 1,5 Wh |
 | IQ2_XS (`velox`) | Release 0.2.14, 16.11. | 71,9 | 341 W | 1,3 Wh |
 
 Die Werte jedes früheren Baus liegen in seinem Datenordner (`messen/daten/<Datum>-strata-xtx-<Version>/strom-*.json`): Von 0.2.15 bis 0.2.23 schrieben die beiden Fassungen mit 64 bis 75 Token/s und zogen 370 bis 405 W. Läufe, die aus der Reihe fielen, habe ich wiederholt; die ersten Läufe liegen neben den Wiederholungen.
@@ -166,7 +166,7 @@ Die Karte zieht beim Einlesen mit den Schaltern 25 bis 30 W mehr, die Energie je
 
 ### NAS-Betrieb, während das Modell schreibt
 
-Eine 17,7-GB-Datei kam per HTTP ohne geladenes Modell mit 1.175 MB/s vom NAS und mit 1.174 MB/s, während das Modell schrieb; der Empfänger hing mit 10 Gbit/s am selben Netz, die Leitung war damit nahezu ausgelastet. Die Transkodierung eines 4K-HEVC-Clips nach 1080p-H.264 auf der eingebauten Arc-iGPU lief ohne Modell mit 290 Bilder/s und fiel, während das Modell schrieb und der Download lief, auf 156 bis 245 Bilder/s, im langsamsten Durchgang immer noch das Fünffache der Wiedergabe. Das Schreibtempo blieb dabei bei 68 und 70 Token/s (allein im Median 69). Mit der unzensierten Fassung (`liber`): 1.175 und 1.168 MB/s, 216 bis 245 Bilder/s, Schreiben 62 und 65 Token/s gegen 66 allein. Gemessen am 19.11.2026 auf dem Eigenbau nach festem Zeitplan (`messen/nebenlast.py`, `messen/daten/2026-11-19-strata-xtx-0.2.16/nebenlast.json`); die Nebenlast dauerte nur rund 30 s und traf je zwei Anfragen. Am 16.11. auf dem Release 0.2.14, mit einem Arbeitsplatz an 5 Gbit/s als Empfänger, waren es 591 und 586 MB/s und 241–244 Bilder/s; der niedrigere erste Transkodierwert heute fällt mit dem doppelt so schnellen Download zusammen. Nicht gemessen: SMB.
+Eine 17,7-GB-Datei kam per HTTP ohne geladenes Modell mit 1.165 MB/s vom NAS und genauso schnell (1.166 MB/s), während das Modell schrieb; der Empfänger hing mit 10 Gbit/s am selben Netz, die Leitung war damit nahezu ausgelastet. Die Transkodierung eines 4K-HEVC-Clips nach 1080p-H.264 auf der eingebauten Arc-iGPU lief ohne Modell mit 291 Bilder/s und fiel, während das Modell schrieb und der Download lief, auf 155 bis 244 Bilder/s, im langsamsten Durchgang immer noch das 5-Fache der Wiedergabe. Das Modell schrieb dabei mit 74 und 77 Token/s weiter (allein im Median 73). Mit der unzensierten Fassung (`liber`): 1.173 und 1.167 MB/s, 154 bis 245 Bilder/s, Schreiben 70 Token/s gegen 69 allein. Gemessen am 30.12.2026 auf `0.2.46-xtx3` mit leiser Karte nach festem Zeitplan (`messen/nebenlast.py`, `messen/daten/2026-12-30-strata-xtx-0.2.46/nebenlast.json`); die Nebenlast dauerte nur rund 30 s und traf je zwei Anfragen. Die Messung vom 19.11.2026 liegt in `messen/daten/2026-11-19-strata-xtx-0.2.16/nebenlast.json`. Nicht gemessen: SMB.
 
 ## Ziel 1: Klug
 
@@ -237,7 +237,7 @@ Wie lange man auf das erste Wort wartet und wie schnell das Modell schreibt.
 | Prompt einlesen | **2.300–3.550 Token/s ab 16K**: 19 s für 65K Token, 1,2 bis 1,3 min für 248K |
 | Kontext | 256K, die Nadel wurde bis 250K mit beiden Fassungen in 7 von 7 Fällen gefunden |
 | Speicher | 54–57 GiB der 64 GB RAM belegt, die 24-GB-Karte ist voll |
-| Strom | 1,5 Wh je 1.000 geschriebene Token; NAS und Dock ziehen beim Schreiben 378 bis 384 W, im Leerlauf 59–61 W (leise Karte, zuletzt auf 0.2.34 am 18.12.2026 gemessen) |
+| Strom | 1,5 Wh je 1.000 geschriebene Token; NAS und Dock ziehen beim Schreiben 379 bis 384 W, im Leerlauf 59–61 W (leise Karte) |
 | Größtes Risiko | ein Dock-Abriss bei geladenem Modell startet das NAS neu (Kernel-Fehler, entschärft) |
 <!-- /zahlen:blick -->
 

@@ -39,7 +39,7 @@ A language model with 125 billion parameters runs on a graphics card attached to
 | 5 | **Uncensored** | **15** of 15 sensitive questions answered (the original: 11, plus 3 evasions, 1 refusal) | the same weights without the built-in refusals; this is the version in daily use | [docs/steuervektor.md](docs/steuervektor.md) |
 | 6 | **Continuously tested and measured, improved by our own build** | **32** Strata releases, all on the same card; strata-xtx reads short texts 2.1 times as fast as the original, medium ones +32 %, long ones +44 % | only what passes every test goes into use | [Strata releases on this card](#strata-releases-on-this-card), [strata-xtx against the standard release](#strata-xtx-against-the-standard-release) |
 
-**The NAS stays a NAS:** while the model writes, files come off the NAS at 1,174 instead of 1,175 MB/s, and a 4K video is converted alongside at least 5 times faster than real time ([The NAS at work while the model writes](#the-nas-at-work-while-the-model-writes)).
+**The NAS stays a NAS:** while the model writes, files come off the NAS at about 1,165 MB/s, the same as without it, and a 4K video is converted alongside at least 5 times faster than real time ([The NAS at work while the model writes](#the-nas-at-work-while-the-model-writes)).
 <!-- /zahlen:ziele -->
 
 **Three limits:**
@@ -137,21 +137,21 @@ On the card the built-in model writes 11 times faster and reads five times faste
 
 ![Power per phase, and the MoE model against a dense 70B](bilder/betrieb-en.png)
 
-Measured with the original (`faber`) on `0.2.34-xtx3` on 18 Dec 2026, at the UPS that feeds only the NAS and the dock (read over NUT, the first 45 s of each phase discarded), next to the card's own value from sysfs.
+Measured with the original (`faber`) on `0.2.46-xtx3` on 30 Dec 2026, with the card on its quiet setting, the way it runs every day, at the UPS that feeds only the NAS and the dock (read over NUT, the first 45 s of each phase discarded), next to the card's own value from sysfs.
 
-| Phase (`0.2.34-xtx3`) | NAS and dock | Card alone |
+| Phase (`0.2.46-xtx3`) | NAS and dock | Card alone |
 |---|---:|---:|
-| Idle, no model loaded | 61 W | 21 W |
-| Model loaded, resting | 61 W | 16 W |
-| Writing, 72.8 tokens/s | 384 W | 231 W |
-| Reading fresh 82K prompts, 3,386 tokens/s | 430 W | 296 W |
+| Idle, no model loaded | 59 W | 17 W |
+| Model loaded, resting | 56 W | 17 W |
+| Writing, 72.3 tokens/s | 384 W | 230 W |
+| Reading fresh 82K prompts, 3,336 tokens/s | 424 W | 285 W |
 
-That is **1.5 Wh per 1,000 written tokens** for NAS and dock (1.2 Wh above idle) and 0.04 Wh per 1,000 tokens read (the release without the switches: 0.07 to 0.09 Wh, see the [comparison table of 18 Nov](docs/geschichte.md#what-the-faster-reading-costs-in-power-the-measurement-of-18-nov-2026)). Since 3 Dec only the NAS and the card's dock hang on this UPS. A loaded, resting model costs nothing measurable over the empty card. While reading, NAS and dock drew 430 W with the original and 494 W with the uncensored version, the card alone 296 and 300 W; the UPS reading varies more from run to run than the card's own. While writing the card drew 231 W, with the original and with the uncensored version alike.
+That is **1.5 Wh per 1,000 written tokens** for NAS and dock (1.2 Wh above idle) and 0.04 Wh per 1,000 tokens read (the release without the switches: 0.07 to 0.09 Wh, see the [comparison table of 18 Nov](docs/geschichte.md#what-the-faster-reading-costs-in-power-the-measurement-of-18-nov-2026)). Since 3 Dec only the NAS and the card's dock hang on this UPS. A loaded, resting model costs nothing measurable over the empty card. While reading, NAS and dock drew 424 W with the original and 447 W with the uncensored version, the card alone 285 and 293 W; the UPS reading varies more from run to run than the card's own. While writing the card drew 230 W with the original and 222 W with the uncensored version.
 
 | Version of the 125B model | State | Writing tok/s | NAS and dock | per 1,000 written tokens |
 |---|---|---:|---:|---:|
-| IQ3_XXS (`faber`) | `0.2.34-xtx3`, 18 Dec | 72.8 | 384 W | 1.5 Wh |
-| IQ3_XXS, uncensored (`liber`) | `0.2.34-xtx3`, 18 Dec | 71.7 | 378 W | 1.5 Wh |
+| IQ3_XXS (`faber`) | `0.2.46-xtx3`, 30 Dec | 72.3 | 384 W | 1.5 Wh |
+| IQ3_XXS, uncensored (`liber`) | `0.2.46-xtx3`, 30 Dec | 69.5 | 379 W | 1.5 Wh |
 | IQ2_XS (`velox`) | release 0.2.14, 16 Nov | 71.9 | 341 W | 1.3 Wh |
 
 The values of every earlier build are in its data folder (`messen/daten/<date>-strata-xtx-<version>/strom-*.json`): from 0.2.15 to 0.2.23 the two versions wrote at 64 to 75 tokens/s and drew 370 to 405 W. Runs that fell out of line were repeated; the first runs are kept beside the repeats.
@@ -166,7 +166,7 @@ The card draws 25 to 30 W more while reading with the switches, but with my own 
 
 ### The NAS at work while the model writes
 
-A 17.7 GB file downloaded from the NAS over HTTP at 1,175 MB/s without a model and at 1,174 MB/s while the model was writing; the receiver sat on the same network with 10 Gbit/s, which the transfer nearly filled. Transcoding a 4K HEVC clip to 1080p H.264 on the built-in Arc iGPU ran at 290 frames/s without a model and dropped to 156 to 245 frames/s while the model was writing and the download was running, in the slowest pass still five times playback speed. Decode stayed at 68 and 70 tokens/s (69 in the median when alone). With the uncensored version (`liber`): 1,175 and 1,168 MB/s, 216 to 245 frames/s, decode 62 and 65 tokens/s against 66 alone. Measured on 19 Nov 2026 on my own build with a fixed schedule (`messen/nebenlast.py`, `messen/daten/2026-11-19-strata-xtx-0.2.16/nebenlast.json`); the side load lasted only about 30 s and hit two requests each. On 16 Nov on the 0.2.14 release, with a workstation on 5 Gbit/s as the receiver, it was 591 and 586 MB/s and 241–244 frames/s; today's lower first transcoding value coincides with the download being twice as fast. Not measured: SMB.
+A 17.7 GB file downloaded from the NAS over HTTP at 1,165 MB/s without a model and just as fast (1,166 MB/s) while the model was writing; the receiver sat on the same network with 10 Gbit/s, which the transfer nearly filled. Transcoding a 4K HEVC clip to 1080p H.264 on the built-in Arc iGPU ran at 291 frames/s without a model and dropped to 155 to 244 frames/s while the model was writing and the download was running, in the slowest pass still 5 times playback speed. The model kept writing at 74 and 77 tokens/s (73 in the median when alone). With the uncensored version (`liber`): 1,173 and 1,167 MB/s, 154 to 245 frames/s, decode 70 tokens/s against 69 alone. Measured on 30 Dec 2026 on `0.2.46-xtx3` with the card on its quiet setting and a fixed schedule (`messen/nebenlast.py`, `messen/daten/2026-12-30-strata-xtx-0.2.46/nebenlast.json`); the side load lasted only about 30 s and hit two requests each. The measurement of 19 Nov 2026 is in `messen/daten/2026-11-19-strata-xtx-0.2.16/nebenlast.json`. Not measured: SMB.
 
 ## Goal 1: Smart
 
@@ -237,7 +237,7 @@ How long you wait for the first word and how fast the model writes.
 | Reading a prompt | **2,300–3,550 tokens/s from 16K on**: 19 s for 65K tokens, 1.2 to 1.3 min for 248K |
 | Context | 256K, the needle was found 7 of 7 times up to 250K with both versions |
 | Memory | 54–57 GiB of the 64 GB RAM in use, the 24 GB card is full |
-| Power | 1.5 Wh per 1,000 tokens written; NAS and dock draw 378 to 384 W while writing, 59–61 W idle (card on its quiet setting, last measured on 0.2.34 on 18 Dec 2026) |
+| Power | 1.5 Wh per 1,000 tokens written; NAS and dock draw 379 to 384 W while writing, 59–61 W idle (card on its quiet setting) |
 | Biggest risk | a dock dropout with a model loaded reboots the NAS (kernel bug, mitigated) |
 <!-- /zahlen:blick -->
 

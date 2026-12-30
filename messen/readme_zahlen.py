@@ -88,8 +88,8 @@ def bloecke(sp):
           "| Context | 256K, the needle was found 7 of 7 times up to 250K with both versions |"),
         T(f"| Speicher | {spanne(*belegt)} GiB der 64 GB RAM belegt, die 24-GB-Karte ist voll |",
           f"| Memory | {spanne(*belegt)} GiB of the 64 GB RAM in use, the 24 GB card is full |"),
-        T(f"| Strom | {spanne(*wh, n=1, sep=' bis ')} Wh je 1.000 geschriebene Token; NAS und Dock ziehen beim Schreiben {spanne(*usv, sep=' bis ')} W, im Leerlauf {spanne(*leer)} W (leise Karte, zuletzt auf 0.2.34 am 18.12.2026 gemessen) |",
-          f"| Power | {spanne(*wh, n=1, sep=' to ')} Wh per 1,000 tokens written; NAS and dock draw {spanne(*usv, sep=' to ')} W while writing, {spanne(*leer)} W idle (card on its quiet setting, last measured on 0.2.34 on 18 Dec 2026) |"),
+        T(f"| Strom | {spanne(*wh, n=1, sep=' bis ')} Wh je 1.000 geschriebene Token; NAS und Dock ziehen beim Schreiben {spanne(*usv, sep=' bis ')} W, im Leerlauf {spanne(*leer)} W (leise Karte) |",
+          f"| Power | {spanne(*wh, n=1, sep=' to ')} Wh per 1,000 tokens written; NAS and dock draw {spanne(*usv, sep=' to ')} W while writing, {spanne(*leer)} W idle (card on its quiet setting) |"),
         T("| Größtes Risiko | ein Dock-Abriss bei geladenem Modell startet das NAS neu (Kernel-Fehler, entschärft) |",
           "| Biggest risk | a dock dropout with a model loaded reboots the NAS (kernel bug, mitigated) |"),
     ])
@@ -140,8 +140,11 @@ def ziele_block(sp, T, w, rep):
     nb = json.load(open(D.betriebsdatei(DATEN, "nebenlast.json"), encoding="utf-8"))
     dl_mit, dl_ohne = nb["download"]["waehrend_schreiben"]["mb_s"], nb["download"]["ohne_modell"]["mb_s"]
     echt = int(min(nb["transkodieren"]["waehrend_schreiben_bilder_s"]) // 30)        # der Clip hat 30 Bilder/s
-    zeilen += ["", T(f"**Das NAS bleibt ein NAS:** Während das Modell schreibt, kommen Dateien mit {z(dl_mit, sp, 0)} statt {z(dl_ohne, sp, 0)} MB/s vom NAS, und ein 4K-Video wird nebenbei mit mindestens {echt}-facher Echtzeit umgewandelt ([NAS-Betrieb, während das Modell schreibt](#nas-betrieb-während-das-modell-schreibt)).",
-                     f"**The NAS stays a NAS:** while the model writes, files come off the NAS at {z(dl_mit, sp, 0)} instead of {z(dl_ohne, sp, 0)} MB/s, and a 4K video is converted alongside at least {echt} times faster than real time ([The NAS at work while the model writes](#the-nas-at-work-while-the-model-writes)).")]
+    gleich = abs(dl_mit / dl_ohne - 1) < 0.01                                        # unter 1 %: „unverändert“ statt zweier fast gleicher Zahlen
+    tempo = (T(f"unverändert mit rund {z(dl_ohne, sp, 0)} MB/s vom NAS", f"off the NAS at about {z(dl_ohne, sp, 0)} MB/s, the same as without it") if gleich
+             else T(f"mit {z(dl_mit, sp, 0)} statt {z(dl_ohne, sp, 0)} MB/s vom NAS", f"off the NAS at {z(dl_mit, sp, 0)} instead of {z(dl_ohne, sp, 0)} MB/s"))
+    zeilen += ["", T(f"**Das NAS bleibt ein NAS:** Während das Modell schreibt, kommen Dateien {tempo}, und ein 4K-Video wird nebenbei mit mindestens {echt}-facher Echtzeit umgewandelt ([NAS-Betrieb, während das Modell schreibt](#nas-betrieb-während-das-modell-schreibt)).",
+                     f"**The NAS stays a NAS:** while the model writes, files come {tempo}, and a 4K video is converted alongside at least {echt} times faster than real time ([The NAS at work while the model writes](#the-nas-at-work-while-the-model-writes)).")]
     return "\n".join(zeilen)
 
 

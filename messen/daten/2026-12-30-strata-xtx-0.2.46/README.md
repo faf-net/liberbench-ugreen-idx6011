@@ -15,7 +15,9 @@ Strata 0.2.46 (engine and control 0.1.98) repacks the Linux packages for AMD car
 | `checks/comparison-block.json`, `-verdict.json`, `-loads.json` | in the format of the Strata release notes: `alt` = 0.2.45 package, `neu` = 0.2.46 package, `xtx` = `0.2.46-xtx3`, each steered and plain, a fresh load each time |
 | `checks/task-set-and-250k.json`, `task-set-summary.json` | task set and 250K prompts on `0.2.46-xtx3` |
 | `checks/rescue-steered.json`, `checks/soak-90min.txt` | self-rescue and 90 minutes of continuous load, steered |
-| `strom-*.json`, `kaltstart-*.json`, `wartezeit*.json`, `zwei.json`, `memory-*.json`, `needles-*.json`, `bench/`, `../tiefe-20261230-0.2.46.jsonl` | the operating measurements on `0.2.46-xtx3` after the switch-over, at full power |
+| `strom-faber.json`, `strom-liber.json`, `kaltstart-*.json`, `wartezeit*.json`, `zwei.json`, `memory-*.json`, `needles-*.json`, `bench/`, `../tiefe-20261230-0.2.46.jsonl` | the operating measurements on `0.2.46-xtx3` after the switch-over, at full power |
+| `strom-*-leise.json` | the power measurement repeated on the same build with the card on its quiet setting (2,800 MHz, −100 mV), the way it runs every day; the power chart uses these |
+| `nebenlast.json` | download and transcoding while the model writes, original and uncensored, card on its quiet setting |
 
 ## `strata_bench.py --long`, plain
 

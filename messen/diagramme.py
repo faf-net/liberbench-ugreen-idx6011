@@ -352,10 +352,10 @@ def tiefe(d, sp):
 
 def mtp_annahme(d, sp):
     en = sp == "en"
-    w = tiefe_daten(d)["mit-mtp"]
+    w = tiefe_daten(d, TIEFE_XTX)["faber-xtx"]   # seit 30.12.2026 aus der Tiefenreihe des Baus im Betrieb
     s = Svg()
-    titel = "Four to five in ten MTP drafts are accepted, at every depth" if en else "Vier bis fünf von zehn MTP-Vorschlägen werden angenommen, in jeder Tiefe"
-    kopf(s, "Strata 0.2.14 · Flash-Next 125B IQ3_XXS · RX 7900 XTX", titel)
+    titel = "About half of the MTP drafts are accepted, at every depth" if en else "Rund die Hälfte der MTP-Vorschläge wird angenommen, in jeder Tiefe"
+    kopf(s, f"strata-xtx {XTX_NAME} · Flash-Next 125B IQ3_XXS · RX 7900 XTX", titel)
     feld(s, L, 104, "Accepted draft tokens · %" if en else "Angenommene Vorschlagstoken · %",
          "share of the MTP head's draft tokens the model kept" if en else "Anteil der Vorschlagstoken des MTP-Kopfs, die das Modell übernommen hat")
     p = Hoch(s, L, R, 144, 344, 100)
@@ -367,6 +367,7 @@ def mtp_annahme(d, sp):
         n = sum(r["draft_n"] or 0 for r in rs); ok = sum(r["draft_ok"] or 0 for r in rs)
         if n:
             pts.append((X(statistics.median([r["prompt_token"] for r in rs])), 100 * ok / n))
+    nl = sorted({len(rs) for rs in w.values()}); laeufe = str(nl[0]) if len(nl) == 1 else f"{nl[0]}–{nl[-1]}"
     for v, name in TIEFEN:
         s.line(X(v), 344, X(v), 348, ACHSE)
         s.text(X(v), 360, name, 9, MUTED, "mono", "middle")
@@ -375,8 +376,8 @@ def mtp_annahme(d, sp):
     for x, v in pts:
         s.punkt(x, p.Y(v), ACC)
         s.text(x, p.Y(v) - 10, f"{v:.0f} %", 9, ACC, "mono", "middle", 600)
-    h = fuss(s, 404, None, f"measured 16 Nov 2026 · 2–3 fresh prompts per depth, 256 new tokens each, drafts summed · messen/tiefe.py · data: messen/daten/{TIEFE_DATEI}" if en else
-             f"gemessen am 16.11.2026 · 2–3 frische Prompts je Tiefe, je 256 neue Token, Vorschläge summiert · messen/tiefe.py · Daten: messen/daten/{TIEFE_DATEI}")
+    h = fuss(s, 404, None, f"measured {XTX_TAG['en']} · {laeufe} fresh prompts per depth, 256 new tokens each, drafts summed · messen/tiefe.py · data: messen/daten/{TIEFE_XTX}" if en else
+             f"gemessen am {XTX_TAG['de']} · {laeufe} frische Prompts je Tiefe, je 256 neue Token, Vorschläge summiert · messen/tiefe.py · Daten: messen/daten/{TIEFE_XTX}")
     lo, hi = round(min(v for _, v in pts)), round(max(v for _, v in pts))
     return "mtp-annahme", titel, (f"MTP draft acceptance between {lo} and {hi} percent at six context depths from 1K to 248K tokens." if en else
                                   f"MTP-Annahmequote zwischen {lo} und {hi} Prozent in sechs Kontexttiefen von 1K bis 248K Token."), s, h
@@ -998,6 +999,10 @@ def dflash2(d, sp):
 def betriebsdatei(d, name):
     """Betriebsmessung: die Nachmessung auf Strata 0.2.14 vom 16.11.2026, wo es sie gibt, sonst die Messung vom 15.11.2026."""
     # Seit 0.2.35 misst die Nachmessung bei voller Leistung; der Betrieb läuft leise. Strom zeigt deshalb die letzte leise Messung.
+    if name.startswith("strom-"):   # seit 30.12.2026 je Release zusätzlich leise gemessen: strom-<modell>-leise.json
+        leise = os.path.join(d, XTX_DATEN, name.replace(".json", "-leise.json"))
+        if os.path.exists(leise):
+            return leise
     erste = (XTX_0234,) if name.startswith("strom-") else (XTX_DATEN, XTX_0242, XTX_0237, XTX_0235, XTX_0234)
     for ordner in erste + (XTX_0233, XTX_0232, XTX_0231, XTX_0230, XTX_0229, XTX_0228, XTX_0225, XTX_0222, XTX_0221, XTX_0220, XTX_0219, XTX_VOR, XTX_0217, XTX_0216, "2026-11-16-betrieb"):   # neueste Messung zuerst, auch wenn sie im Vorgängerordner liegt (21.11.2026)
         neu = os.path.join(d, ordner, name)
@@ -1023,7 +1028,7 @@ def betrieb(d, sp):
     faktor = round(ph["schreiben"]["tps"] / bestes["schreiben_tps_median"])
     whs = z(ph["schreiben"]["wh_je_1000_token_gesamt"], sp)
     titel = f"{whs} Wh per 1,000 written tokens, and a dense 70B is {faktor} times slower" if en else f"{whs} Wh je 1.000 geschriebene Token, und ein dichtes 70B ist {faktor}-mal langsamer"
-    kopf(s, f"UGREEN iDX6011 Pro + RX 7900 XTX · measured at the UPS · 15 Nov and 18 Dec 2026" if en else f"UGREEN iDX6011 Pro + RX 7900 XTX · an der USV gemessen · 15.11. und 18.12.2026", titel)
+    kopf(s, f"UGREEN iDX6011 Pro + RX 7900 XTX · measured at the UPS · 15 Nov and {XTX_TAG['en']}" if en else f"UGREEN iDX6011 Pro + RX 7900 XTX · an der USV gemessen · 15.11. und {XTX_TAG['de']}", titel)
     feld(s, L, 104, "A · Power · watts" if en else "A · Leistung · Watt", "Flash-Next 125B (MoE) · NAS and dock together" if en else "Flash-Next 125B (MoE) · NAS und Dock zusammen")
     p = Hoch(s, L, 456, 144, 384, 600)
     p.achse(100, sp)
@@ -1051,8 +1056,8 @@ def betrieb(d, sp):
             s.text(gm, 433, f"{z(wh, sp, 1)} Wh / 1.000 Token" if not en else f"{z(wh, sp, 1)} Wh / 1,000 tokens", 8.5, ACC if fokus else MUTED, "mono", "middle", 600 if fokus else None)
     s.text(R, 172, "Dense weights must all be read for every token." if en else "Dichte Gewichte werden für jedes Token alle gelesen.", 15, INK, "serif", "end", kursiv=True)
     h = fuss(s, 458, (("balken", STAHL, "NAS and dock at the wall" if en else "NAS und Dock an der Steckdose"), ("balken", ACC, "card alone (sysfs)" if en else "Karte allein (sysfs)")),
-             f"UPS values via NUT, the first 45 s of each phase discarded · NAS and dock alone on the UPS · dense 70B: Llama 3.3 70B Instruct Q4_K_M, llama.cpp Vulkan, 8K context · Flash-Next on my own build on Strata 0.2.34 (18 Dec 2026), the dense 70B measured on 15 Nov · messen/betrieb.py, messen/dicht70.py · data: messen/daten/{XTX_0234}/ and 2026-11-15-betrieb/" if en else
-             f"USV-Werte über NUT, die ersten 45 s jeder Phase verworfen · NAS und Dock allein an der USV · dichtes 70B: Llama 3.3 70B Instruct Q4_K_M, llama.cpp Vulkan, 8K Kontext · Flash-Next auf dem Eigenbau auf Strata 0.2.34 (18.12.2026), das dichte 70B am 15.11. gemessen · messen/betrieb.py, messen/dicht70.py · Daten: messen/daten/{XTX_0234}/ und 2026-11-15-betrieb/")
+             f"UPS values via NUT, the first 45 s of each phase discarded · NAS and dock alone on the UPS · dense 70B: Llama 3.3 70B Instruct Q4_K_M, llama.cpp Vulkan, 8K context · Flash-Next on my own build on Strata {XTX_VER} ({XTX_TAG['en']}), the dense 70B measured on 15 Nov · messen/betrieb.py, messen/dicht70.py · data: messen/daten/{XTX_DATEN}/ and 2026-11-15-betrieb/" if en else
+             f"USV-Werte über NUT, die ersten 45 s jeder Phase verworfen · NAS und Dock allein an der USV · dichtes 70B: Llama 3.3 70B Instruct Q4_K_M, llama.cpp Vulkan, 8K Kontext · Flash-Next auf dem Eigenbau auf Strata {XTX_VER} ({XTX_TAG['de']}), das dichte 70B am 15.11. gemessen · messen/betrieb.py, messen/dicht70.py · Daten: messen/daten/{XTX_DATEN}/ und 2026-11-15-betrieb/")
     return "betrieb", titel, ("Power at the UPS and at the card for idle, model loaded, writing and reading, and decode speed of the MoE 125B model against a dense 70B model on the same card." if en else
                               "Leistung an der USV und an der Karte für Leerlauf, geladenes Modell, Schreiben und Einlesen, dazu das Schreibtempo des MoE-125B-Modells gegen ein dichtes 70B-Modell auf derselben Karte."), s, h
 
@@ -1358,16 +1363,21 @@ def parallel(d, sp):
     n = json.load(open(betriebsdatei(d, "nebenlast.json"), encoding="utf-8"))
     st = json.load(open(betriebsdatei(d, "strom-faber.json"), encoding="utf-8"))["phasen"]["schreiben"]
     tag = n["gemessen"]
-    tag_de, tag_en = f"{int(tag[8:])}.{int(tag[5:7])}.{tag[:4]}", f"{int(tag[8:])} Nov {tag[:4]}"
+    tag_de, tag_en = f"{tag[8:]}.{tag[5:7]}.{tag[:4]}", f"{int(tag[8:])} {('Nov', 'Dec')[int(tag[5:7]) - 11] if tag[5:7] in ('11', '12') else tag[5:7]} {tag[:4]}"
     ordner = os.path.basename(os.path.dirname(betriebsdatei(d, "nebenlast.json")))
     tr, dl = n["transkodieren"], n["download"]
+    # Schreibtempo während der Nebenlast, beide Fassungen; seit 30.12.2026 aus denselben Daten statt festem Text
+    tps_ = [x["schreiben_tps"] for x in (n, n["liber"])]
+    neben_ = [v_ for x in tps_ for v_ in x["waehrend_nebenlast"]]
+    lo_, hi_ = z(min(neben_), sp, 0), z(max(neben_), sp, 0)
+    al_ = [z(v_, sp, 0) for v_ in sorted(x["allein_median"] for x in tps_)]
     s = Svg()
     titel = T("Das NAS arbeitet weiter, während das Modell schreibt", "The NAS keeps working while the model writes")
     kopf(s, T("UGREEN iDX6011 Pro · alles gleichzeitig · Modell geladen und unter Last", "UGREEN iDX6011 Pro · everything at once · model loaded and under load"), titel)
     GUT, OFFEN = TON["salbei"][2], TON["gold"][2]
     bahnen = [
         (T("Karte im Dock", "Card in the dock"), "RX 7900 XTX · 24 GB", ACC, [
-            (T("Sprachmodell", "Language model"), T("65 bis 80 Token/s", "65 to 80 tokens/s"), T("gemessen", "measured"), GUT, True),
+            (T("Sprachmodell", "Language model"), T(f"{lo_}–{hi_} Token/s (allein {al_[0]}–{al_[1]})", f"{lo_}–{hi_} tokens/s (alone {al_[0]}–{al_[1]})"), T("gemessen", "measured"), GUT, True),
             (T("Bildmodelle", "Picture models"), T("8–66 s je Bild, im Wechsel", "8–66 s per picture, in turn"), T("gemessen", "measured"), GUT, False)]),
         (T("Eingebaute iGPU", "Built-in iGPU"), "Intel Arc", STAHL, [
             (T("Video: Transkodierung", "Video: transcoding"), f"{z(min(tr['waehrend_schreiben_bilder_s']), sp, 0)}–{z(max(tr['waehrend_schreiben_bilder_s']), sp, 0)} {T('Bilder/s', 'frames/s')} ({T('ohne Last', 'idle')} {z(tr['ohne_modell_bilder_s'][0], sp, 0)})", T("gemessen", "measured"), GUT, False),

@@ -64,6 +64,7 @@ In `strata_bench.py`'s agent run Strata 0.2.46 reads the whole conversation agai
 - **Self-rescue** passed with the uncensored version; afterwards the server reads 16K at 1,354 tokens/s.
 - **Tool call, image input and control vector** as before.
 - **Cold start** (median): 19.5 s with the uncensored version, 21.5 s with the original.
+- **Power** with the card on its quiet setting: NAS and dock draw 379 to 384 W while writing, that is 1.5 Wh per 1,000 written tokens, as on `0.2.34-xtx3`.
 - Data: [`messen/daten/2026-12-30-strata-xtx-0.2.46/`](../messen/daten/2026-12-30-strata-xtx-0.2.46/) (README inside).
 
 ## Follow-up 25 Dec 2026: Strata 0.2.42, my own build writes more slowly, back to `0.2.35-xtx3`; cause found

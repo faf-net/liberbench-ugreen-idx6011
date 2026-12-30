@@ -64,6 +64,7 @@ Im Agentenlauf von `strata_bench.py` liest Strata 0.2.46 in der zweiten und drit
 - **Selbstrettung** mit der unzensierten Fassung bestanden; danach liest der Server 16K mit 1.354 Token/s.
 - **Tool-Call, Bildeingang und Steuervektor** wie bisher.
 - **Kaltstart** (Median): 19,5 s mit der unzensierten Fassung, 21,5 s mit dem Original.
+- **Strom** mit leiser Karte: NAS und Dock ziehen beim Schreiben 379 bis 384 W, das sind 1,5 Wh je 1.000 geschriebene Token wie auf `0.2.34-xtx3`.
 - Daten: [`messen/daten/2026-12-30-strata-xtx-0.2.46/`](../messen/daten/2026-12-30-strata-xtx-0.2.46/) (README darin).
 
 ## Nachtrag 25.12.2026: Strata 0.2.42, der Eigenbau schreibt langsamer, zurück auf `0.2.35-xtx3`; Ursache gefunden
