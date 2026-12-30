@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut die Webseite faf.net/lokale-ki (Deutsch) und faf.net/local-ai (Englisch) aus diesem Repo: eine Seite je Sprache, statisch, ohne JavaScript, ohne Fremdserver.
+"""Baut die Webseite faf.net/lokale-ki (Deutsch) und faf.net/local-ai (Englisch) aus diesem Repo: eine Seite je Sprache, statisch, ohne Fremdserver. JavaScript braucht nur der Umschalter Hell/Dunkel; ohne Skript folgt die Seite dem Gerät.
 
 Die Diagramme kommen aus messen/diagramme.py (dieselben Funktionen wie für die PNG im README), eingebettet als SVG
 und über CSS-Variablen an das helle oder dunkle Thema gebunden. Kennzahlen und Tabellen der Messung vom 15.11.2026
@@ -849,6 +849,7 @@ def seite(sp):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 <meta name="color-scheme" content="dark light">
+<script>{THEMA_FRUEH}</script>
 <link rel="preload" href="{basis}fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{basis}idx.css?v={hashlib.sha256(css().encode("utf-8")).hexdigest()[:8]}">
 </head>
@@ -857,8 +858,9 @@ def seite(sp):
   <a class="marke" href="./"><span class="pfad">faf.net/{ordner}</span></a>
   <nav aria-label="{T('Abschnitte', 'Sections')}">{"".join(f'<a href="#{a}">{e(t)}</a>' for a, t in nav)}</nav>
   <div class="fortschritt" aria-hidden="true"></div>
-  <div class="sprache">{'<a href="../lokale-ki/" hreflang="de" lang="de">Deutsch</a> · <b>English</b>' if en else '<b>Deutsch</b> · <a href="../local-ai/" hreflang="en" lang="en">English</a>'}</div>
+  <div class="sprache">{'<a href="../lokale-ki/" hreflang="de" lang="de">Deutsch</a> · <b>English</b>' if en else '<b>Deutsch</b> · <a href="../local-ai/" hreflang="en" lang="en">English</a>'}<button class="thema" type="button" hidden data-hell="{T('Helle Darstellung', 'Light appearance')}" data-dunkel="{T('Dunkle Darstellung', 'Dark appearance')}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/></svg></button></div>
 </header>
+<script>{THEMA_KNOPF}</script>
 <main>
 <section class="auftakt">
   <p class="dach">UGREEN iDX6011 Pro · {T("eGPU-Dock", "eGPU dock")} · Radeon RX 7900 XTX</p>
@@ -879,16 +881,31 @@ def seite(sp):
 '''
 
 
+# Umschalter Hell/Dunkel (30.12.2026). Ohne eigene Wahl folgt die Seite dem Gerät; wählt man wieder, was das Gerät ohnehin zeigt, wird die Wahl gelöscht.
+# Das frühe Stück steht im Kopf vor dem Stil, damit die Seite nicht erst im falschen Thema aufblitzt.
+THEMA_FRUEH = 'try{var t=localStorage.getItem("lokale-ki-thema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}'
+THEMA_KNOPF = ('(function(){var w=document.documentElement,k=document.querySelector(".thema"),m=matchMedia("(prefers-color-scheme:light)");'
+               'function geraet(){return m.matches?"light":"dark"}'
+               'function zeige(){var t=(w.dataset.theme||geraet())==="light"?k.dataset.dunkel:k.dataset.hell;k.title=t;k.setAttribute("aria-label",t)}'
+               'k.onclick=function(){var n=(w.dataset.theme||geraet())==="light"?"dark":"light",frei=n===geraet();'
+               'if(frei)delete w.dataset.theme;else w.dataset.theme=n;'
+               'try{frei?localStorage.removeItem("lokale-ki-thema"):localStorage.setItem("lokale-ki-thema",n)}catch(e){}zeige()};'
+               'm.addEventListener("change",zeige);zeige();k.hidden=false})()')
+
+
 def css():
-    dunkel = "".join(f"--{n}:{w['dark']};" for n, w in FARBEN.items())
-    hell = "".join(f"--{n}:{w['light']};" for n, w in FARBEN.items())
+    # Verweise wie {stahl} aus dem Design System werden zu var(--stahl)
+    verweis = lambda w: re.sub(r"\{([a-z0-9-]+)\}", r"var(--\1)", w)
+    dunkel = "".join(f"--{n}:{verweis(w['dark'])};" for n, w in FARBEN.items())
+    hell = "".join(f"--{n}:{verweis(w['light'])};" for n, w in FARBEN.items())
     schrift = lambda fam, datei, gew, stil="normal": f'@font-face{{font-family:"{fam}";src:url("fonts/{datei}.woff2") format("woff2");font-weight:{gew};font-style:{stil};font-display:swap}}'
     return "\n".join([
         schrift("Instrument Serif", "instrument-serif-400", 400), schrift("Instrument Serif", "instrument-serif-400-italic", 400, "italic"),
         schrift("Atkinson Hyperlegible Next", "atkinson-400", 400), schrift("Atkinson Hyperlegible Next", "atkinson-600", 600), schrift("Atkinson Hyperlegible Next", "atkinson-700", "700 800"),
         schrift("JetBrains Mono", "jetbrains-mono-400", 400), schrift("JetBrains Mono", "jetbrains-mono-700", "500 700"),
         f":root{{{dunkel}color-scheme:dark}}",
-        f"@media (prefers-color-scheme:light){{:root{{{hell}color-scheme:light}}}}",
+        f'@media (prefers-color-scheme:light){{:root:not([data-theme="dark"]){{{hell}color-scheme:light}}}}',
+        f':root[data-theme="light"]{{{hell}color-scheme:light}}',
         f"@media print{{:root{{{hell}}}}}",
         open(os.path.join(HIER, "idx.css"), encoding="utf-8").read()])
 
