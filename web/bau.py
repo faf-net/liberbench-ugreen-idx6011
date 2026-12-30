@@ -655,7 +655,7 @@ def seite(sp):
     A(bild(D.speicher, sp))
     P(T(f"Der Preis ist Arbeitsspeicher: Mit geladenem 125B-Modell bleiben von 62 GiB je nach Fassung {z(r1(frei[0]), sp, 1)} bis {z(r1(frei[1]), sp, 1)} GiB verfügbar. Das reicht für Chat, Suche und Agent, aber nicht für einen zweiten großen Dienst.",
         f"The price is memory: with the 125B model loaded, {z(r1(frei[0]), sp, 1)} to {z(r1(frei[1]), sp, 1)} GiB of the 62 GiB stay available, depending on the version. That is enough for chat, search and agent, but not for a second large service."))
-    gemessen(("messen/nebenlast.py", f"{GH}/blob/main/messen/nebenlast.py"), ("messen/transkodieren.sh", f"{GH}/blob/main/messen/transkodieren.sh"), (os.path.relpath(D.betriebsdatei(DATEN, "nebenlast.json"), REPO), f"{GH}/blob/main/" + os.path.relpath(D.betriebsdatei(DATEN, "nebenlast.json"), REPO)))
+    gemessen(("messen/nebenlast.py", f"{GH}/blob/main/messen/nebenlast.py"), ("messen/transkodieren.sh", f"{GH}/blob/main/messen/transkodieren.sh"), (os.path.relpath(D.betriebsdatei(DATEN, "nebenlast.json"), REPO).replace(os.sep, "/"), f"{GH}/blob/main/" + os.path.relpath(D.betriebsdatei(DATEN, "nebenlast.json"), REPO).replace(os.sep, "/")))
 
     nach("grenzen")
     vorspann(T("Drei Dinge schränken die Ziele ein. Keines davon hält den Betrieb auf, aber jedes sollte kennen, wer das nachbaut.",
@@ -858,7 +858,7 @@ def seite(sp):
 <section class="auftakt">
   <p class="dach">UGREEN iDX6011 Pro · {T("eGPU-Dock", "eGPU dock")} · Radeon RX 7900 XTX</p>
   <h1>{e(titel)}</h1>
-  <p class="vorspann">{T("Ein großes Sprachmodell läuft lokal statt in einem Rechenzentrum – <span class=\"bs\">strikt ohne jegliche Cloud-Unterstützung</span>.", "A large language model runs locally instead of in a data centre – <span class=\"bs\">strictly without any cloud support</span>.")}</p>
+  <p class="vorspann">{T("Ein großes Sprachmodell läuft lokal statt in einem Rechenzentrum – <span class=\"bs\"><u>strikt</u> ohne jegliche Cloud-Unterstützung</span>.", "A large language model runs locally instead of in a data centre – <span class=\"bs\"><u>strictly</u> without any cloud support</span>.")}</p>
   <figure class="szene">{kopfgrafik}<figcaption><span class="name">{T("Projekt", "Project")}: Liberbench <span class="trenner">//</span> {T("Klug, unzensiert und privat: ein großes Sprachmodell im eigenen Haus, ohne Cloud", "Smart, uncensored and private: a large language model in your own home, no cloud")}</span></figcaption></figure>
 {steckbrief}
 </section>

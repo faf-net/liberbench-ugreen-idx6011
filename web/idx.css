@@ -225,6 +225,7 @@ main>section:not(.auftakt):not(.hs){margin-top:88px;padding-top:0}
 main>section:not(.auftakt):not(.hs) h3{margin:44px 0 12px;padding-left:12px;border-left:3px solid var(--bernstein);line-height:1.25}
 @media (max-width:640px){main>section:not(.auftakt):not(.hs){margin-top:64px}main>section:not(.auftakt):not(.hs) h3{margin-top:32px}}
 .vorspann .bs{color:var(--status-bernstein)}
+.vorspann .bs u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
 .hs-wert2{margin-top:8px}
 .term{margin:0 0 8px;background:var(--rille);border:1px solid var(--linie);border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--bernstein) 8%,transparent),0 18px 40px -24px rgba(0,0,0,.6)}
 .term-leiste{display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--panel-2);border-bottom:1px solid var(--linie);font:500 11px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--gedaempft)}
