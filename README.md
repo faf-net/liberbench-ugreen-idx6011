@@ -55,7 +55,8 @@ A language model with 125 billion parameters runs on a graphics card attached to
 ![Chat, agent and images on one card, and nothing leaves the house unencrypted](bilder/aufbau-en.png)
 
 - **Chat in the browser:** Open WebUI, with accounts, history, files and web search through an own SearXNG.
-- **Agent:** Hermes Agent, in the browser or through a messenger, with tools, schedules and memory (Hindsight).
+- **Agent:** Hermes Agent, in the browser, in the Hermes app or through a messenger, with tools, schedules and memory (Hindsight).
+- **Hermes app:** Hermes Desktop on the computer and Hermes Mobile on the phone, encrypted through the own access server, without a messenger service.
 - **Messenger:** Signal, end-to-end encrypted; Telegram and Discord work too.
 - **Images:** ComfyUI on the same card; the switch llama-swap swaps the models.
 - **Coding:** OpenCode 2 as a service in the home network.

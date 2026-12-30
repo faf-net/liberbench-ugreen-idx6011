@@ -88,7 +88,7 @@ def aufbau_schmal(svg, sp):
             + k("Chat", "Open WebUI", T("sucht über SearXNG, die eigene Metasuche", "searches through SearXNG, its own metasearch"), [(hin, T("Suchmaschinen, ", "search engines, ") + vpn)])
             + k(T("Programmieren", "Coding"), "OpenCode 2", T("Browser, Terminal", "browser, terminal"))
             + k("Agent", "Hermes Agent", T("mit Crawl4AI (Webleser), Hindsight (Gedächtnis), n8n (Abläufe) und Proton Bridge (Post, nur lesen)", "with Crawl4AI (web reader), Hindsight (memory), n8n (workflows) and Proton Bridge (mail, read only)"),
-                [(beide, T("Messenger-Dienst, z. B. Signal", "messenger service, e.g. Signal")), (hin, T("Suchdienst, z. B. Exa, mit Konto", "search service, e.g. Exa, with an account")), (hin, T("Webseiten, ", "web pages, ") + vpn),
+                [(beide, T("Hermes App auf Rechner und Handy, über den eigenen Zugangsserver", "Hermes app on computer and phone, through the own access server")), (beide, T("Messenger-Dienst, z. B. Signal", "messenger service, e.g. Signal")), (hin, T("Suchdienst, z. B. Exa, mit Konto", "search service, e.g. Exa, with an account")), (hin, T("Webseiten, ", "web pages, ") + vpn),
                  (hin, T("eigenes Postfach, mit PGP", "its own mailbox, with PGP")), (beide, T("Proton Mail, verschlüsselt gespeichert", "Proton Mail, stored encrypted"))])
             + k(T("Dokumente", "Documents"), "Paperless-ngx", T("PDF-Archiv", "PDF archive"))
             + pfeil(T("alle fragen", "all of them ask")) + k(T("Weiche", "Switch"), "llama-swap", T("eine Adresse, ein Modell", "one address, one model")) + pfeil(T("lädt eines von beiden", "loads one of the two"))
@@ -422,11 +422,16 @@ def seite(sp):
          T(f"erstes Wort im Gespräch: <b>rund {gespr_t} s</b> · danach rund {z(zwei['allein']['A']['tps_median'], sp, 0)} Token/s", f"first word in a conversation: <b>about {gespr_t} s</b> · then about {z(zwei['allein']['A']['tps_median'], sp, 0)} tokens/s"),
          (RAUS, T("Websuche über das eigene SearXNG und ein VPN; die Suchmaschinen sehen nur den VPN-Anbieter.", "web search through an own SearXNG and a VPN; the search engines only see the VPN provider."))),
         ("Agent", "Hermes Agent",
-         T("Im Browser oder über den Messenger, mit eigenen Werkzeugen und Zeitplänen, bis 256K Kontext. Regeln und ein kleiner Prüfer halten ihn vom Erfinden ab, Hindsight merkt sich, was er lernt.",
-           "In the browser or through a messenger, with its own tools and schedules, up to 256K of context. Rules and a small checker keep it from making things up; Hindsight keeps what it learns."),
+         T("Im Browser, in der Hermes App oder über den Messenger, mit eigenen Werkzeugen und Zeitplänen, bis 256K Kontext. Regeln und ein kleiner Prüfer halten ihn vom Erfinden ab, Hindsight merkt sich, was er lernt.",
+           "In the browser, in the Hermes app or through a messenger, with its own tools and schedules, up to 256K of context. Rules and a small checker keep it from making things up; Hindsight keeps what it learns."),
          T("Erfundenes erkannt mit Regel: <b>107 von 120</b>", "made-up things recognised with the rule: <b>107 of 120</b>"),
          (RAUS, T("Suchanfragen an einen Suchdienst mit Konto (etwa Exa, der sie sieht), gelesene Seiten über Crawl4AI und VPN. Post holt die Proton Bridge verschlüsselt ab; eigene Mails gehen mit PGP signiert hinaus, auch zum Schutz gegen untergeschobene Anweisungen (Prompt-Injektion).",
                   "search queries to a search service with an account (such as Exa, which sees them), pages it reads through Crawl4AI and a VPN. The Proton Bridge fetches mail encrypted; its own mail goes out signed with PGP, also as protection against smuggled-in instructions (prompt injection)."))),
+        (T("App für Rechner und Handy", "App for computer and phone"), T("Hermes App", "Hermes app"),
+         T("Der Agent als eigenes Programm: Hermes Desktop auf dem Rechner, Hermes Mobile auf dem Handy. Beide sprechen mit demselben Agenten wie der Browser und teilen sich Unterhaltungen, Gedächtnis und Zeitpläne.",
+           "The agent as a program of its own: Hermes Desktop on the computer, Hermes Mobile on the phone. Both talk to the same agent as the browser and share conversations, memory and schedules."),
+         T("läuft über den Agenten · <b>kein Messenger-Dienst</b> dazwischen", "runs through the agent · <b>no messenger service</b> in between"),
+         (RAUS, T("das Gespräch mit dem Agenten, per TLS verschlüsselt über den eigenen, gemieteten Zugangsserver.", "the conversation with the agent, encrypted with TLS through my own rented access server."))),
         ("Messenger", "Signal",
          T("Dem Agenten vom Handy schreiben wie einem Kontakt, auch unterwegs. Telegram und Discord gehen ebenfalls.",
            "Write to the agent from your phone like to a contact, also when away. Telegram and Discord work as well."),

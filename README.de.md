@@ -55,7 +55,8 @@ Ein Sprachmodell mit 125 Milliarden Parametern läuft auf einer außen angeschlo
 ![Chat, Agent und Bilder auf einer Karte, und nichts verlässt unverschlüsselt das Haus](bilder/aufbau-de.png)
 
 - **Chat im Browser:** Open WebUI, mit Konten, Verlauf, Dateien und Websuche über ein eigenes SearXNG.
-- **Agent:** Hermes Agent, im Browser oder über den Messenger, mit Werkzeugen, Zeitplänen und Gedächtnis (Hindsight).
+- **Agent:** Hermes Agent, im Browser, in der Hermes App oder über den Messenger, mit Werkzeugen, Zeitplänen und Gedächtnis (Hindsight).
+- **Hermes App:** Hermes Desktop auf dem Rechner und Hermes Mobile auf dem Handy, verschlüsselt über den eigenen Zugangsserver, ohne Messenger-Dienst.
 - **Messenger:** Signal, Ende-zu-Ende-verschlüsselt; Telegram und Discord gehen auch.
 - **Bilder:** ComfyUI auf derselben Karte, die Weiche llama-swap tauscht die Modelle.
 - **Programmieren:** OpenCode 2 als Dienst im Heimnetz.
