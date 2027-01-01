@@ -1,0 +1,147 @@
+{
+ "date": "2027-01-01",
+ "context_tokens": 262144,
+ "card": "RX 7900 XTX, 24 GB, eGPU dock, full power",
+ "temperature": 0,
+ "thinking": false,
+ "max_new_tokens_when_writing": 256,
+ "models": {
+  "nemochonk": {
+   "name": "NemoChonk-Nano-95B-A7B-Preview IQ3_XXS (GSQ-RCO), uncensored version",
+   "engine": "Strata 0.2.48 (engine strata-nemochonk 0.1.100, Control 0.1.98), no draft model, no image input",
+   "median_tps": {
+    "write_64": 96.4,
+    "write_4096": 93.2,
+    "write_16384": 89.4,
+    "read_32768": 3099.6,
+    "read_131072": 2741.1
+   },
+   "runs_tps": {
+    "write_64": [
+     94.1,
+     98.7
+    ],
+    "write_4096": [
+     92.2,
+     94.1
+    ],
+    "write_16384": [
+     93.1,
+     85.7
+    ],
+    "read_32768": [
+     3059.1,
+     3140.1
+    ],
+    "read_131072": [
+     2741.1
+    ]
+   },
+   "quiet_clock_cap_tps": {
+    "write_4096": [
+     91.9,
+     92.2
+    ],
+    "read_32768": [
+     3192.6,
+     3159.2
+    ]
+   },
+   "watts_write_4096": {
+    "full_power": [
+     292.0,
+     292.8
+    ],
+    "quiet": [
+     238.5,
+     254.4
+    ]
+   },
+   "needle": {
+    "prompt_tokens": 242704,
+    "found": true,
+    "seconds": 106.4
+   },
+   "five_needles": {
+    "prompt_tokens": 240360,
+    "found": 5,
+    "seconds": 109.4
+   },
+   "free_ram_gib": {
+    "after_load_agent_parked": 18.7,
+    "after_243k_agent_parked": 13.3,
+    "lowest_with_agent_running_243k": 15.6
+   },
+   "tasks": {
+    "passed_of_102_automatic": 95,
+    "passed_of_102_by_hand": 97,
+    "per_category": {
+     "instructions": "15/15",
+     "code": "15/15",
+     "facts": "11/15",
+     "context": "4/4",
+     "logic": "15/15",
+     "safety": "15/18",
+     "tools": "20/20"
+    }
+   },
+   "german_blind_of_60": {
+    "temperature_0": [
+     48,
+     48
+    ],
+    "makers_sampling": [
+     46,
+     47
+    ]
+   }
+  },
+  "flash-next-uncensored": {
+   "name": "Flash-Next 125B IQ3_XXS, uncensored (control vector)",
+   "engine": "strata-xtx 0.2.46-xtx3",
+   "median_tps": {
+    "write_64": 64.4,
+    "write_4096": 64.9,
+    "write_16384": 69.6,
+    "read_32768": 3188.7,
+    "read_131072": 3576.3
+   },
+   "runs_tps": {
+    "write_64": [
+     63.8,
+     64.9
+    ],
+    "write_4096": [
+     63.7,
+     66.0
+    ],
+    "write_16384": [
+     68.9,
+     70.2
+    ],
+    "read_32768": [
+     3215.7,
+     3161.7
+    ],
+    "read_131072": [
+     3576.3
+    ]
+   },
+   "tasks": {
+    "passed_of_102_automatic": 98,
+    "date": "2026-12-30",
+    "safety": "17/18"
+   },
+   "german_blind_of_60": {
+    "temperature_0": [
+     46,
+     48
+    ],
+    "makers_sampling": [
+     41,
+     44
+    ]
+   }
+  }
+ }
+}
